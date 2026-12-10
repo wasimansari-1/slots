@@ -1,0 +1,1 @@
+var t=Object.defineProperty;var c=(s,r,a)=>r in s?t(s,r,{enumerable:!0,configurable:!0,writable:!0,value:a}):s[r]=a;var e=(s,r,a)=>c(s,typeof r!="symbol"?r+"":r,a);class b{constructor(){e(this,"parsers",{})}}export{b as AbstractFeature};

@@ -1,0 +1,191 @@
+{
+  "frames": {
+    "bonus/bonus_bg": {
+      "frame": {
+        "x": 12,
+        "y": 12,
+        "w": 1213,
+        "h": 708
+      },
+      "rotated": true,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1213,
+        "h": 708
+      },
+      "sourceSize": {
+        "w": 1213,
+        "h": 708
+      },
+      "anchor": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "bonus/chest1": {
+      "frame": {
+        "x": 736,
+        "y": 430,
+        "w": 230,
+        "h": 199
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 230,
+        "h": 199
+      },
+      "sourceSize": {
+        "w": 236,
+        "h": 199
+      },
+      "anchor": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "bonus/chest1op": {
+      "frame": {
+        "x": 736,
+        "y": 255,
+        "w": 236,
+        "h": 159
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 40,
+        "w": 236,
+        "h": 159
+      },
+      "sourceSize": {
+        "w": 236,
+        "h": 199
+      },
+      "anchor": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "bonus/chest2": {
+      "frame": {
+        "x": 736,
+        "y": 12,
+        "w": 255,
+        "h": 227
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 255,
+        "h": 227
+      },
+      "sourceSize": {
+        "w": 271,
+        "h": 227
+      },
+      "anchor": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "bonus/chest2op": {
+      "frame": {
+        "x": 736,
+        "y": 937,
+        "w": 271,
+        "h": 192
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 35,
+        "w": 271,
+        "h": 192
+      },
+      "sourceSize": {
+        "w": 271,
+        "h": 227
+      },
+      "anchor": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "bonus/chest3": {
+      "frame": {
+        "x": 736,
+        "y": 645,
+        "w": 206,
+        "h": 145
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 206,
+        "h": 145
+      },
+      "sourceSize": {
+        "w": 206,
+        "h": 145
+      },
+      "anchor": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "bonus/chest3op": {
+      "frame": {
+        "x": 736,
+        "y": 806,
+        "w": 206,
+        "h": 115
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 30,
+        "w": 206,
+        "h": 115
+      },
+      "sourceSize": {
+        "w": 206,
+        "h": 145
+      },
+      "anchor": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  },
+  "animations": {
+    "bonus/chest": [
+      "bonus/chest1",
+      "bonus/chest2",
+      "bonus/chest3"
+    ]
+  },
+  "meta": {
+    "app": "https://www.codeandweb.com/texturepacker",
+    "version": "1.1",
+    "image": "bonus-0@1x.webp.webp",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1003,
+      "h": 1237
+    },
+    "scale": 1,
+    "smartupdate": "$TexturePacker:SmartUpdate:46741a60c9a1470c284be1d38a5dcd73:c358bdcbeb0dde20bac65ba305ec527f:bc869daad713d403b8b90afe4dd1ef4e$"
+  }
+}
