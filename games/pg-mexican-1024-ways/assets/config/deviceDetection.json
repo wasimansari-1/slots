@@ -1,0 +1,240 @@
+{
+    "operationSystem": {
+      "iOS": {
+        "name": "iOS",
+        "preferredBrowser": "Safari",
+        "matchPattern": "(?:iPhone|iPad);.+OS\\s\\d+_\\d+(?:_\\d+)?",
+        "version": {
+          "matchPattern": "OS (\\d+_\\d+(?:_\\d+)?) like Mac OS X",
+          "separator": "_"
+        }
+      },
+      "android": {
+        "name": "android",
+        "preferredBrowser": "Chrome",
+        "matchPattern": "\\((?:Linux;\\s(?:U;\\s)?)?Android\\s*(\\d+)\\.?(\\d?)\\.?(\\d?)?;",
+        "version": {
+          "matchPattern": "Android (\\d+)\\.?(\\d?)"
+        }
+      },
+      "osX": {
+        "name": "osX",
+        "preferredBrowser": "Safari",
+        "matchPattern": "\\(Macintosh;.+Mac OS X \\d+[_.]\\d+(?:[_.]\\d+)?",
+        "version": {
+          "matchPattern": "\\(Macintosh;.+Mac OS X (\\d+[_.]\\d+(?:[_.]\\d+)?)",
+          "separator": "_"
+        }
+      },
+      "windows7": {
+        "name": "windows7",
+        "preferredBrowser": "Chrome",
+        "matchPattern": "Windows NT 6\\.1",
+        "version": {
+          "matchPattern": "Windows NT (6\\.1)"
+        }
+      },
+      "windows8": {
+        "name": "windows8",
+        "preferredBrowser": "Chrome",
+        "matchPattern": "Windows NT 6\\.2",
+        "version": {
+          "matchPattern": "Windows NT (6\\.2)"
+        }
+      },
+      "windows8.1": {
+        "name": "Windows8.1",
+        "preferredBrowser": "Chrome",
+        "matchPattern": "Windows NT 6\\.3",
+        "version": {
+          "matchPattern": "Windows NT (6\\.3)"
+        }
+      },
+      "windows": {
+        "name": "windows",
+        "preferredBrowser": "Chrome",
+        "matchPattern": "Windows NT \\d+\\.\\d+(?:\\.\\d+)?",
+        "version": {
+          "matchPattern": "Windows NT (\\d+\\.\\d+(?:\\.\\d+)?)"
+        }
+      },
+      "windowsPhone": {
+        "name": "WindowsPhone",
+        "preferredBrowser": "Chrome",
+        "matchPattern": "Windows Phone \\d+\\.\\d+(?:\\.\\d+)?",
+        "version": {
+          "matchPattern": "Windows Phone (\\d+\\.\\d+(?:\\.\\d+)?)"
+        }
+      }
+    },
+    "browser": {
+      "safari": {
+        "name": "safari",
+        "matchPattern": "(?!.*MQQBrowser) Version\\/.+Safari/\\d+\\.\\d+(?:\\.\\d+)?",
+        "version": {
+          "matchPattern": "Version/(\\d+\\.\\d+(?:\\.\\d+)?)"
+        }
+      },
+      "criOS": {
+        "name": "criOS",
+        "matchPattern": "CriOS\\/(\\d+)?\\.?(\\d+)?",
+        "version": {
+          "matchPattern": "CriOS\\/(\\d+)?\\.?(\\d+)?"
+        }
+      },
+      "chrome": {
+        "name": "chrome",
+        "matchPattern": "\\sChrome\\/\\d+(?:\\.\\d+)*?(?:\\sMobile)?\\sSafari\\/(?:\\d+(?:\\.\\d+)*)$",
+        "version": {
+          "matchPattern": "Chrome\\/(\\d+\\.\\d+(?:\\.\\d+)?)"
+        }
+      },
+      "samsungBrowser": {
+        "name": "samsungBrowser",
+        "matchPattern": "SamsungBrowser/\\d+\\.\\d+(?:\\.\\d+)?",
+        "version": {
+          "matchPattern": "SamsungBrowser/(\\d+\\.\\d+(?:\\.\\d+)?)"
+        }
+      },
+      "firefox": {
+        "name": "firefox",
+        "matchPattern": "Firefox\\/\\d+\\.\\d+(?:\\.\\d+)?",
+        "version": {
+          "matchPattern": "Firefox\\/(\\d+\\.\\d+(?:\\.\\d+)?)"
+        }
+      },
+      "edge": {
+        "name": "edge",
+        "matchPattern": "Edg[e]?\\/\\d+\\.\\d+(?:\\.\\d+)?",
+        "version": {
+          "matchPattern": "Edg[e]?\\/(\\d+\\.\\d+(?:\\.\\d+)?)"
+        }
+      },
+      "explorer": {
+        "name": "explorer",
+        "matchPattern": "Trident\\/\\d+\\.\\d+(?:\\.\\d+)?",
+        "version": {
+          "matchPattern": "Trident[e]?\\/(\\d+\\.\\d+(?:\\.\\d+)?)"
+        }
+      }
+    },
+    "ruleSets": {
+      "white": {
+        "iOS": {
+          "version": {
+            "min": "12.0"
+          },
+          "browsers": {
+            "safari": {
+              "version": {
+                "min": "12.0"
+              }
+            },
+            "criOS": {
+              "version": {
+                "min": "74.0"
+              }
+            }
+          }
+        },
+        "android": {
+          "version": {
+            "min": "8.0"
+          },
+          "browsers": {
+            "samsungBrowser": {
+              "version": {
+                "min": "7.2"
+              }
+            },
+            "chrome": {
+              "version": {
+                "min": "77.0"
+              }
+            }
+          }
+        },
+        "osX": {
+          "version": {
+            "min": "10.12"
+          },
+          "browsers": {
+            "safari": {
+              "version": {
+                "min": "12.0"
+              }
+            },
+            "chrome": {
+              "version": {
+                "min": "74.0"
+              }
+            }
+          }
+        },
+        "windows7": {
+          "version": {
+            "min": "6.1"
+          },
+          "browsers": {
+            "chrome": {
+              "version": {
+                "min": "77.0"
+              }
+            },
+            "firefox": {
+              "version": {
+                "min": "70.0"
+              }
+            }
+          }
+        },
+        "windows8": {
+          "version": {
+            "min": "6.2"
+          },
+          "browsers": {
+            "chrome": {
+              "version": {
+                "min": "77.0"
+              }
+            }
+          }
+        },
+        "windows8.1": {
+          "version": {
+            "min": "6.3"
+          },
+          "browsers": {
+            "chrome": {
+              "version": {
+                "min": "77.0"
+              }
+            }
+          }
+        },
+        "windows": {
+          "version": {
+            "min": "10.0"
+          },
+          "browsers": {
+            "chrome": {
+              "version": {
+                "min": "77.0"
+              }
+            },
+            "firefox": {
+              "version": {
+                "min": "70.0"
+              }
+            },
+            "edge": {
+              "version": {
+                "min": "18.0"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  
