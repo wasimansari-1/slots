@@ -1,0 +1,79 @@
+{
+  "frames": {
+    "background_normal": {
+      "frame": {
+        "x": 1,
+        "y": 1,
+        "w": 1920,
+        "h": 1080
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1920,
+        "h": 1080
+      },
+      "sourceSize": {
+        "w": 1920,
+        "h": 1080
+      }
+    },
+    "logo_desktop": {
+      "frame": {
+        "x": 1,
+        "y": 1083,
+        "w": 871,
+        "h": 139
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 871,
+        "h": 139
+      },
+      "sourceSize": {
+        "w": 873,
+        "h": 143
+      }
+    },
+    "progress_bg": {
+      "frame": {
+        "x": 874,
+        "y": 1083,
+        "w": 630,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 630,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 630,
+        "h": 96
+      }
+    }
+  },
+  "meta": {
+    "app": "https://www.codeandweb.com/texturepacker",
+    "version": "1.1",
+    "image": "preload-1@1x.png.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1922,
+      "h": 1223
+    },
+    "scale": 1,
+    "related_multi_packs": [
+      "preload-0@1x.png.json"
+    ],
+    "smartupdate": "$TexturePacker:SmartUpdate:7c1e28bf2537a3044a2f5546bda55209:46886c38d5769405f4675b6a0a328e3f:c509acddc6564b44232aeb959069956f$"
+  }
+}

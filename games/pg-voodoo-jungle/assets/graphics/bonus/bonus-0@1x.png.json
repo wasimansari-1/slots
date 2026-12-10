@@ -1,0 +1,112 @@
+{
+  "frames": {
+    "bonus/bonus_bg": {
+      "frame": {
+        "x": 12,
+        "y": 12,
+        "w": 1307,
+        "h": 784
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 4,
+        "y": 0,
+        "w": 1307,
+        "h": 784
+      },
+      "sourceSize": {
+        "w": 1316,
+        "h": 784
+      },
+      "anchor": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "bonus/counter_box": {
+      "frame": {
+        "x": 1335,
+        "y": 12,
+        "w": 248,
+        "h": 137
+      },
+      "rotated": true,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 248,
+        "h": 137
+      },
+      "sourceSize": {
+        "w": 248,
+        "h": 137
+      },
+      "anchor": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "bonus/x": {
+      "frame": {
+        "x": 1335,
+        "y": 276,
+        "w": 48,
+        "h": 50
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 2,
+        "y": 2,
+        "w": 48,
+        "h": 50
+      },
+      "sourceSize": {
+        "w": 50,
+        "h": 52
+      },
+      "anchor": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "bonus/x_over": {
+      "frame": {
+        "x": 1335,
+        "y": 342,
+        "w": 46,
+        "h": 45
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 46,
+        "h": 45
+      },
+      "sourceSize": {
+        "w": 46,
+        "h": 45
+      },
+      "anchor": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  },
+  "meta": {
+    "app": "https://www.codeandweb.com/texturepacker",
+    "version": "1.1",
+    "image": "bonus-0@1x.png.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1484,
+      "h": 808
+    },
+    "scale": 1,
+    "smartupdate": "$TexturePacker:SmartUpdate:394eedd6b2942e01680d747ead94cde4:52f5401eb9365b7d4bccf985ec8f3820:58f5cf6698eb9a818e70df4ac926df18$"
+  }
+}

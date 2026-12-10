@@ -1,0 +1,112 @@
+{
+  "frames": {
+    "bonus/bonus_bg": {
+      "frame": {
+        "x": 12,
+        "y": 12,
+        "w": 2612,
+        "h": 1568
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 0,
+        "w": 2612,
+        "h": 1568
+      },
+      "sourceSize": {
+        "w": 2632,
+        "h": 1568
+      },
+      "anchor": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "bonus/counter_box": {
+      "frame": {
+        "x": 2640,
+        "y": 12,
+        "w": 496,
+        "h": 274
+      },
+      "rotated": true,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 496,
+        "h": 274
+      },
+      "sourceSize": {
+        "w": 496,
+        "h": 274
+      },
+      "anchor": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "bonus/x": {
+      "frame": {
+        "x": 2640,
+        "y": 524,
+        "w": 94,
+        "h": 98
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 6,
+        "y": 6,
+        "w": 94,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 100,
+        "h": 104
+      },
+      "anchor": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "bonus/x_over": {
+      "frame": {
+        "x": 2640,
+        "y": 638,
+        "w": 92,
+        "h": 90
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 92,
+        "h": 90
+      },
+      "sourceSize": {
+        "w": 92,
+        "h": 90
+      },
+      "anchor": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  },
+  "meta": {
+    "app": "https://www.codeandweb.com/texturepacker",
+    "version": "1.1",
+    "image": "bonus-0@2x.webp.webp",
+    "format": "RGBA8888",
+    "size": {
+      "w": 2926,
+      "h": 1592
+    },
+    "scale": 2,
+    "smartupdate": "$TexturePacker:SmartUpdate:65aabc87c5912daddf9e999115b94c40:52f5401eb9365b7d4bccf985ec8f3820:bc869daad713d403b8b90afe4dd1ef4e$"
+  }
+}
