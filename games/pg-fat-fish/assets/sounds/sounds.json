@@ -1,0 +1,167 @@
+{
+  "assets": [
+    {
+      "id": "music",
+      "path": "assets/sounds/",
+      "assetUrl": "music.mp3",
+      "type": "sprite",
+      "channel": "music",
+      "spritemap": {
+        "batch_theme": {
+          "start": 0,
+          "end": 27.506938775510203,
+          "loop": true
+        },
+        "gamble_decide": {
+          "start": 28.5,
+          "end": 30.79877551020408,
+          "loop": true
+        },
+        "gamble_theme": {
+          "start": 32,
+          "end": 37.12,
+          "loop": true
+        },
+        "jackpot_entry": {
+          "start": 38.5,
+          "end": 51.58734693877551,
+          "loop": false
+        },
+        "jackpot_fireworks": {
+          "start": 53,
+          "end": 148.3730612244898,
+          "loop": false
+        },
+        "bigwin": {
+          "start": 149.5,
+          "end": 155.19469387755103,
+          "loop": false
+        },
+        "ambiance1": {
+          "start": 156,
+          "end": 177.86448979591836,
+          "loop": true
+        },
+        "ambiance2": {
+          "start": 178.5,
+          "end": 194.98326530612246,
+          "loop": true
+        },
+        "ambiance3": {
+          "start": 196,
+          "end": 212.79673469387754,
+          "loop": true
+        },
+        "ambiance4": {
+          "start": 213.5,
+          "end": 238.18571428571428,
+          "loop": true
+        }
+      }
+    },
+    {
+      "id": "sfx",
+      "path": "assets/sounds/",
+      "assetUrl": "sfx.mp3",
+      "type": "sprite",
+      "channel": "sfx",
+      "spritemap": {
+        "gamble_card_reveal": {
+          "start": 0,
+          "end": 0.18285714285714286,
+          "loop": false
+        },
+        "gamble_card_shuffle": {
+          "start": 1.5,
+          "end": 1.9179591836734695,
+          "loop": true
+        },
+        "gamble_card_win": {
+          "start": 3,
+          "end": 4.593469387755102,
+          "loop": false
+        },
+        "button_click": {
+          "start": 5.5,
+          "end": 6.388163265306122,
+          "loop": false
+        },
+        "collect": {
+          "start": 7,
+          "end": 7.496326530612245,
+          "loop": false
+        },
+        "counter": {
+          "start": 8.5,
+          "end": 9.623265306122448,
+          "loop": true
+        },
+        "freespin_exit": {
+          "start": 11,
+          "end": 12.227755102040817,
+          "loop": false
+        },
+        "freespin_extra": {
+          "start": 13.5,
+          "end": 15.955510204081634,
+          "loop": false
+        },
+        "multiplier": {
+          "start": 17,
+          "end": 17.783673469387754,
+          "loop": false
+        },
+        "multi_count": {
+          "start": 18.5,
+          "end": 19.95609977324263,
+          "loop": false
+        },
+        "reel_spin": {
+          "start": 21,
+          "end": 21.99265306122449,
+          "loop": true
+        },
+        "reel_stop": {
+          "start": 22.5,
+          "end": 22.813469387755102,
+          "loop": false
+        },
+        "spin_button_click": {
+          "start": 24,
+          "end": 24.235102040816326,
+          "loop": false
+        },
+        "win": {
+          "start": 25.5,
+          "end": 27.563673469387755,
+          "loop": false
+        },
+        "win_1": {
+          "start": 29,
+          "end": 30.776326530612245,
+          "loop": false
+        },
+        "win_2": {
+          "start": 31.5,
+          "end": 33.30244897959184,
+          "loop": false
+        },
+        "win_3": {
+          "start": 34,
+          "end": 36.06367346938775,
+          "loop": false
+        },
+        "win_4": {
+          "start": 37.5,
+          "end": 39.35469387755102,
+          "loop": false
+        },
+        "win_5": {
+          "start": 40,
+          "end": 41.88081632653061,
+          "loop": false
+        }
+      }
+    }
+  ]
+}
