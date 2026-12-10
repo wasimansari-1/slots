@@ -1,0 +1,127 @@
+{
+  "assets": [
+    {
+      "id": "music",
+      "path": "assets/sounds/",
+      "assetUrl": "music.mp3",
+      "type": "sprite",
+      "channel": "music",
+      "spritemap": {
+        "batch_theme": {
+          "start": 0,
+          "end": 27.506938775510203,
+          "loop": true
+        },
+        "gamble_decide": {
+          "start": 28.5,
+          "end": 30.79877551020408,
+          "loop": true
+        },
+        "gamble_theme": {
+          "start": 32,
+          "end": 37.12,
+          "loop": true
+        },
+        "jackpot_entry": {
+          "start": 38.5,
+          "end": 51.58734693877551,
+          "loop": false
+        },
+        "jackpot_fireworks": {
+          "start": 53,
+          "end": 148.3730612244898,
+          "loop": false
+        },
+        "ambiance": {
+          "start": 149.5,
+          "end": 296.49102040816325,
+          "loop": true
+        },
+        "bigwin": {
+          "start": 297,
+          "end": 304.3665306122449,
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "sfx",
+      "path": "assets/sounds/",
+      "assetUrl": "sfx.mp3",
+      "type": "sprite",
+      "channel": "sfx",
+      "spritemap": {
+        "gamble_card_reveal": {
+          "start": 0,
+          "end": 0.18285714285714286,
+          "loop": false
+        },
+        "gamble_card_shuffle": {
+          "start": 1.5,
+          "end": 1.9179591836734695,
+          "loop": true
+        },
+        "gamble_card_win": {
+          "start": 3,
+          "end": 4.593469387755102,
+          "loop": false
+        },
+        "button_click": {
+          "start": 5.5,
+          "end": 5.610204081632653,
+          "loop": false
+        },
+        "ball_click": {
+          "start": 7,
+          "end": 7.779274376417233,
+          "loop": false
+        },
+        "super_symbol": {
+          "start": 8.5,
+          "end": 11.06,
+          "loop": false
+        },
+        "popup": {
+          "start": 12,
+          "end": 14.063673469387755,
+          "loop": false
+        },
+        "win": {
+          "start": 15.5,
+          "end": 17.955510204081634,
+          "loop": false
+        },
+        "no_win": {
+          "start": 19,
+          "end": 19.864625850340136,
+          "loop": false
+        },
+        "draw": {
+          "start": 20.5,
+          "end": 21.701632653061225,
+          "loop": false
+        },
+        "reveal": {
+          "start": 23,
+          "end": 23.57469387755102,
+          "loop": false
+        },
+        "scratch": {
+          "start": 24.5,
+          "end": 26.40893424036281,
+          "loop": true
+        },
+        "new_card": {
+          "start": 27,
+          "end": 27.715963718820863,
+          "loop": false
+        },
+        "ball_shuffle": {
+          "start": 28.5,
+          "end": 32.392108843537414,
+          "loop": false
+        }
+      }
+    }
+  ]
+}
