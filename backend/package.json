@@ -1,0 +1,13 @@
+{
+  "name": "slot-direct-engine",
+  "version": "1.0.0",
+  "description": "Zero-dependency self-hosted Slot Game & RGS Backend Engine",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5"
+  }
+}

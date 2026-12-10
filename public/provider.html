@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexoRNG B2B iGaming Slot API Provider</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: #111827;
+      --border: #1f293d;
+      --gold: #f59e0b;
+      --gold-hover: #d97706;
+      --green: #10b981;
+      --blue: #3b82f6;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: rgba(17, 24, 39, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .logo-badge {
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: #000;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+    }
+    .nav-btn {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      color: #fff;
+      background: var(--border);
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 32px;
+      width: 100%;
+      flex: 1;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .hero h1 {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #fff 40%, var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 1024px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+    .panel-title {
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .form-control {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: #fff;
+      padding: 10px 14px;
+      font-size: 14px;
+      outline: none;
+      transition: border 0.2s;
+    }
+    .form-control:focus {
+      border-color: var(--gold);
+    }
+    .btn {
+      background: var(--gold);
+      color: #000;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .btn:hover {
+      background: var(--gold-hover);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--border);
+      color: #fff;
+    }
+    .btn-secondary:hover {
+      background: #2d3b55;
+    }
+    .code-block {
+      background: #060910;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: #38bdf8;
+      overflow-x: auto;
+      position: relative;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--border);
+      color: #fff;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #3b82f6; }
+    .preview-box {
+      width: 100%;
+      height: 600px;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    .preview-box iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--border);
+      color: #fff;
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+    .pill {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 20px;
+      font-weight: 700;
+    }
+    .pill-green { background: rgba(16, 185, 129, 0.15); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.3); }
+    .pill-gold { background: rgba(245, 158, 11, 0.15); color: var(--gold); border: 1px solid rgba(245, 158, 11, 0.3); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <span>🎰 NexoRNG Provider</span>
+      <span class="logo-badge">B2B iGaming API</span>
+    </div>
+    <div class="nav-links">
+      <a href="/" class="nav-btn">Lobby (142 Games)</a>
+      <a href="/provider" class="nav-btn active">Provider Portal</a>
+      <a href="/api/v1/games" target="_blank" class="nav-btn">JSON Catalog API</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="hero">
+      <h1>iGaming B2B Slot API & iFrame Provider</h1>
+      <p>Self-hosted, autonomous slot aggregator engine. Embed all 142+ games into any casino, betting platform, or mobile app via instant iFrame or Seamless Wallet REST API.</p>
+    </div>
+
+    <div class="grid-2">
+      <!-- Left: Operator Launch Configurator -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span>⚙️ Launch & Embed Configurator</span>
+          </div>
+          <span class="pill pill-green">● ENGINE ONLINE</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Select Game (142 Available)</label>
+          <select id="gameSelect" class="form-control" onchange="updateLaunchUrls()">
+            <!-- Populated via JS -->
+          </select>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="form-group">
+            <label class="form-label">Player User ID</label>
+            <input type="text" id="userIdInput" class="form-control" value="player_7890" oninput="updateLaunchUrls()">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Initial Balance (INR)</label>
+            <input type="number" id="balanceInput" class="form-control" value="5000" oninput="updateLaunchUrls()">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <label class="form-label">Operator Webhook Callback URL (Seamless Wallet)</label>
+            <button type="button" onclick="useDemoCallback()" style="background:none;border:none;color:var(--gold);font-size:12px;font-weight:700;cursor:pointer;">⚡ Use Demo Seamless Wallet</button>
+          </div>
+          <input type="text" id="callbackInput" class="form-control" placeholder="https://mycasino.com/api/slots/callback" oninput="updateLaunchUrls()">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Generated iFrame Embed Code (Copy & Paste into any Website)</label>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode('iframeSnippet')">Copy</button>
+            <pre id="iframeSnippet"></pre>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Direct Launch URL</label>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode('launchUrlText')">Copy</button>
+            <pre id="launchUrlText"></pre>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 12px;">
+          <button class="btn" style="flex: 1;" onclick="reloadPreview()">▶ Test Play in Preview</button>
+          <button class="btn btn-secondary" onclick="openNewTab()">↗ Open Full Screen</button>
+        </div>
+      </div>
+
+      <!-- Right: Live iFrame Test Simulator -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span>📱 Live iFrame Embed Simulator</span>
+          </div>
+          <span id="currentStatus" class="pill pill-gold">READY</span>
+        </div>
+
+        <div class="preview-box">
+          <iframe id="previewFrame" src="/embed/4?balance=5000&userId=player_7890" allow="autoplay; fullscreen" allowfullscreen></iframe>
+        </div>
+
+        <div style="background: #090d16; border-radius: 10px; padding: 12px; border: 1px solid var(--border); font-size: 12px;">
+          <b style="color: var(--gold);">Real-time PostMessage Bridge:</b>
+          <div id="postMessageLog" style="margin-top: 6px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; max-height: 80px; overflow-y: auto;">
+            [Listener Ready] Listening for balance updates & spin outcomes...
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Integration Specs Tabs -->
+    <div class="panel" style="margin-top: 32px;">
+      <div class="tab-bar">
+        <button class="tab active" onclick="switchTab('spec-iframe')">1. Pure iFrame Embed (Instant)</button>
+        <button class="tab" onclick="switchTab('spec-api')">2. Server-to-Server REST API</button>
+        <button class="tab" onclick="switchTab('spec-webhook')">3. Seamless Wallet Webhook</button>
+      </div>
+
+      <!-- Tab 1: iFrame -->
+      <div id="tab-spec-iframe">
+        <h3 style="margin-bottom: 8px;">Instant iFrame Embedding</h3>
+        <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 16px;">
+          Kisi bhi website, HTML, React, Vue, PHP, ya WordPress page me direct embed karein:
+        </p>
+        <div class="code-block">
+          <pre>&lt;!-- Embed in React / Vue / HTML --&gt;
+&lt;div style="width: 100%; height: 100vh;"&gt;
+  &lt;iframe 
+    src="http://YOUR_SERVER:5055/embed/4?userId=USER_123&balance=5000&currency=INR" 
+    width="100%" 
+    height="100%" 
+    frameborder="0" 
+    allow="autoplay; fullscreen" 
+    allowfullscreen&gt;
+  &lt;/iframe&gt;
+&lt;/div&gt;</pre>
+        </div>
+      </div>
+
+      <!-- Tab 2: REST API -->
+      <div id="tab-spec-api" style="display: none;">
+        <h3 style="margin-bottom: 8px;">Server-to-Server Launch API</h3>
+        <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 16px;">
+          Aapka backend hamari API ko call karega aur user ke liye dynamic secure token ke saath launch URL generate karega:
+        </p>
+        <div class="code-block">
+          <pre>curl -X POST "http://YOUR_SERVER:5055/api/v1/game/launch" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "operatorId": "my_casino",
+    "gameId": "4",
+    "userId": "usr_9981",
+    "userName": "Amit Kumar",
+    "balance": 2500,
+    "currency": "INR",
+    "callbackUrl": "https://mycasino.com/api/slots/callback"
+  }'</pre>
+        </div>
+      </div>
+
+      <!-- Tab 3: Webhook -->
+      <div id="tab-spec-webhook" style="display: none;">
+        <h3 style="margin-bottom: 8px;">Seamless Wallet Webhook &amp; Declaration</h3>
+        <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 16px;">
+          1) Game load par <code>GET_BALANCE</code> call aata hai jisme aap <code>{"balance": 2500}</code> return karte hain.<br>
+          2) Har spin/scratch/gamble par <code>SPIN_RESULT</code> / <code>SCRATCH_RESULT</code> / <code>GAMBLE_RESULT</code> POST aata hai (<code>X-Nexo-Signature</code> HMAC header ke saath). Aap <code>{"balance": 2536}</code> ya <code>{"status": "error", "insufficientFunds": true}</code> return kar sakte hain.<br>
+          3) Round declaration verify karne ke liye <code>GET /api/v1/round/:roundId</code> ya <code>GET /api/v1/rounds</code> use karein.
+        </p>
+        <div class="code-block">
+          <pre>{
+  "event": "SPIN_RESULT",
+  "operatorId": "my_casino",
+  "userId": "usr_9981",
+  "token": "sess_8f29...",
+  "gameId": "4",
+  "roundId": "Gmx0c65c7",
+  "bet": 9.00,
+  "win": 45.00,
+  "netAmount": 36.00,
+  "balanceBefore": 2500.00,
+  "balanceAfter": 2536.00,
+  "currency": "INR",
+  "winningLines": [...],
+  "timestamp": "2026-12-10T17:45:00.000Z"
+}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let gamesList = [];
+
+    async function loadGames() {
+      try {
+        const res = await fetch('/api/v1/games');
+        const data = await res.json();
+        gamesList = data.games || [];
+        const select = document.getElementById('gameSelect');
+        select.innerHTML = '';
+        gamesList.forEach(g => {
+          const opt = document.createElement('option');
+          opt.value = g.gameId;
+          opt.textContent = `${g.gameId}. ${g.name} (${g.reels} Reels)`;
+          if (g.gameId === '4' || g.gameId === '5') opt.selected = true;
+          select.appendChild(opt);
+        });
+        updateLaunchUrls();
+      } catch (e) {
+        console.error("Failed to load games:", e);
+      }
+    }
+
+    function updateLaunchUrls() {
+      const gameId = document.getElementById('gameSelect').value || '4';
+      const userId = encodeURIComponent(document.getElementById('userIdInput').value || 'player_1');
+      const balance = document.getElementById('balanceInput').value || '1000';
+      const callback = document.getElementById('callbackInput').value.trim();
+
+      const origin = window.location.origin;
+      let url = `${origin}/embed/${gameId}?userId=${userId}&balance=${balance}&currency=INR`;
+      if (callback) url += `&callbackUrl=${encodeURIComponent(callback)}&walletMode=seamless`;
+
+      document.getElementById('launchUrlText').textContent = url;
+      document.getElementById('iframeSnippet').textContent = `<iframe src="${url}" width="100%" height="100%" frameborder="0" allow="autoplay; fullscreen" allowfullscreen style="border:none;width:100%;height:100%;"></iframe>`;
+    }
+
+    function useDemoCallback() {
+      document.getElementById('callbackInput').value = window.location.origin + '/api/v1/demo/client-callback';
+      updateLaunchUrls();
+      reloadPreview();
+    }
+
+    function reloadPreview() {
+      const url = document.getElementById('launchUrlText').textContent;
+      document.getElementById('previewFrame').src = url;
+      document.getElementById('currentStatus').textContent = 'RELOADING...';
+      setTimeout(() => document.getElementById('currentStatus').textContent = 'ACTIVE', 1000);
+    }
+
+    function openNewTab() {
+      const url = document.getElementById('launchUrlText').textContent;
+      window.open(url, '_blank');
+    }
+
+    function copyCode(elementId) {
+      const text = document.getElementById(elementId).textContent;
+      navigator.clipboard.writeText(text);
+      alert('Copied to clipboard!');
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-bar .tab').forEach(t => t.classList.remove('active'));
+      event.target.classList.add('active');
+      ['spec-iframe', 'spec-api', 'spec-webhook'].forEach(id => {
+        document.getElementById('tab-' + id).style.display = id === tabId ? 'block' : 'none';
+      });
+    }
+
+    // PostMessage Bridge listener
+    window.addEventListener('message', function(e) {
+      if (e.data && (e.data.type || e.data.event)) {
+        const log = document.getElementById('postMessageLog');
+        const entry = document.createElement('div');
+        entry.textContent = `[${new Date().toLocaleTimeString()}] ${JSON.stringify(e.data)}`;
+        log.prepend(entry);
+      }
+    });
+
+    loadGames();
+  </script>
+</body>
+</html>
