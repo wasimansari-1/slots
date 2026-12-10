@@ -1,0 +1,139 @@
+{
+  "frames": {
+    "bonus/selector_mask": {
+      "frame": {
+        "x": 944,
+        "y": 775,
+        "w": 441,
+        "h": 495
+      },
+      "rotated": true,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 441,
+        "h": 495
+      },
+      "sourceSize": {
+        "w": 441,
+        "h": 495
+      },
+      "anchor": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "bonus/shadow_inner": {
+      "frame": {
+        "x": 12,
+        "y": 792,
+        "w": 438,
+        "h": 439
+      },
+      "rotated": true,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 438,
+        "h": 439
+      },
+      "sourceSize": {
+        "w": 438,
+        "h": 439
+      },
+      "anchor": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "bonus/shadow_outter": {
+      "frame": {
+        "x": 820,
+        "y": 12,
+        "w": 796,
+        "h": 747
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 1,
+        "w": 796,
+        "h": 747
+      },
+      "sourceSize": {
+        "w": 796,
+        "h": 748
+      },
+      "anchor": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "bonus/wheel_inner": {
+      "frame": {
+        "x": 467,
+        "y": 792,
+        "w": 413,
+        "h": 461
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 192,
+        "y": 168,
+        "w": 413,
+        "h": 461
+      },
+      "sourceSize": {
+        "w": 797,
+        "h": 797
+      },
+      "anchor": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "bonus/wheel_inner_blur": {
+      "frame": {
+        "x": 12,
+        "y": 12,
+        "w": 792,
+        "h": 764
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 5,
+        "y": 0,
+        "w": 792,
+        "h": 764
+      },
+      "sourceSize": {
+        "w": 797,
+        "h": 797
+      },
+      "anchor": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  },
+  "meta": {
+    "app": "https://www.codeandweb.com/texturepacker",
+    "version": "1.1",
+    "image": "bonus-0@1x.png.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1628,
+      "h": 1242
+    },
+    "scale": 1,
+    "related_multi_packs": [
+      "bonus-1@1x.png.json"
+    ],
+    "smartupdate": "$TexturePacker:SmartUpdate:0a8bf8c3d6803bdee942188909f6c68d:3ddeaf1fd0a9d8c3c75c1ac44920cb39:5fcf9f7d8b5b84482d69f10d179a6029$"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "frames": {
+    "bonus/decor_0": {
+      "frame": {
+        "x": 759,
+        "y": 825,
+        "w": 795,
+        "h": 795
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 795,
+        "h": 795
+      },
+      "sourceSize": {
+        "w": 795,
+        "h": 795
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "bonus/selector": {
+      "frame": {
+        "x": 825,
+        "y": 12,
+        "w": 731,
+        "h": 717
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 33,
+        "y": 40,
+        "w": 731,
+        "h": 717
+      },
+      "sourceSize": {
+        "w": 797,
+        "h": 797
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "bonus/wheel_outter": {
+      "frame": {
+        "x": 12,
+        "y": 825,
+        "w": 731,
+        "h": 797
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 33,
+        "y": 0,
+        "w": 731,
+        "h": 797
+      },
+      "sourceSize": {
+        "w": 797,
+        "h": 797
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "bonus/wheel_outter_blur": {
+      "frame": {
+        "x": 12,
+        "y": 12,
+        "w": 797,
+        "h": 797
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 797,
+        "h": 797
+      },
+      "sourceSize": {
+        "w": 797,
+        "h": 797
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    }
+  },
+  "meta": {
+    "app": "https://www.codeandweb.com/texturepacker",
+    "version": "1.1",
+    "image": "bonus-1@1x.webp.webp",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1566,
+      "h": 1634
+    },
+    "scale": 1,
+    "related_multi_packs": [
+      "bonus-0@1x.webp.json"
+    ],
+    "smartupdate": "$TexturePacker:SmartUpdate:d3fbb0b69e43628151ad0ed1222b964c:3ddeaf1fd0a9d8c3c75c1ac44920cb39:cf9a8929048de041c0770fb939a2601b$"
+  }
+}
