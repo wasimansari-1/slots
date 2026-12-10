@@ -1,0 +1,115 @@
+{
+  "frames": {
+    "bonus/selector_mask": {
+      "frame": {
+        "x": 12,
+        "y": 12,
+        "w": 441,
+        "h": 495
+      },
+      "rotated": true,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 441,
+        "h": 495
+      },
+      "sourceSize": {
+        "w": 441,
+        "h": 495
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.17878
+      }
+    },
+    "bonus/shadow_inner": {
+      "frame": {
+        "x": 523,
+        "y": 12,
+        "w": 438,
+        "h": 439
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 438,
+        "h": 439
+      },
+      "sourceSize": {
+        "w": 438,
+        "h": 439
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "bonus/wheel_inner": {
+      "frame": {
+        "x": 977,
+        "y": 12,
+        "w": 416,
+        "h": 416
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 416,
+        "h": 416
+      },
+      "sourceSize": {
+        "w": 416,
+        "h": 416
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "bonus/wheel_inner_blur": {
+      "frame": {
+        "x": 1409,
+        "y": 12,
+        "w": 416,
+        "h": 416
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 416,
+        "h": 416
+      },
+      "sourceSize": {
+        "w": 416,
+        "h": 416
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    }
+  },
+  "meta": {
+    "app": "https://www.codeandweb.com/texturepacker",
+    "version": "1.1",
+    "image": "bonus-1@1x.png.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1837,
+      "h": 465
+    },
+    "scale": 1,
+    "related_multi_packs": [
+      "bonus-0@1x.png.json"
+    ],
+    "smartupdate": "$TexturePacker:SmartUpdate:4f3808f73fb9faacb863e096919b99e9:83ecd5f6de9ddd76bf485777d7db7e3e:5fcf9f7d8b5b84482d69f10d179a6029$"
+  }
+}
