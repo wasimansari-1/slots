@@ -1,0 +1,96 @@
+{
+  "frames": {
+    "background_normal": {
+      "frame": {
+        "x": 1,
+        "y": 172,
+        "w": 1920,
+        "h": 1080
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1920,
+        "h": 1080
+      },
+      "sourceSize": {
+        "w": 1920,
+        "h": 1080
+      }
+    },
+    "logo_desktop": {
+      "frame": {
+        "x": 1,
+        "y": 1,
+        "w": 854,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 6,
+        "y": 0,
+        "w": 854,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 865,
+        "h": 136
+      }
+    },
+    "progress_bg": {
+      "frame": {
+        "x": 857,
+        "y": 1,
+        "w": 272,
+        "h": 169
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 2,
+        "y": 0,
+        "w": 272,
+        "h": 169
+      },
+      "sourceSize": {
+        "w": 274,
+        "h": 170
+      }
+    },
+    "progress_fg": {
+      "frame": {
+        "x": 1131,
+        "y": 1,
+        "w": 272,
+        "h": 169
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 2,
+        "y": 0,
+        "w": 272,
+        "h": 169
+      },
+      "sourceSize": {
+        "w": 274,
+        "h": 170
+      }
+    }
+  },
+  "meta": {
+    "app": "https://www.codeandweb.com/texturepacker",
+    "version": "1.1",
+    "image": "preload-0@1x.png.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1922,
+      "h": 1253
+    },
+    "scale": 1,
+    "smartupdate": "$TexturePacker:SmartUpdate:e5a625e287675e95f9ed02e12406bea9:27ac1f946acebcfe4f4aa6de26120d4c:14f53b229db6d680c83bfc1f65522a2e$"
+  }
+}
