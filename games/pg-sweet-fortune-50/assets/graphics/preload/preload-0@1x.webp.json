@@ -1,0 +1,116 @@
+{
+  "frames": {
+    "background_normal": {
+      "frame": {
+        "x": 1,
+        "y": 240,
+        "w": 1920,
+        "h": 1080
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1920,
+        "h": 1080
+      },
+      "sourceSize": {
+        "w": 1920,
+        "h": 1080
+      }
+    },
+    "company_logo": {
+      "frame": {
+        "x": 1,
+        "y": 1,
+        "w": 328,
+        "h": 57
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 6,
+        "y": 4,
+        "w": 328,
+        "h": 57
+      },
+      "sourceSize": {
+        "w": 340,
+        "h": 70
+      }
+    },
+    "logo_desktop": {
+      "frame": {
+        "x": 331,
+        "y": 1,
+        "w": 775,
+        "h": 136
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 45,
+        "y": 0,
+        "w": 775,
+        "h": 136
+      },
+      "sourceSize": {
+        "w": 865,
+        "h": 136
+      }
+    },
+    "progress_bg": {
+      "frame": {
+        "x": 1108,
+        "y": 1,
+        "w": 238,
+        "h": 237
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 2,
+        "y": 3,
+        "w": 238,
+        "h": 237
+      },
+      "sourceSize": {
+        "w": 242,
+        "h": 241
+      }
+    },
+    "progress_fg": {
+      "frame": {
+        "x": 1348,
+        "y": 1,
+        "w": 238,
+        "h": 237
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 2,
+        "y": 3,
+        "w": 238,
+        "h": 237
+      },
+      "sourceSize": {
+        "w": 242,
+        "h": 241
+      }
+    }
+  },
+  "meta": {
+    "app": "https://www.codeandweb.com/texturepacker",
+    "version": "1.1",
+    "image": "preload-0@1x.webp.webp",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1922,
+      "h": 1321
+    },
+    "scale": 1,
+    "smartupdate": "$TexturePacker:SmartUpdate:ba2c7165c95cf8a1ef1e35a028cc8c2d:8b85a54fbe671a785b1bac6b0b785d9a:67362ae5f2ba939323feb3deda596fe4$"
+  }
+}
