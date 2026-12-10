@@ -1,0 +1,399 @@
+{
+  "frames": {
+    "gamble/background_gamble": {
+      "frame": {
+        "x": 1,
+        "y": 530,
+        "w": 1920,
+        "h": 1080
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1920,
+        "h": 1080
+      },
+      "sourceSize": {
+        "w": 1920,
+        "h": 1080
+      }
+    },
+    "gamble/card/00000": {
+      "frame": {
+        "x": 1778,
+        "y": 1,
+        "w": 202,
+        "h": 312
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 48,
+        "y": 68,
+        "w": 202,
+        "h": 312
+      },
+      "sourceSize": {
+        "w": 300,
+        "h": 448
+      }
+    },
+    "gamble/card/00001": {
+      "frame": {
+        "x": 1536,
+        "y": 127,
+        "w": 202,
+        "h": 312
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 48,
+        "y": 68,
+        "w": 202,
+        "h": 312
+      },
+      "sourceSize": {
+        "w": 300,
+        "h": 448
+      }
+    },
+    "gamble/club/00000": {
+      "frame": {
+        "x": 700,
+        "y": 321,
+        "w": 202,
+        "h": 312
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 49,
+        "y": 68,
+        "w": 202,
+        "h": 312
+      },
+      "sourceSize": {
+        "w": 300,
+        "h": 448
+      }
+    },
+    "gamble/club/00002": {
+      "frame": {
+        "x": 1,
+        "y": 126,
+        "w": 186,
+        "h": 377
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 80,
+        "y": 35,
+        "w": 186,
+        "h": 377
+      },
+      "sourceSize": {
+        "w": 300,
+        "h": 448
+      }
+    },
+    "gamble/club/00003": {
+      "frame": {
+        "x": 889,
+        "y": 1,
+        "w": 119,
+        "h": 437
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 116,
+        "y": 2,
+        "w": 119,
+        "h": 437
+      },
+      "sourceSize": {
+        "w": 300,
+        "h": 448
+      }
+    },
+    "gamble/club/00007": {
+      "frame": {
+        "x": 1019,
+        "y": 321,
+        "w": 202,
+        "h": 312
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 49,
+        "y": 67,
+        "w": 202,
+        "h": 312
+      },
+      "sourceSize": {
+        "w": 300,
+        "h": 448
+      }
+    },
+    "gamble/club/00008": {
+      "frame": {
+        "x": 1019,
+        "y": 321,
+        "w": 202,
+        "h": 312
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 49,
+        "y": 67,
+        "w": 202,
+        "h": 312
+      },
+      "sourceSize": {
+        "w": 300,
+        "h": 448
+      }
+    },
+    "gamble/club/00009": {
+      "frame": {
+        "x": 1019,
+        "y": 321,
+        "w": 202,
+        "h": 312
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 49,
+        "y": 67,
+        "w": 202,
+        "h": 312
+      },
+      "sourceSize": {
+        "w": 300,
+        "h": 448
+      }
+    },
+    "gamble/diamond/00002": {
+      "frame": {
+        "x": 385,
+        "y": 126,
+        "w": 186,
+        "h": 377
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 80,
+        "y": 35,
+        "w": 186,
+        "h": 377
+      },
+      "sourceSize": {
+        "w": 300,
+        "h": 448
+      }
+    },
+    "gamble/diamond/00003": {
+      "frame": {
+        "x": 1333,
+        "y": 1,
+        "w": 119,
+        "h": 438
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 116,
+        "y": 2,
+        "w": 119,
+        "h": 438
+      },
+      "sourceSize": {
+        "w": 300,
+        "h": 448
+      }
+    },
+    "gamble/heart/00000": {
+      "frame": {
+        "x": 1536,
+        "y": 127,
+        "w": 202,
+        "h": 312
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 48,
+        "y": 68,
+        "w": 202,
+        "h": 312
+      },
+      "sourceSize": {
+        "w": 300,
+        "h": 448
+      }
+    },
+    "gamble/heart/00001": {
+      "frame": {
+        "x": 1,
+        "y": 319,
+        "w": 201,
+        "h": 343
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 62,
+        "y": 52,
+        "w": 201,
+        "h": 343
+      },
+      "sourceSize": {
+        "w": 300,
+        "h": 448
+      }
+    },
+    "gamble/heart/00002": {
+      "frame": {
+        "x": 769,
+        "y": 127,
+        "w": 187,
+        "h": 377
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 79,
+        "y": 35,
+        "w": 187,
+        "h": 377
+      },
+      "sourceSize": {
+        "w": 300,
+        "h": 448
+      }
+    },
+    "gamble/heart/00003": {
+      "frame": {
+        "x": 1,
+        "y": 1,
+        "w": 118,
+        "h": 437
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 116,
+        "y": 2,
+        "w": 118,
+        "h": 437
+      },
+      "sourceSize": {
+        "w": 300,
+        "h": 448
+      }
+    },
+    "gamble/spade/00000": {
+      "frame": {
+        "x": 1778,
+        "y": 1,
+        "w": 202,
+        "h": 312
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 48,
+        "y": 68,
+        "w": 202,
+        "h": 312
+      },
+      "sourceSize": {
+        "w": 300,
+        "h": 448
+      }
+    },
+    "gamble/spade/00001": {
+      "frame": {
+        "x": 351,
+        "y": 319,
+        "w": 201,
+        "h": 342
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 62,
+        "y": 53,
+        "w": 201,
+        "h": 342
+      },
+      "sourceSize": {
+        "w": 300,
+        "h": 448
+      }
+    },
+    "gamble/spade/00002": {
+      "frame": {
+        "x": 1153,
+        "y": 127,
+        "w": 187,
+        "h": 376
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 79,
+        "y": 35,
+        "w": 187,
+        "h": 376
+      },
+      "sourceSize": {
+        "w": 300,
+        "h": 448
+      }
+    },
+    "gamble/spade/00003": {
+      "frame": {
+        "x": 445,
+        "y": 1,
+        "w": 118,
+        "h": 437
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 116,
+        "y": 2,
+        "w": 118,
+        "h": 437
+      },
+      "sourceSize": {
+        "w": 300,
+        "h": 448
+      }
+    }
+  },
+  "meta": {
+    "app": "https://www.codeandweb.com/texturepacker",
+    "version": "1.1",
+    "image": "gamble-1@1x.webp.webp",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1981,
+      "h": 1611
+    },
+    "scale": 1,
+    "related_multi_packs": [
+      "gamble-0@1x.webp.json"
+    ],
+    "smartupdate": "$TexturePacker:SmartUpdate:a18751370d3558014a3f53e07075a082:4ade09be7bac9178d70f148b50f287e2:3e93fcbda4a8b348ab42aa3132a9c22b$"
+  }
+}
