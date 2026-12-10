@@ -1,0 +1,67 @@
+{
+  "frames": {
+    "bonus/wheel_inner": {
+      "frame": {
+        "x": 12,
+        "y": 12,
+        "w": 416,
+        "h": 416
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 416,
+        "h": 416
+      },
+      "sourceSize": {
+        "w": 416,
+        "h": 416
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "bonus/wheel_inner_blur": {
+      "frame": {
+        "x": 444,
+        "y": 12,
+        "w": 416,
+        "h": 416
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 416,
+        "h": 416
+      },
+      "sourceSize": {
+        "w": 416,
+        "h": 416
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    }
+  },
+  "meta": {
+    "app": "https://www.codeandweb.com/texturepacker",
+    "version": "1.1",
+    "image": "bonus-1@1x.webp.webp",
+    "format": "RGBA8888",
+    "size": {
+      "w": 872,
+      "h": 440
+    },
+    "scale": 1,
+    "related_multi_packs": [
+      "bonus-0@1x.webp.json"
+    ],
+    "smartupdate": "$TexturePacker:SmartUpdate:4fb263e8753d522e906af6e6b2f7f049:e1e14ba687460470b567a78d3470e140:cf9a8929048de041c0770fb939a2601b$"
+  }
+}
