@@ -1,0 +1,251 @@
+{
+  "assets": [
+    {
+      "id": "music",
+      "path": "assets/sounds/",
+      "assetUrl": "music.mp3",
+      "type": "sprite",
+      "channel": "music",
+      "spritemap": {
+        "batch_theme": {
+          "start": 0,
+          "end": 27.506938775510203,
+          "loop": true
+        },
+        "gamble_decide": {
+          "start": 28.5,
+          "end": 30.79877551020408,
+          "loop": true
+        },
+        "gamble_theme": {
+          "start": 32,
+          "end": 37.12,
+          "loop": true
+        },
+        "jackpot_entry": {
+          "start": 38.5,
+          "end": 51.58734693877551,
+          "loop": false
+        },
+        "jackpot_fireworks": {
+          "start": 53,
+          "end": 148.3730612244898,
+          "loop": false
+        },
+        "ambiance": {
+          "start": 149.5,
+          "end": 280.8436734693878,
+          "loop": true
+        },
+        "bigwin_end": {
+          "start": 282,
+          "end": 288.4522448979592,
+          "loop": false
+        },
+        "bigwin_enter": {
+          "start": 289.5,
+          "end": 291.1718367346939,
+          "loop": false
+        },
+        "bigwin_loop": {
+          "start": 292,
+          "end": 304.85224489795917,
+          "loop": false
+        },
+        "bonus": {
+          "start": 305.5,
+          "end": 311.9522448979592,
+          "loop": true
+        },
+        "freespin": {
+          "start": 313,
+          "end": 364.04326530612246,
+          "loop": true
+        }
+      }
+    },
+    {
+      "id": "sfx",
+      "path": "assets/sounds/",
+      "assetUrl": "sfx.mp3",
+      "type": "sprite",
+      "channel": "sfx",
+      "spritemap": {
+        "gamble_card_reveal": {
+          "start": 0,
+          "end": 0.18285714285714286,
+          "loop": false
+        },
+        "gamble_card_shuffle": {
+          "start": 1.5,
+          "end": 1.9179591836734695,
+          "loop": true
+        },
+        "gamble_card_win": {
+          "start": 3,
+          "end": 4.593469387755102,
+          "loop": false
+        },
+        "button_click": {
+          "start": 5.5,
+          "end": 6.07469387755102,
+          "loop": false
+        },
+        "collect": {
+          "start": 7,
+          "end": 9.69061224489796,
+          "loop": false
+        },
+        "freespin_intro": {
+          "start": 10.5,
+          "end": 12.694285714285714,
+          "loop": false
+        },
+        "reel_spin": {
+          "start": 14,
+          "end": 23.325714285714284,
+          "loop": true
+        },
+        "reel_stop": {
+          "start": 24.5,
+          "end": 25.07469387755102,
+          "loop": false
+        },
+        "scatter_match": {
+          "start": 26,
+          "end": 29.709387755102043,
+          "loop": false
+        },
+        "spin_button_click": {
+          "start": 30.5,
+          "end": 31.07469387755102,
+          "loop": false
+        },
+        "popup": {
+          "start": 32,
+          "end": 35.056326530612246,
+          "loop": false
+        },
+        "bonus_trigger_step1": {
+          "start": 36.5,
+          "end": 39.556326530612246,
+          "loop": false
+        },
+        "bonus_trigger_step2": {
+          "start": 41,
+          "end": 44.056326530612246,
+          "loop": false
+        },
+        "bonus_trigger_step3": {
+          "start": 45.5,
+          "end": 48.556326530612246,
+          "loop": false
+        },
+        "bonus_trigger_step4": {
+          "start": 50,
+          "end": 52.011428571428574,
+          "loop": false
+        },
+        "bonus_trigger_step5": {
+          "start": 53.5,
+          "end": 55.511428571428574,
+          "loop": false
+        },
+        "buildup_trigger_step1": {
+          "start": 57,
+          "end": 61.310204081632655,
+          "loop": false
+        },
+        "buildup_trigger_step2": {
+          "start": 62.5,
+          "end": 66.81020408163265,
+          "loop": false
+        },
+        "buildup_trigger_step3": {
+          "start": 68,
+          "end": 72.31020408163265,
+          "loop": false
+        },
+        "scatter_trigger_step1": {
+          "start": 73.5,
+          "end": 76.55632653061224,
+          "loop": false
+        },
+        "scatter_trigger_step2": {
+          "start": 78,
+          "end": 81.05632653061224,
+          "loop": false
+        },
+        "scatter_trigger_step3": {
+          "start": 82.5,
+          "end": 85.55632653061224,
+          "loop": false
+        },
+        "scatter_trigger_step4": {
+          "start": 87,
+          "end": 90.05632653061224,
+          "loop": false
+        },
+        "scatter_trigger_step5": {
+          "start": 91.5,
+          "end": 94.55632653061224,
+          "loop": false
+        },
+        "win_1": {
+          "start": 96,
+          "end": 99.81387755102041,
+          "loop": false
+        },
+        "win_2": {
+          "start": 100.5,
+          "end": 104.57510204081633,
+          "loop": false
+        },
+        "win_3": {
+          "start": 106,
+          "end": 110.07510204081633,
+          "loop": false
+        },
+        "win_4": {
+          "start": 111.5,
+          "end": 115.57510204081633,
+          "loop": false
+        },
+        "win_5": {
+          "start": 117,
+          "end": 121.07510204081633,
+          "loop": false
+        },
+        "win_6": {
+          "start": 122.5,
+          "end": 123.62326530612245,
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "bonus",
+      "path": "assets/sounds/",
+      "assetUrl": "bonus.mp3",
+      "type": "sprite",
+      "channel": "sfx",
+      "spritemap": {
+        "bonus_select": {
+          "start": 0,
+          "end": 6.452244897959184,
+          "loop": false
+        },
+        "bonus_select_multiplier": {
+          "start": 7.5,
+          "end": 14.291836734693877,
+          "loop": false
+        },
+        "bonus_vortex_loop": {
+          "start": 15,
+          "end": 20.459591836734695,
+          "loop": false
+        }
+      }
+    }
+  ]
+}

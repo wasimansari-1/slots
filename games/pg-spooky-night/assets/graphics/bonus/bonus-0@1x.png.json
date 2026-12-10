@@ -1,0 +1,88 @@
+{
+  "frames": {
+    "bonus/bonus_bg": {
+      "frame": {
+        "x": 12,
+        "y": 302,
+        "w": 1284,
+        "h": 754
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 15,
+        "y": 16,
+        "w": 1284,
+        "h": 754
+      },
+      "sourceSize": {
+        "w": 1316,
+        "h": 784
+      },
+      "anchor": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "bonus/pumpkin": {
+      "frame": {
+        "x": 12,
+        "y": 12,
+        "w": 317,
+        "h": 274
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 5,
+        "y": 59,
+        "w": 317,
+        "h": 274
+      },
+      "sourceSize": {
+        "w": 322,
+        "h": 333
+      },
+      "anchor": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "bonus/pumpkin_over": {
+      "frame": {
+        "x": 345,
+        "y": 12,
+        "w": 317,
+        "h": 274
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 5,
+        "y": 59,
+        "w": 317,
+        "h": 274
+      },
+      "sourceSize": {
+        "w": 322,
+        "h": 333
+      },
+      "anchor": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  },
+  "meta": {
+    "app": "https://www.codeandweb.com/texturepacker",
+    "version": "1.1",
+    "image": "bonus-0@1x.png.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 778,
+      "h": 1598
+    },
+    "scale": 1,
+    "smartupdate": "$TexturePacker:SmartUpdate:be77bb7545cc5f2d78cf17e107162e7d:08b01542f447443e7a581b18068de5df:58f5cf6698eb9a818e70df4ac926df18$"
+  }
+}
