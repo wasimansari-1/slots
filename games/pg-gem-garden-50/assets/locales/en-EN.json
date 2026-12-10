@@ -1,0 +1,916 @@
+{
+    "core": {
+        "version": "V1.0.0",
+        "ui": {
+            "labels": {
+                "audio": "Audio",
+                "autoplay": "Auto Play",
+                "autoplay_settings": "$t(core.ui.labels.autoplay) Settings",
+                "auto_play_counts": "$t(core.ui.labels.autoplay) Counts",
+                "auto_play_stop_conditions": "$t(core.ui.labels.autoplay) Stop Conditions",
+                "balance_after": "Balance After",
+                "balance_before": "Balance Before",
+                "battery_saver": "Battery Saver",
+                "bet": "Bet",
+                "bet_settings": "Bet Settings",
+                "bonus": "Bonus",
+                "buy_bonus": "Buy Bonus",
+                "click_any_where": "Click Anywhere To Continue",
+                "click_to_continue": "Click Here To Continue",
+                "clipboard_fail": "Clipboard Error {{message, optional}}",
+                "coin": "Coin",
+                "coin_value": "Coin Value",
+                "coins_per_line": "Coins Per Line",
+                "bets_per_way": "Bets Per Way",
+                "bet_multiplier": "Bet Multiplier",
+                "collected": "{{some,optional}} Collected {{count,optional}}",
+                "congrats": "Congrats",
+                "continue": "Continue",
+                "credit": "Credit",
+                "date": "Date",
+                "fast_play": "Fast Play",
+                "freespin": "{{count,optional}} Free Spins",
+                "multiplier": "{{count,optional}} Multipliers",
+                "freespin_left": "Free Spins Left {{count,optional}}",
+                "game_functions": "Game Functions",
+                "game_round_id": "Game Round Id {{round_id,optional}}",
+                "game_round_played": "{{count,optional}} Game Round Played",
+                "gamble": "Gamble",
+                "highest_win": "Highest Win",
+                "hold_to_turbo_spin": "Hold To Turbo Spin",
+                "how_to_play": "How To Play",
+                "if_cash_decreases_by": "If Cash Decreases By",
+                "if_cash_increased_by": "If Cash Increases By",
+                "if_freespin_won": "If Free Spins Won",
+                "if_single_win_exceed": "If Single Win Exceeds",
+                "in_freespin": "In Free Spins",
+                "jackpot": "Jackpot",
+                "last_win": "Last Win",
+                "level": "Level {{level,optional}}",
+                "line": "Line",
+                "link": "Link",
+                "max_bet": "Max Bet",
+                "music": "Music",
+                "number_of_autospins": "Number Of Autospins",
+                "on_any_win": "On Any Win",
+                "page_indicator": "Page {{current}}/{{total}}",
+                "pick_one": "Pick One",
+                "press_spin": "Press Spin Button",
+                "quick_spin": "Quick Spin",
+                "remain": "Remain {{remain,optional}}",
+                "replaying": "Replaying {{id,optional}}",
+                "rewards": "Rewards",
+                "round": "Round {{round,optional}}",
+                "round_count": "Round Count {{count,optional}}",
+                "round_ended": "Round Ended",
+                "round_histories": "Round Histories",
+                "round_id": "Round Id {{id,optional}}",
+                "copied": "Copied",
+                "scatter": "Scatter",
+                "session_time": "Session Time",
+                "show_feature_screen": "Show Feature Screen",
+                "sfx": "Sfx",
+                "skip_screens": "Skip Screens",
+                "spacebar_to_spin": "Spacebar To Spin",
+                "starting": "Starting",
+                "statistics": "Statistics",
+                "system_settings": "System Settings",
+                "total_bet": "Total Bet {{count,optional}}",
+                "total_bet_amount": "Total Bet Amount {{total,optional}}",
+                "total_cost": "Total Cost {{cost,optional}}",
+                "total_freespin": "Total Free Spins {{count,optional}}",
+                "total_multiplier": "Total Multiplier {{count, optional}}",
+                "total_spin_count": "Total Spin Count {{count,optional}}",
+                "total_win_amount": "Total Win Amount {{count,optional}}",
+                "net_positions": "Net Positions {{count,optional}}",
+                "total_wins": "Total Wins",
+                "turbo_spin": "Turbo Spin",
+                "watch": "Watch",
+                "wild": "Wild",
+                "win": "Win",
+                "wins": "Wins",
+                "you_have": "You Have {{count,optional}} {{set,optional}}",
+                "you_reveal": "You Reveal {{count,optional}} {{reveal,optional}}",
+                "you_set": "You Set {{count,optional}} {{set,optional}}",
+                "you_won": "You Won {{count,optional}} {{won,optional}}",
+                "rules": "Rules",
+                "your_numbers": "Your Numbers",
+                "winning_numbers": "Winning Numbers"
+            },
+            "buttons": {
+                "button_ok": "Ok",
+                "button_later": "Later",
+                "button_select": "Select",
+                "button_start": "Start",
+                "button_start_with": "$t(core.ui.buttons.button_start) ({{count}})",
+                "button_buy_bonus": "Buy Bonus",
+                "button_double_chance": "Double Chance",
+                "button_back": "Back",
+                "button_cash_out": "Cash Out",
+                "button_max": "Max",
+                "button_fast_play": "Fast Play",
+                "button_autoplay": "$t(core.ui.labels.autoplay)",
+                "button_red": "Red",
+                "button_black": "Black",
+                "button_cancel": "Cancel",
+                "button_continue": "$t(core.ui.labels.continue)",
+                "button_gamble": "$t(core.ui.labels.gamble)",
+                "button_reset": "Reset",
+                "button_histories": "$t(core.ui.labels.round_histories)",
+                "button_fullscreen": "Full Screen",
+                "button_home": "Back To Home Page",
+                "button_statistics": "$t(core.ui.labels.statistics)",
+                "button_max_bet": "$t(core.ui.labels.max_bet)",
+                "button_buy_card": "Buy Card",
+                "button_reveal_all": "Reveal",
+                "button_stop_autoplay": "Stop {{count,optional}}"
+            },
+            "messages": {
+                "info_collect_or_gamble": "Collect Or Gamble!",
+                "info_freerounds_left": "Playing free rounds. {{left}} Left",
+                "info_good_luck": "Good Luck",
+                "info_place_bet": "Place Bet",
+                "info_playing_gamble": "Playing Gamble",
+                "info_fastplay_idle": "Follow The Steps To Start $t(core.ui.labels.fast_play)",
+                "info_fastplay_running": "$t(core.ui.labels.fast_play) Is Running",
+                "info_game_resuming": "The Game Is Resuming",
+                "info_playing_for_fun": "Playing For Fun",
+                "info_freespin": "FREE SPIN <hl>{{used}}</hl> OF <hl>{{total}}</hl>",
+                "info_win": "<hl>WIN:</hl> {{win, formatNumber}}",
+                "info_freespin_left": "<hl>{{freespin}}</hl> <sm>FREE SPINS LEFT</sm>",
+                "info_freespin_multiplier": "<hl>{{freespin}}</hl> <sm>FREE SPINS</sm> <hl>x{{multiplier}}</hl> <sm>MULTIPLIER</sm>",
+                "info_match_scatter": "{{occurs}}X Pays <hl>{{payout, expressNumber}}</hl>",
+                "info_match_line": "{{line}} Line {{occurs}}X Pays = <hl>{{payout, expressNumber}}</hl>",
+                "info_autoplay_runnig": "Autoplay is running ( {{count}} )",
+                "info_playing_bonus_game": "Playing Bonus Game"
+            }
+        },
+        "winLevels": {
+            "win": "Win",
+            "big": "Big",
+            "super": "Super",
+            "mega": "Mega",
+            "epic": "Epic"
+        },
+        "paytable": {
+            "scatter_pays": {
+                "header": "Scatter",
+                "content": "Scatter Symbols Pay At Any Position On Screen. Highest Win Only Paid Per Scatter Combination"
+            },
+            "scatter_trigger": {
+                "header": "Scatter"
+            }
+        },
+        "rules": {
+            "main": {
+                "header": "$t(core.ui.labels.rules)",
+                "left_two_right": {
+                    "main": "All prizes are for combinations of a kind. All prizes are for combinations left to right, except scatters. All prizes are on selected lines, except scatters. Scatter symbols pay at any position on screen. Highest win only paid on each selected line and per scatter combination. ",
+                    "scatter_payout": "Scatter wins and line wins are added.",
+                    "paytable_info": "The paytable always shows the prizes for the current selected bet and number of lines. With your current bet, malfunction voids all pays and plays."
+                },
+                "tumble": "Symbols pay anywhere on the screen. The total number of the same symbol on the screen at the end of a spin determines the value of the win.",
+                "1024ways": "Bet is fixed on all 1024 win ways. Choose your total bet by selecting your bet multiplier. All symbols pay left to right. Only the combination with the highest win is paid. The prizes shown in the paytable correspond to the selected bet. Malfunction voids all pays and plays."
+            },
+            "scratch": {
+                "header": "$t(core.ui.labels.rules)",
+                "three_kind": {
+                    "header": "3 of a Kind – How to Play",
+                    "overview": {
+                        "header": "Overview",
+                        "content": "Reveal all hidden fields on the card. If exactly three identical symbols/amounts are revealed anywhere on the grid, the card is a winner.",
+                        "objective": "Find three matching symbols (or amounts) on the same card.\nYou may scratch each field manually or use the Reveal All function to open all fields instantly."
+                    },
+                    "win_condition": {
+                        "header": "Win Condition",
+                        "content": "Reveal three identical symbols/amounts to win. A qualifying set of three pays the amount associated with that symbol/amount."
+                    },
+                    "payout": {
+                        "header": "Payout",
+                        "content": "Each qualifying set of three identical symbols/amounts pays the value shown (e.g., three ‘40’ pays 40). Multiple winning sets may occur; total prize is the sum of all qualifying sets on the card, unless otherwise indicated in-game.",
+                        "notes": "All wins are calculated based on the current bet denomination. If no three identical symbols/amounts are revealed, the card returns no prize."
+                    }
+                },
+                "matching": {
+                    "header": "Matching Scratch – How to Play",
+                    "wining_number": {
+                        "header": "Winning Numbers",
+                        "content": "The numbers displayed in the top field are your Winning Numbers."
+                    },
+                    "your_numbers": {
+                        "header": "Your Numbers",
+                        "content": "Scratch the bottom field to reveal Your Numbers. A total of 9 numbers will be displayed in this panel."
+                    },
+                    "matching_rule": {
+                        "header": "Matching Rule",
+                        "content": "If any of Your Numbers match one or more of the Winning Numbers, you win the prize shown beneath the matched number. Multiple matches are possible (up to 5). Each match pays the prize amount shown below the matched symbol."
+                    },
+                    "prize_multipliers": {
+                        "header": "Prize Multipliers",
+                        "content": "Some games may include a Multiplier Field (e.g., 2x, 5x). If a multiplier is revealed, it will be applied to the total winnings of that card."
+                    },
+                    "outcome": {
+                        "header": "Outcome",
+                        "content": "The total payout is the sum of all matched prizes, adjusted by any applicable multiplier. If none of Your Numbers match the Winning Numbers, no prize is awarded."
+                    }
+                },
+                "winning_number": {
+                    "header": "Winning Numbers – How to Play",
+                    "overview": {
+                        "header": "Overview",
+                        "content": "Reveal all hidden fields on the card. Match any number from the 'Your Numbers' area with a number in the 'Winning Numbers' area to win the prize displayed below the matched number.",
+                        "objective": "Scratch each field manually or use the Reveal All function to uncover all fields instantly."
+                    },
+                    "win_condition": {
+                        "header": "Win Condition",
+                        "content": "If one or more of 'Your Numbers' match any of the 'Winning Numbers', you win the prize shown beneath the matched number."
+                    },
+                    "payout": {
+                        "header": "Payout",
+                        "content": "Each matched number pays the prize amount displayed directly beneath it. Multiple matches are possible, and each prize is awarded individually.",
+                        "notes": "All wins are calculated based on the current bet denomination. If no matches occur, the card returns no prize."
+                    }
+                }
+            },
+            "gamble": {
+                "header": "Gamble Rules",
+                "content": "To gamble any win press the gamble button. Winnings can be gambled up to <i>{{max_gamble_round}}</i> times.",
+                "limit": "With your current bet, a maximum of <i>{{max_gamble_amount}}</i> can be bet while gambling.\nFor higher wins gambling is not possible."
+            },
+            "freespin": {
+                "header": "Free Spins Rules",
+                "content": "Free Spins are awarded based on game-specific triggers."
+            },
+            "buy_bonus": {
+                "header": "Buy Bonus",
+                "content": "The free spins round can be instantly triggered from the base game by buying it for <bi>x{{bb_rate}}</bi> current total bet."
+            },
+            "tumble": {
+                "header": "Tumble Feature",
+                "content": "The tumble feature means that after every spin, winning combinations are paid and all winning symbols disappear. The remaining symbols fall to the bottom of the screen and the empty positions are replaced with symbols coming from above.\n\nTumbling will continue until no more winning combinations appear as a result of a tumble. There's no limit to the number of possible tumbles.\nAll wins are added to the player's balance after all of the tumbles resulted from a base spin have been played."
+            },
+            "winways": {
+                "header": "Win Ways",
+                "content": "All wins begin with the leftmost reel and pay left to right on adjacent reels.\nTotal 1024 combinations of paylines."
+            },
+            "double_chance": {
+                "header": "Buy Double Chance",
+                "content": "The chance to win free spins naturally is doubled. More scatter symbols are present on the reels for <bi>x{{dc_rate}}</bi> current total bet. When double chance is enabled, the buy bonus feature is disabled (if it exists)."
+            },
+            "paylines": {
+                "header": "Paylines",
+                "content": "{{paylines}}."
+            },
+            "progressive_jackpot": {
+                "header": "Progressive Jackpot",
+                "description": "In our game, we offer a dynamic progressive jackpot feature, which is independent of the RTP (Return To Player) value. This feature comprises different levels. Each level offers a unique winning potential, determined by the total bet amount.",
+                "levels": {
+                    "header": "Jackpot Levels and Their Increase Mechanics:",
+                    "pool": {
+                        "header": "<bi>{{name}}</bi>",
+                        "content": "Pool: <i>{{min,formatNumber}}</i> - <i>{{max,formatNumber}}</i>\nContribution Percentage: <i>{{contrib}}</i> of each bet contributes to the jackpot."
+                    }
+                },
+                "winnings": {
+                    "header": "Winning the Jackpot:",
+                    "content": "Each jackpot increases by a specific percentage of each bet placed. The increase is proportional to the bet amount, ensuring fairness across different bet sizes.\nThe jackpot accumulates until it is won. Upon winning, the player is awarded the current jackpot value.\nThe chance of winning a jackpot is random and independent of the player, game, or casino.\nThe probability of winning is proportionate to the bet amount. Higher bets increase the likelihood of hitting a jackpot.\nAll jackpot contributions and wins are recorded and transparently displayed. This includes the number of contributions, total wins, and the last win details.\nPlayers can track the growth of each jackpot in real-time, providing clarity and fairness in the jackpot formation process."
+                }
+            },
+            "malfunction": {
+                "header": "Gaming System Malfunction",
+                "content": "The operator reserves the right to withhold winnings and void wagers if a player manipulates the games in a fraudulent manner or the gaming system itself malfunctions. The definition of such a malfunction extends to an error in the published odds or pay tables, or a game not working in accordance with its published rules."
+            },
+            "auto_play": {
+                "header": "Auto Play",
+                "content": "Auto play functionality is used to get the fastest game round possible (not available on all operators and jurisdictions)"
+            },
+            "rtp": {
+                "header": "Return to Player (RTP)",
+                "content": "{{rtpdynamic,rtpdynamic}}",
+                "dynamic": {
+                    "main": "The theoretical return to player is {{rtp,percentage}}.",
+                    "buy_bonus": "The buy bonus RTP is {{bb_rtp,percentage}}.",
+                    "double_chance": "The double chance RTP is {{dc_rtp,percentage}}."
+                }
+            },
+            "version": {
+                "header": "Version",
+                "content": "Malfunctions of any kind voids all pays and plays.\nThe English version of the game rules prevails.\nText version: $t(core.version).\nGame version: {{version}}."
+            }
+        },
+        "feature": {
+            "scatter_pays": "Scatter Symbols Pay\nat Any Position On Screen.",
+            "gamble": "Choose A Gamble Option\nafter Every Single Win."
+        },
+        "help": {
+            "buy_card": "Purchases a new scratch card instantly using your current bet amount.",
+            "reveal_all": "Instantly reveals all hidden fields, displaying the full outcome of the play without manual scratching or drawing.",
+            "spin_start": "Starts A Single Spin Using Current Bet Settings",
+            "spin_stop": "Stops The Spin Quickly",
+            "spin_quick": "Plays The Game In Quick Spin Mode If Exists",
+            "collect": "Clicking This Button Collects Current Wins, If There Is A Win",
+            "autoplay_menu": "Opens Autoplay Settings If Exists",
+            "gamble": "Clicking This Button Starts A Gamble Game",
+            "bet_adjustment": "Clicking The Left And Right Arrows Increases Or Decreases The Bet. It Also Opens The Bet Settings Panel.",
+            "max_bet": "Clicking This Button Sets The Total Bet Value To Maximum.",
+            "bet_settings": "On Mobile Devices Clicking This Button Opens The Bet Settings Panel ",
+            "info": "Clicking This Button Opens The Paytable And Game Rules Panel",
+            "sound_mute": "Shows Sounds Are On, Turn Off By Touching",
+            "sound_unmute": "Shows Sounds Are Off, Turn On By Touching",
+            "clock": "Shows The Local Time",
+            "settings": "Shows Game Settings Menu",
+            "round_history": "Opens Round Histories",
+            "full_screen": "The Game Expands To Full Screen",
+            "home": "If Available, Clicking This Button Exits The Game And Returns To The Home Page",
+            "statistics": "If Available, Clicking This Button Shows The Round Statistics",
+            "close_panel": "Close Panel",
+            "page_nav": "Navigate Between Information Pages"
+        },
+        "modals": {
+            "generic": {
+                "buy_bonus": {
+                    "header": "$t(core.ui.labels.buy_bonus)",
+                    "confirm": "Are You Sure?\nYou Want To Purchase",
+                    "bonus_feature": "Bonus Feature",
+                    "freespin_feature": "Free Spins Feature"
+                },
+                "bonus_enter": {
+                    "header": "$t(core.ui.labels.congrats)",
+                    "you_won": "$t(core.ui.labels.you_won)",
+                    "bonus_game": "Bonus Game",
+                    "free_spin": "Free Spin",
+                    "continue_to_play": "Continue To Play"
+                },
+                "bonus_intro": {
+                    "header": "$t(core.ui.labels.congrats)",
+                    "you_won": "$t(core.ui.labels.you_won)",
+                    "freespin": "{{count}}",
+                    "freespin_label": "Free Spins",
+                    "you_set": "$t(core.ui.labels.you_set)",
+                    "multiplier": "{{count}}",
+                    "multiplier_label": "Multiplier"
+                },
+                "freespin_extra": {
+                    "header": "$t(core.ui.labels.congrats)",
+                    "content": "You have won {{count,optional}} Extra Free Spins."
+                },
+                "bonus_exit": {
+                    "header": "$t(core.ui.labels.congrats)",
+                    "is_over": "Free Spins Is Over",
+                    "total_win": "Free Spins Total Win",
+                    "in_freespin": "$t(core.ui.labels.in_freespin)"
+                },
+                "freeround_enter": {
+                    "header": "$t(core.ui.labels.congrats)",
+                    "content": {
+                        "no_option": "You have {{freeround}} free rounds. Bet: {{bet}}",
+                        "with_options": "You Have Won Free Round\nChoose One Of The Following Bet Options"
+                    },
+                    "radio": {
+                        "count_bet": "{{count}} Free Round Bet {{bet}}",
+                        "count_line_bet": "{{count}} Free Round Line: {{line}} Bet: {{bet}}"
+                    }
+                },
+                "freeround_exit": {
+                    "header": "Free Round Finished",
+                    "is_over": {
+                        "free_round_over": "Your Free Rounds Are Over.",
+                        "your_total_win": "Your Total Win: {{total,formatNumber}}"
+                    }
+                },
+                "ap_any_win_limit": {
+                    "header": "Any Win Limit Is Reached",
+                    "content": "You Have Reached Your Any Win Limit. Hence Autoplay Is Stopped."
+                },
+                "ap_freespin_won": {
+                    "header": "Free Spins Is Won",
+                    "content": "You Have Won Free Spins. Hence Autoplay Is Stopped."
+                },
+                "ap_lost_limit": {
+                    "header": "Loss Limit Is Reached",
+                    "content": "You Have Reached Your Loss Limit. Hence Autoplay Is Stopped."
+                },
+                "ap_single_win_limit": {
+                    "header": "Single Win Limit Is Reached",
+                    "content": "You Have Reached Your Single Win Limit. Hence Autoplay Is Stopped."
+                },
+                "ap_total_win_limit": {
+                    "header": "Total Win Limit Is Reached",
+                    "content": "You Have Reached Your Total Win Limit. Hence Autoplay Is Stopped."
+                },
+                "insuf": {
+                    "header": "Not Enought Funds",
+                    "content": {
+                        "please_deposit": "Please Deposit",
+                        "please_adjust": "Please Adjust Your Bet And Retry"
+                    }
+                },
+                "max_bet": {
+                    "header": "Maximum Bet",
+                    "content": {
+                        "all": "Your Bet Is Set To The Max.\nValue: {{value}}",
+                        "possible": "Your Bet Is Set To The Max.\nPossible Value: {{value}}"
+                    }
+                },
+                "quick_spin": {
+                    "header": "Quick Spin",
+                    "content": "It Seems You Enjoy Faster Play.\nWould You Like To Enable Quick Spin?"
+                },
+                "welcome_back": {
+                    "header": "Welcome Back",
+                    "content": "Game Will Continue Where You Left Off.\nIf you were in Free Spins, they will restart from the beginning."
+                },
+                "replay": {
+                    "header": "Game Round Replay",
+                    "content": "You are now watching a replay of your game."
+                },
+                "gamble_round_reach": {
+                    "header": "Round Reached",
+                    "content": "Gamble Game Round Reached.\nCongratulations\nYou Won: {{amount}}"
+                },
+                "error": {
+                    "header": "Something Went Wrong",
+                    "content": {
+                        "connection": "Connection Error {{code,optional}} {{message,optional}}",
+                        "check": "Please check your internet connection.\nClose the game and try to reopen it.",
+                        "service": "Service Error {{code,optional}} {{message,optional}}"
+                    }
+                }
+            }
+        },
+        "gamble": {
+            "choose": "Choose Red Or Black To Gamble Or Take The Win!",
+            "lose": "Lose",
+            "won": "Won",
+            "gamble_to_win": "Gamble To Win",
+            "gamble_amount": "Gamble Amount"
+        },
+        "fastplay": {
+            "header": "$t(core.ui.labels.fast_play)",
+            "content": "Play Many Game Rounds Automatically And Instantly Get The Resulting Win Amount",
+            "info": "You Can Stop The Process And Cash Out Anytime.\nFast Play Will Stop If A Feature Is Triggered, Showing You The Resulting Win Amount And Letting You Play The Bonus.",
+            "total_cost": "$t(core.ui.labels.total_cost)",
+            "round_count": "$t(core.ui.labels.round_count)",
+            "confirm": "Are You Sure To Start The Fast Play Action?",
+            "confirm_amount": "<hl>{{count}}</hl> ROUNDS WILL BE PLAYED WITH COST OF <hl>{{cost}}</hl>",
+            "round_played_progress": "<hl>{{count}}</hl>/{{total}} GAME ROUNDS PLAYED",
+            "game_round_played": "$t(core.ui.labels.game_round_played)",
+            "total_bet_amount": "$t(core.ui.labels.total_bet_amount)",
+            "feature_triggered": "Feature\nTriggered",
+            "will_resume": "The Fast Play Will Resume",
+            "you_won": "$t(core.ui.labels.you_won)"
+        },
+        "symbols": {
+            "wild": {
+                "name": "Wild",
+                "description": "Substitutes For All Symbols"
+            },
+            "multiplier": {
+                "name": "Multiplier",
+                "description": "Multiplies Winnings"
+            },
+            "scatter": {
+                "name": "Scatter",
+                "description": "Pays At Any Position"
+            },
+            "bonus": {
+                "name": "Bonus",
+                "description": "Triggers Bonus Game"
+            }
+        }
+    },
+    "games": {
+        "arabian-legacy": {
+            "ui": {
+                "labels": {
+                    "pick_one_target": "Pick One Target For {{for,optional}}",
+                    "press_spin_for": "Press Spin Button For {{for,optional}}",
+                    "select_one_lamp": "Select One Lamp",
+                    "select_planet": "Select One Planet To Travel",
+                    "select_island_for": "Select One Island For {{for,optional}}",
+                    "select_character_for": "Select One Character For {{for,optional}}",
+                    "select_target_for": "Select A Target For {{for,optional}}",
+                    "moving_forward": "Win: Moving Forward",
+                    "disaster_happened": "Lost: Obstacle Hit, Stay Put",
+                    "next_stage": "Going To The Next Stage",
+                    "select_coin_side": "Select A Side Of The Coin",
+                    "select_door_for": "Select A Door For {{for,optional}}",
+                    "throw_dice": "Throw Dice!",
+                    "reroll": "Reroll",
+                    "roll_dice": "Roll The Dice",
+                    "gladiator": "Gladiator",
+                    "tiger": "Tiger",
+                    "multiplier_counter": "Multiplier Counter",
+                    "select_tube_for": "Select One Tube For {{for,optional}}",
+                    "shoot_the_bottles_earn": "Shoot The Bottles To Earn {{earn}}",
+                    "select_drawer_for": "Select One Drawer For {{for,optional}}",
+                    "pick_seashell_for": "Pick A Seashell For {{for,optional}}",
+                    "select_cube_for": "Select One Cube For {{for,optional}}",
+                    "pick_treasure_for": "Pick A Treasure For {{for,optional}}",
+                    "select_pumpkin_for": "Select One Pumpkin For {{for,optional}}",
+                    "select_card_one_for": "Select One Card For {{for,optional}}",
+                    "select_card_two_for": "Select {{count}} Cards For {{for,optional}}",
+                    "pierce_the_doll_for": "Pierce the Voodoo Doll for {{for,optional}}",
+                    "choose_ship_for": "Choose A Ship For {{for,optional}}",
+                    "choose_one_ship": "Choose One Of The Ships",
+                    "pick_left": "Pick Left {{left}}",
+                    "pick_n_ingredients_for": "Pick {{count}} Ingredients For {{for,optional}}",
+                    "pick_stump": "Pick One Of The Tree Stumps To Draw A Bucket",
+                    "spin_for_count": "Spin For {{for}} Count",
+                    "n_match_gives": "Any {{count}} Match Gives {{gives}}",
+                    "choose_hero_for": "Choose A Hero To Reveal\n{{for,optional}}",
+                    "the_person_who_knows_murderer": "The Person Who Knows The Murderer!",
+                    "find_the_proof_for_multiplier": "Find The Proof For Multiplier",
+                    "select_box_for": "Select A Box For {{for,optional}}",
+                    "select_pinata_for": "Select A Pinata For {{for,optional}}",
+                    "tarot_king_of_coins": "King Of Coins",
+                    "tarot_queen_of_cups": "Queen Of Cups",
+                    "tarot_knight_of_wands": "Knight Of Wands",
+                    "tarot_page_of_swords": "Page Of Swords",
+                    "tarot_coins": "Coins",
+                    "tarot_cups": "Cups",
+                    "tarot_wands": "Wands",
+                    "tarot_swords": "Swords",
+                    "select_egg_for": "Select An Egg For {{for,optional}}",
+                    "pick_scroll_of_fortune_for": "Pick A Scroll Of Fortune For {{for,optional}}",
+                    "bag_stack": "Stacks",
+                    "collect_tnt_for_vaults": "Collect TNT To Explode Vaults",
+                    "place_tnt_on_vaults": "Place The TNT On The Vaults",
+                    "press_button_to_explode": "Press The Button To Explode TNT",
+                    "choose_knife_for": "Choose A Knife For {{for,optional}}",
+                    "knife_missed": "Missed",
+                    "select_one_box_for": "Select One Box For {{for,optional}}",
+                    "select_a_chest_for": "Select A Chest For {{for,optional}}",
+                    "bonus_item_paytable": "Bonus Item Paytable"
+                }
+            },
+            "messages": {
+                "wheel_spin": "Press Button To Spin The Wheel.",
+                "playing_bonus": "Playing Bonus Game."
+            },
+            "paytable": {
+                "scatter": {
+                    "header": "$t(core.symbols.scatter.name)",
+                    "content": "3 Or More Scatter Triggers Free Spins"
+                },
+                "bonus": {
+                    "header": "$t(core.symbols.bonus.name)",
+                    "content": "3 Or More Bonus Triggers Bonus Game. Appears On Reels 1, 3 And 5 In The Main Game"
+                },
+                "wild": {
+                    "header": "$t(core.symbols.wild.name)",
+                    "content": "Wild Symbols Replace Any Symbol On A Line Except For Scatter Symbols."
+                }
+            },
+            "rules": {
+                "main": {
+                    "content": "$t(core.rules.main.left_two_right.main) $t(core.rules.main.left_two_right.paytable_info)"
+                },
+                "bonus": {
+                    "header": "Bonus",
+                    "content": {
+                        "two_round": "Bonus game consists of 2 rounds. In each round the player chooses one container. Then the player reveals free spins and multiplier.",
+                        "wheel": {
+                            "activation": {
+                                "header": "Activation",
+                                "content": "The <bi>bonus wheel</bi> is triggered when a bonus symbol lands anywhere on the reels during the main game.\nPress the \"Spin\" button on the HUD to spin the wheel."
+                            },
+                            "mechanics": {
+                                "header": "How It Works",
+                                "content": "The <bi>bonus wheel</bi> consists of two independent wheels:\n- Free Spins wheel options: <bi>5, 8, 10, 20, 30</bi> Free Spins.\n- Multiplier wheel options: <bi>x2, x3, x5, x7, x10, x20</bi> Multipliers.\nThe wheels spin independently and stop at random, offering combinations like 20 Free Spins with x3 Multiplier."
+                            },
+                            "payouts": {
+                                "header": "Bonus Payouts",
+                                "content": "Earned Free Spins play automatically under standard game rules.\nAll wins during Free Spins are multiplied by the awarded Multiplier."
+                            },
+                            "end_of_bonus_round": {
+                                "header": "End of Bonus Round",
+                                "content": "When all Free Spins are completed, winnings are added to the balance, and the game returns to the main mode."
+                            }
+                        }
+                    }
+                }
+            },
+            "feature": {
+                "scatter": "3 Or More Scatter Symbols Gives 5, 10, 25 Free Spins",
+                "bonus": "Play Bonus Game To Get Free Spins And Win With Multipliers"
+            }
+        },
+        "hot-fruits-5": {
+            "paytable": {
+                "star": {
+                    "header": "Star Symbol",
+                    "content": "$t(core.paytable.scatter_pays.content)"
+                }
+            },
+            "rules": {
+                "main": {
+                    "content": "$t(core.rules.main.left_two_right.main) $t(core.rules.main.left_two_right.scatter_payout) $t(core.rules.main.left_two_right.paytable_info)"
+                },
+                "gamble": {
+                    "header": "$t(core.rules.gamble.header)",
+                    "content": "$t(core.rules.gamble.content)"
+                }
+            },
+            "feature": {
+                "scatter": "$t(core.feature.scatter_pays)"
+            }
+        },
+        "xtra-volt": {
+            "paytable": {
+                "star": {
+                    "header": "Star Symbol",
+                    "content": "$t(core.paytable.scatter_pays.content)"
+                }
+            },
+            "rules": {
+                "main": {
+                    "content": "$t(core.rules.main.left_two_right.main) $t(core.rules.main.left_two_right.scatter_payout) $t(core.rules.main.left_two_right.paytable_info)"
+                },
+                "gamble": {
+                    "header": "$t(core.rules.gamble.header)",
+                    "content": "$t(core.rules.gamble.content)"
+                },
+                "x_feature": {
+                    "header": "X Feature",
+                    "content": "<i>15</i> of a kind multiplies the <i>Total Win</i> by <i>5</i>\n<i>12</i> of a kind on reels 1, 2, 3, and 4 multiplies the <i>Total Win</i> by <i>4</i>\n<i>9</i> of a kind on reels 1, 2, and 3 multiplies the <i>Total Win</i> by <i>3</i>\nHighest Multiplier only awarded."
+                }
+            },
+            "feature": {
+                "combo": "Chance To Multiply Your Winnings With 5x, 4x, And 3x"
+            }
+        },
+        "freezing-wild": {
+            "paytable": {
+                "scatter": {
+                    "header": "$t(core.symbols.scatter.name)",
+                    "content": "$t(core.paytable.scatter_pays.content)\nAppears On Reels 1, 3 And 5 Only"
+                },
+                "wild": {
+                    "header": "$t(core.symbols.wild.name)",
+                    "content": "Wild Symbols Replace Any Symbol On A Line Except For Scatter Symbols. Wild Appears On Reels 2, 3 And 4 Only And Expands Over All Positions On The Reel With Every Win"
+                }
+            },
+            "rules": {
+                "main": {
+                    "content": "$t(core.rules.main.left_two_right.main) $t(core.rules.main.left_two_right.scatter_payout) $t(core.rules.main.left_two_right.paytable_info)"
+                },
+                "gamble": {
+                    "header": "$t(core.rules.gamble.header)",
+                    "content": "$t(core.rules.gamble.content)"
+                }
+            },
+            "feature": {
+                "scatter": "$t(core.feature.scatter_pays)"
+            }
+        },
+        "fruits-2-gold": {
+            "paytable": {
+                "scatter": {
+                    "header": "$t(core.symbols.scatter.name)",
+                    "content": "3 Or More Scatter Symbols Gives Free Spins."
+                },
+                "wild": {
+                    "header": "$t(core.symbols.wild.name)",
+                    "content": "Wild Symbols Replace Any Symbol On A Line Except For Scatter Symbols."
+                }
+            },
+            "rules": {
+                "main": {
+                    "content": "$t(core.rules.main.left_two_right.main) $t(core.rules.main.left_two_right.paytable_info)"
+                },
+                "gamble": {
+                    "header": "$t(core.rules.gamble.header)",
+                    "content": "$t(core.rules.gamble.content)"
+                }
+            },
+            "feature": {
+                "scatter": "3 Or More Scatter Symbols Gives 10, 20, 30 Free Spins."
+            }
+        },
+        "book-of-amon": {
+            "paytable": {
+                "book": {
+                    "header": "Book Symbol",
+                    "content": "Book Symbol Is Scatter And Wild. Substitutes For All Symbols. 5x Wild Symbols Pay According To The Wild Symbol Paytable. Catch 3 Or More Book Symbols Anywhere On The Reels To Start The Free Spins Feature."
+                }
+            },
+            "rules": {
+                "main": {
+                    "content": "$t(core.rules.main.left_two_right.main) $t(core.rules.main.left_two_right.scatter_payout) $t(core.rules.main.left_two_right.paytable_info)"
+                },
+                "gamble": {
+                    "header": "$t(core.rules.gamble.header)",
+                    "content": "$t(core.rules.gamble.content)"
+                },
+                "freespin": {
+                    "header": "Free Spins Rules",
+                    "content": "In the free spins feature, 10 free spins are awarded. Before the round starts, the player can select a symbol to be the special expanding symbol.\n\nDuring the free spins, after the payout of regular symbols, the special symbol expands vertically to cover all 3 positions on the reel.\nThe special expanding symbol pays according to its paytable on all reels, even on non-adjacent positions.\nExpansion is triggered only if enough symbols for a win are present."
+                },
+                "extra_freespin": {
+                    "header": "Extra Free Spins / Re-Trigger / Re-Pick",
+                    "content": "Hitting 3 or more book symbols during the free spins round awards 10 more free spins. The player can re-pick the special symbol after the previously triggered free spins finish. There is no limit to the number of possible re-triggers."
+                },
+                "buy_bonus": {
+                    "content": "$t(core.rules.buy_bonus.content)"
+                }
+            },
+            "feature": {
+                "book": "3 Or More Book Symbols Gives Free Spins",
+                "extends": "During Free Spins, Scatter Symbol Extends"
+            }
+        },
+        "great-fire-7s": {
+            "paytable": {
+                "bonus": {
+                    "header": "Free Spins",
+                    "content": "3 Bonus Symbols On The Screen Trigger Free Spins. The Player Must Select A Bonus Symbol To Reveal A Number Of Free Spins Between 14 And 20."
+                },
+                "hot7": {
+                    "header": "Wild Symbol",
+                    "content": "Wild Symbol Substitutes For All Symbols Except Bonus Symbol. Wild Symbol Only Appears During Free Spins."
+                }
+            },
+            "rules": {
+                "main": {
+                    "content": "$t(core.rules.main.left_two_right.main) $t(core.rules.main.left_two_right.scatter_payout) $t(core.rules.main.left_two_right.paytable_info)"
+                },
+                "gamble": {
+                    "header": "$t(core.rules.gamble.header)",
+                    "content": "$t(core.rules.gamble.content)"
+                },
+                "buy_bonus": {
+                    "content": "$t(core.rules.buy_bonus.content)"
+                }
+            },
+            "feature": {
+                "combo": "Getting Full Symbols On Reel Gives X2 Multiplier",
+                "scatter": "3 Bonus Symbols Gives 14-20 Free Spins With X2 Multiplier"
+            }
+        },
+        "sugar-pop-bonanza": {
+            "paytable": {
+                "scatter": {
+                    "header": "$t(core.paytable.scatter_trigger.header)",
+                    "content": "Scatter Symbol Is Present On Reels. 4 Or More Scatter Gives 10 Free Spins In Main Game"
+                },
+                "multiplier": {
+                    "header": "Multiplier",
+                    "content": "Multiplier Symbol Is Present On Reels. During The Free Spins Round It Stays On The Screen Until The End Of The Tumbling Sequence."
+                }
+            },
+            "rules": {
+                "main": {
+                    "header": "$t(core.rules.main.header)",
+                    "content": "$t(core.rules.main.tumble)"
+                },
+                "gamble": {
+                    "header": "$t(core.rules.gamble.header)",
+                    "content": "$t(core.rules.gamble.content)"
+                },
+                "tumble": {
+                    "header": "$t(core.rules.tumble.header)",
+                    "content": "$t(core.rules.tumble.content)"
+                },
+                "freespin": {
+                    "header": "Free Spins Rules",
+                    "content": "The free spins feature is awarded when 4 or more scatter symbols hit anywhere on the screen.\nThe round starts with 10 free spins.\nWhenever 3 or more scatter symbols hit during the free spins round, 5 additional free spins are awarded."
+                },
+                "multiplier": {
+                    "header": "Multiplier",
+                    "content": "This is the <bi>Multiplier</bi> symbol. {\"symbol\":\"MULT\"} is present on the reels only during the <bi>Free Spins round</bi> and stays on the screen until the end of the tumbling sequence.\nWhenever a {\"symbol\":\"MULT\"} symbol hits, it takes a random multiplier value of <bi>2x, 3x, 4x, 5x, 6x, 8x, 10x, 12x, 15x, 20x, 25x, 50x, or 100x</bi>.\nWhen the tumbling sequence ends, the values of all {\"symbol\":\"MULT\"} symbols on the screen are added together and the total win of the sequence is multiplied by the final value.\nSpecial reels are in play during the <bi>Free Spins round</bi>."
+                },
+                "buy_bonus": {
+                    "content": "$t(core.rules.buy_bonus.content)"
+                },
+                "double_chance": {
+                    "header": "$t(core.rules.double_chance.header)",
+                    "content": "$t(core.rules.double_chance.content)"
+                }
+            },
+            "feature": {
+                "bonus": "Symbols Pay Anywhere On The Screen\nRandom Multiplier Up To 100x In Free Spins"
+            }
+        },
+        "zeuss-war": {
+            "paytable": {
+                "scatter": {
+                    "header": "Scatter",
+                    "content": "Scatter Symbol Is Present On All Reels. 4 Or More Scatter Gives 15 Free Spins In Main Game"
+                },
+                "multiplier": {
+                    "header": "Multiplier",
+                    "content": "Multiplier Symbol Is Present On Reels. During The Free Spins Round It Stays On The Screen Until The End Of The Tumbling Sequence."
+                }
+            },
+            "rules": {
+                "main": {
+                    "header": "$t(core.rules.main.header)",
+                    "content": "$t(core.rules.main.tumble)"
+                },
+                "gamble": {
+                    "header": "$t(core.rules.gamble.header)",
+                    "content": "$t(core.rules.gamble.content)"
+                },
+                "tumble": {
+                    "header": "$t(core.rules.tumble.header)",
+                    "content": "$t(core.rules.tumble.content)"
+                },
+                "freespin": {
+                    "header": "Free Spins Rules",
+                    "content": "The <bi>Free Spins</bi> feature is awarded when 4 or more <bi>Scatter</bi> symbols hit anywhere on the screen.\n\nThe round starts with 15 free spins. During the <bi>Free Spins</bi> round, whenever a <bi>Multiplier</bi> symbol hits and the spin results in a win, the <bi>Multiplier</bi> value gets added to the total multiplier. For the whole duration of the round, whenever any new <bi>Multiplier</bi> symbol hits and results in a win, the total multiplier value is also used to multiply the win.\n\nWhenever 3 or more <bi>Scatter</bi> symbols hit during the <bi>Free Spins</bi> round, 5 additional free spins are awarded. Special reels are in play during the <bi>Free Spins</bi> round."
+                },
+                "multiplier": {
+                    "header": "Multiplier Symbol",
+                    "content": "These are the multiplier symbols.\n\nThey are present on all reels and can hit randomly during spins and tumbles in both base game and free spins.\n\nWhenever a <bi>Multiplier</bi> symbol hits, it takes a random multiplier value of <bi>2x, 3x, 4x, 5x, 6x, 8x, 10x, 12x, 15x, 20x, 25x, 50x, 100x, 250x, or 500x</bi>. When the tumbling sequence ends, the values of all <bi>Multiplier</bi> symbols on the screen are added together and the total win of the sequence is multiplied by the final value."
+                },
+                "buy_bonus": {
+                    "header": "$t(core.rules.buy_bonus.header)",
+                    "content": "$t(core.rules.buy_bonus.content)"
+                },
+                "double_chance": {
+                    "header": "$t(core.rules.double_chance.header)",
+                    "content": "$t(core.rules.double_chance.content)"
+                }
+            },
+            "feature": {
+                "bonus": "Symbols Pay Anywhere On The Screen\nRandom Multiplier Up To 500x In Free Spins\nIncreasing Multiplier In Free Spins\nWin Up To 5000x Bet"
+            }
+        },
+        "the-grand-arena": {
+            "messages": {
+                "gamble_choose_hero": "Choose A Gamble Option\nPick Your Hero To Quadruple Your Winnings"
+            },
+            "paytable": {
+                "wild": {
+                    "header": "Wild",
+                    "content": "Substitutes For All Symbols Except Scatter"
+                },
+                "scatter": {
+                    "header": "Scatter",
+                    "content": "3 Scatter Symbols Award 10 Free Spins. Each Additional Scatter Awards 2 More Free Spins."
+                }
+            },
+            "rules": {
+                "main": "$t(core.rules.main.1024ways)",
+                "cascade": {
+                    "header": "Cascade Feature",
+                    "content": "After every spin, winning combinations are paid and all winning symbols disappear.\nThe remaining symbols fall to the bottom of the screen and the empty positions are replaced with new symbols coming from above.\nWins are added to the balance after each cascade is completed.\nCascades will continue until no more winning combinations appear as a result of a cascade."
+                },
+                "gold_frame": {
+                    "header": "Gold Frame Symbols",
+                    "content": "During any spin, some symbols (excluding <i>WILD</i> and <i>SCATTER</i>) in reels <i>2</i>, <i>3</i> or <i>4</i> may appear with a gold background frame.\nAt every new round after the new symbols have cascaded down, any gold frame symbol(s) involved in a win in the previous round will be transformed into <i>WILD</i>."
+                },
+                "win_multiplier": {
+                    "header": "Win Multiplier",
+                    "content": "During any spins, all wins will be multiplied by the multiplier shown above the reels, starting with <i>x1</i> in the first round.\nAny win in the first round will increase the second round's multiplier to <i>x2</i>.\nAny win in the second round will increase the third round's multiplier to <i>x3</i>.\nAny win in the third round will increase the fourth round's multiplier to <i>x4</i>.\nAny win in the fourth round will increase the fifth and subsequent rounds' multiplier to <i>x5</i>.\nDuring freespins, the multiplier will be <i>x2</i>, <i>x4</i>, <i>x6</i>, <i>x8</i> and <i>x10</i> with respect to the cascade round <i>1</i>, <i>2</i>, <i>3</i>, <i>4</i>, and <i>5</i>.\nSubsequent cascade rounds will have a multiplier of <i>x10</i>."
+                },
+                "freespin": {
+                    "header": "Freespins Bonus",
+                    "content": "<i>3 SCATTER</i> appearing anywhere will trigger the freespins bonus awarding <i>10 freespins</i>.\nEach additional <i>SCATTER</i> will award <i>2</i> more freespins.\nThe multiplier will be <i>x2</i>, <i>x4</i>, <i>x6</i>, <i>x8</i> and <i>x10</i> with respect to the cascade round.\nFreespins bonus can be retriggered.\nFreespins are played with the same bet as the game that triggered the bonus feature."
+                },
+                "win_ways": {
+                    "header": "Win Ways",
+                    "content": "The game uses a <i>1024 ways to win</i> mechanic with <i>5 reels</i> and <i>4 rows</i>.\nAll wins begin from the <i>leftmost reel</i> and pay left to right on adjacent reels.\nA win is created when <i>3</i> or more matching symbols appear on consecutive reels, starting from the leftmost reel.\nEach reel can contain multiple winning symbols, and all possible symbol combinations across the reels are counted.\nThe total number of win ways is calculated as the product of the number of symbols that appear on each reel. \nWith <i>5 reels</i> and <i>4 symbol positions</i> per reel,\n the maximum possible combinations add up to <i>1024 ways</i> (<i>4 × 4 × 4 × 4 × 4</i>).\n<i>Scatter</i> symbols pay in any position, regardless of the win ways rule."
+                },
+                "buy_bonus": {
+                    "header": "$t(core.rules.buy_bonus.header)",
+                    "content": "$t(core.rules.buy_bonus.content)"
+                }
+            },
+            "feature": {
+                "scatter": "3 Or More Scatter Symbols Award The Free Spins Bonus"
+            }
+        },
+        "the-barn-fellows": {
+            "paytable": {
+                "myst": {
+                    "header": "MYST Symbol",
+                    "content": "Appears when the top left corner  of the reel unlocks and randomly during the freespins feature. Transforms into the same paying symbol randomly."
+                }
+            },
+            "rules": {
+                "ways_to_win": {
+                    "header": "Ways to Win",
+                    "content": "All symbols pay from <i>left to right</i> on adjacent reels starting from the <hl>leftmost reel</hl>."
+                },
+                "tumble": {
+                    "header": "Tumble Feature",
+                    "content": "The <hl>Tumble Feature</hl> means that after every spin, winning combinations are paid.\nAll <i>winning symbols</i> disappear.\nThe remaining symbols fall to the bottom of the screen and the empty positions are replaced with <i>new symbols</i> coming from above.\n<i>Tumbling</i> will continue until no more winning combinations appear as a result of a tumble or the <i>Freespins Feature</i> is triggered.\nAll wins are added to the player’s balance after all of the tumbles resulting from a base spin have been played."
+                },
+                "unlocking": {
+                    "header": "Symbol Unlocking",
+                    "content": "At the beginning of every main game, all <i>4 corners</i> of the game are covered.\nEvery <i>2 tumbles</i> unlocks one of the corners, triggering a feature every time a new corner is unlocked, adding more symbols to the grid and increasing the number of possible ways to win.\n\n• When the <hl>top left corner</hl> is unlocked, <i>Mystery Symbols</i> are revealed.\nAll <i>Mystery Symbols</i> are automatically replaced with a random paying symbol.\n\n• When the <hl>top right corner</hl> is unlocked, up to <i>3 low value symbols</i> are replaced with up to <i>3 high value symbols</i>.\n\n• When the <hl>bottom left corner</hl> is unlocked, all symbols on reels <i>1 and 2</i> are replaced with <i>big 2x2 expanded symbols</i> for the current and all subsequent tumbles.\n\n• When the <hl>bottom right corner</hl> is unlocked, all symbols on reels <i>4 and 5</i> are replaced with <i>big 2x2 expanded symbols</i> for the current and all subsequent tumbles.\n\n• After all of the corners have been unlocked and there are no more possible tumbles, the <i>Freespins Feature</i> is triggered."
+                },
+                "freespin": {
+                    "header": "Freespins Bonus",
+                    "content": "The <hl>Freespins Round</hl> is played on a full <i>5x6 grid</i> and <i>7776 ways</i>.\nThe round starts with <hl>5 freespins</hl>.\nAt every free spin, one of the following features is triggered randomly:\n\n• <hl>Mystery Symbol</hl>: Mystery symbols hit on the screen and transform into the same random paying symbol.\n\n• <hl>Symbol Transform</hl>: Up to <i>3 low paying symbols</i> on the screen transform into <i>high paying symbols</i> randomly.\n\n• <hl>Giant Symbols</hl>: Expanded <i>2x2 symbols</i> hit on reels <i>1–2</i> and <i>4–5</i> for the initial spin and all subsequent tumbles.\n<i>Special reels</i> are in play during the freespins feature.\n\nThe feature cannot be retriggered."
+                },
+                "variable_ways": {
+                    "header": "Variable Number of Ways to Win",
+                    "content": "Wins are awarded from <i>left to right</i> for adjacent symbol combinations.\nEach reel can have up to <hl>6 symbols</hl>, depending on the state of the game.\nThe maximum number of ways to win is <hl>7776</hl>.\n<i>Malfunction</i> voids all pays and plays."
+                }
+            }
+        }
+    }
+}
