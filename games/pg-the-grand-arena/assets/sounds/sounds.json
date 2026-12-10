@@ -1,0 +1,172 @@
+{
+  "assets": [
+    {
+      "id": "music",
+      "path": "assets/sounds/",
+      "assetUrl": "music.mp3",
+      "type": "sprite",
+      "channel": "music",
+      "spritemap": {
+        "batch_theme": {
+          "start": 0,
+          "end": 27.506938775510203,
+          "loop": true
+        },
+        "gamble_decide": {
+          "start": 28.5,
+          "end": 30.79877551020408,
+          "loop": true
+        },
+        "gamble_theme": {
+          "start": 32,
+          "end": 37.12,
+          "loop": true
+        },
+        "jackpot_entry": {
+          "start": 38.5,
+          "end": 51.58734693877551,
+          "loop": false
+        },
+        "jackpot_fireworks": {
+          "start": 53,
+          "end": 148.3730612244898,
+          "loop": false
+        },
+        "ambiance": {
+          "start": 149.5,
+          "end": 322.3,
+          "loop": true
+        },
+        "freespin": {
+          "start": 323,
+          "end": 380.9918367346939,
+          "loop": true
+        },
+        "bigwin": {
+          "start": 381.5,
+          "end": 409.2681632653061,
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "sfx",
+      "path": "assets/sounds/",
+      "assetUrl": "sfx.mp3",
+      "type": "sprite",
+      "channel": "sfx",
+      "spritemap": {
+        "gamble_card_reveal": {
+          "start": 0,
+          "end": 0.18285714285714286,
+          "loop": false
+        },
+        "gamble_card_shuffle": {
+          "start": 1.5,
+          "end": 1.9179591836734695,
+          "loop": true
+        },
+        "gamble_card_win": {
+          "start": 3,
+          "end": 4.593469387755102,
+          "loop": false
+        },
+        "batch_win": {
+          "start": 5.5,
+          "end": 6.388163265306122,
+          "loop": false
+        },
+        "button_click": {
+          "start": 7,
+          "end": 7.57469387755102,
+          "loop": false
+        },
+        "collect": {
+          "start": 8.5,
+          "end": 8.996326530612246,
+          "loop": false
+        },
+        "counter": {
+          "start": 10,
+          "end": 10.417959183673469,
+          "loop": true
+        },
+        "reel_spin": {
+          "start": 11.5,
+          "end": 14.242857142857144,
+          "loop": true
+        },
+        "reel_stop": {
+          "start": 15,
+          "end": 15.130612244897959,
+          "loop": false
+        },
+        "spin_button_click": {
+          "start": 16.5,
+          "end": 17.231428571428573,
+          "loop": false
+        },
+        "combo_1": {
+          "start": 18,
+          "end": 20.063673469387755,
+          "loop": false
+        },
+        "combo_2": {
+          "start": 21.5,
+          "end": 23.563673469387755,
+          "loop": false
+        },
+        "combo_3": {
+          "start": 25,
+          "end": 27.063673469387755,
+          "loop": false
+        },
+        "combo_4": {
+          "start": 28.5,
+          "end": 30.563673469387755,
+          "loop": false
+        },
+        "combo_5": {
+          "start": 32,
+          "end": 34.06367346938775,
+          "loop": false
+        },
+        "buildup_trigger": {
+          "start": 35.5,
+          "end": 47.88204081632653,
+          "loop": false
+        },
+        "scatter_match": {
+          "start": 49,
+          "end": 53.12,
+          "loop": false
+        },
+        "scatter_trigger": {
+          "start": 54.5,
+          "end": 55.571020408163264,
+          "loop": false
+        },
+        "wild_trigger": {
+          "start": 57,
+          "end": 57.88770975056689,
+          "loop": false
+        },
+        "win_1": {
+          "start": 58.5,
+          "end": 61.39959183673469,
+          "loop": false
+        },
+        "win_2": {
+          "start": 62,
+          "end": 64.35102040816327,
+          "loop": false
+        },
+        "win_3": {
+          "start": 65.5,
+          "end": 67.85102040816327,
+          "loop": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "frames": {
+    "batchButton_v2/landscape/batch_disabled": {
+      "frame": {
+        "x": 1398,
+        "y": 1,
+        "w": 82,
+        "h": 144
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 2,
+        "y": 1,
+        "w": 82,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 86,
+        "h": 150
+      }
+    },
+    "batchButton_v2/landscape/batch_normal": {
+      "frame": {
+        "x": 1398,
+        "y": 90,
+        "w": 82,
+        "h": 144
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 2,
+        "y": 1,
+        "w": 82,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 86,
+        "h": 150
+      }
+    },
+    "batchButton_v2/landscape/batch_over": {
+      "frame": {
+        "x": 1398,
+        "y": 266,
+        "w": 86,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 86,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 86,
+        "h": 150
+      }
+    },
+    "batchButton_v2/landscape/batch_pressed": {
+      "frame": {
+        "x": 1398,
+        "y": 179,
+        "w": 80,
+        "h": 140
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 3,
+        "y": 3,
+        "w": 80,
+        "h": 140
+      },
+      "sourceSize": {
+        "w": 86,
+        "h": 150
+      }
+    },
+    "batchButton_v2/portrait/batch_disabled": {
+      "frame": {
+        "x": 1398,
+        "y": 1,
+        "w": 82,
+        "h": 144
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 2,
+        "y": 1,
+        "w": 82,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 86,
+        "h": 150
+      }
+    },
+    "batchButton_v2/portrait/batch_normal": {
+      "frame": {
+        "x": 1398,
+        "y": 90,
+        "w": 82,
+        "h": 144
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 2,
+        "y": 1,
+        "w": 82,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 86,
+        "h": 150
+      }
+    },
+    "batchButton_v2/portrait/batch_over": {
+      "frame": {
+        "x": 1398,
+        "y": 266,
+        "w": 86,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 86,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 86,
+        "h": 150
+      }
+    },
+    "batchButton_v2/portrait/batch_pressed": {
+      "frame": {
+        "x": 1398,
+        "y": 179,
+        "w": 80,
+        "h": 140
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 3,
+        "y": 3,
+        "w": 80,
+        "h": 140
+      },
+      "sourceSize": {
+        "w": 86,
+        "h": 150
+      }
+    },
+    "popups/popup_portrait_1": {
+      "frame": {
+        "x": 801,
+        "y": 1,
+        "w": 495,
+        "h": 590
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 5,
+        "w": 495,
+        "h": 590
+      },
+      "sourceSize": {
+        "w": 500,
+        "h": 600
+      }
+    },
+    "popups/popup_portrait_2": {
+      "frame": {
+        "x": 1,
+        "y": 1,
+        "w": 497,
+        "h": 793
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 3,
+        "w": 497,
+        "h": 793
+      },
+      "sourceSize": {
+        "w": 500,
+        "h": 800
+      }
+    }
+  },
+  "animations": {
+    "popups/popup_portrait": [
+      "popups/popup_portrait_1",
+      "popups/popup_portrait_2"
+    ]
+  },
+  "meta": {
+    "app": "https://www.codeandweb.com/texturepacker",
+    "version": "1.1",
+    "image": "game-mobile-0@0.5x.png.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1543,
+      "h": 499
+    },
+    "scale": 0.5,
+    "smartupdate": "$TexturePacker:SmartUpdate:23691b3dab1fd47776a2b243d025394c:324b91bccbdf8ec444b367b0330c6eca:db5cd2225356ce917f75c2658c0268f2$"
+  }
+}

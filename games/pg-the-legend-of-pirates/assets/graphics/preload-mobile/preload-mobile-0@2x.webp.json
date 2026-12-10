@@ -1,0 +1,79 @@
+{
+  "frames": {
+    "background_portrait_loader": {
+      "frame": {
+        "x": 1,
+        "y": 389,
+        "w": 2160,
+        "h": 3840
+      },
+      "rotated": true,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 2160,
+        "h": 3840
+      },
+      "sourceSize": {
+        "w": 2160,
+        "h": 3840
+      }
+    },
+    "logo_landscape": {
+      "frame": {
+        "x": 1,
+        "y": 1,
+        "w": 718,
+        "h": 259
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 29,
+        "y": 0,
+        "w": 718,
+        "h": 259
+      },
+      "sourceSize": {
+        "w": 778,
+        "h": 262
+      }
+    },
+    "logo_portrait": {
+      "frame": {
+        "x": 721,
+        "y": 1,
+        "w": 1064,
+        "h": 386
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 59,
+        "y": 0,
+        "w": 1064,
+        "h": 386
+      },
+      "sourceSize": {
+        "w": 1188,
+        "h": 386
+      }
+    }
+  },
+  "meta": {
+    "app": "https://www.codeandweb.com/texturepacker",
+    "version": "1.1",
+    "image": "preload-mobile-0@2x.webp.webp",
+    "format": "RGBA8888",
+    "size": {
+      "w": 3842,
+      "h": 2550
+    },
+    "scale": 2,
+    "related_multi_packs": [
+      "preload-mobile-1@2x.webp.json"
+    ],
+    "smartupdate": "$TexturePacker:SmartUpdate:c70f4ef0b659c986eefa5749e69b9c43:527d27449eb34147550fe8c4f23cf4aa:869d68d261ff94a4b3c6179690eb4296$"
+  }
+}
