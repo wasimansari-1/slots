@@ -1,0 +1,60 @@
+{
+    "0": {
+        "showStatistics": false,
+        "clockVisibility": true,
+        "hasLossLimit": true,
+        "hasGameName": true,
+        "hasAutoSpins": true,
+        "hasQuickSpin": true,
+        "menuRestrictions": [],
+        "minimumSpinningTime": 0.5,
+        "defaultSpinTime": 1,
+        "hasTicketId": false,
+        "hasGameRoundId": true,
+        "autoplayCounts": [
+            1000
+        ],
+        "isFeaturePanelRequired": false,
+        "gamble": true,
+        "gambleRound": 5,
+        "gambleLimit": false,
+        "batchTool": true,
+        "batchRound": 320
+    },
+    "uk": {
+        "minimumSpinningTime": 2.75,
+        "defaultSpinTime": 2.75,
+        "batchTool": false,
+        "hasAutoSpins": false,
+        "hasQuickSpin": false,
+        "allowJackpot": false,
+        "allowBatching" : false,
+        "allowOutcomeBuy": false,
+        "menuRestrictions":["GameSettingsQuickSpin"]
+    },
+    "sp": {
+        "minimumSpinningTime": 2.75,
+        "defaultSpinTime": 2.75,
+        "batchTool": false
+    },
+    "lotba": {
+        "minimumSpinningTime": 2.75,
+        "defaultSpinTime": 2.75,
+        "batchTool": false
+    },
+    "lt": {
+        "minimumSpinningTime": 2.75,
+        "defaultSpinTime": 2.75,
+        "showStatistics": true,
+        "hasAutoSpins": false,
+        "autoplayCounts": [],
+        "batchTool": false
+    },
+    "it": {
+        "minimumSpinningTime": 2.75,
+        "defaultSpinTime": 2.75,
+        "showStatistics": true,
+        "hasTicketId": true,
+        "batchTool": false
+    }
+}
