@@ -4,6 +4,7 @@ const slotsCatalog = require("../config/slotsCatalog");
 const sessionStore = require("../services/sessionStore");
 const webhookService = require("../services/webhookService");
 const operatorService = require("../services/operatorService");
+const whitelistService = require("../services/whitelistService");
 
 const ADMIN_KEY = process.env.ADMIN_MASTER_KEY || "nexo_admin_master_2026";
 
@@ -54,8 +55,22 @@ router.post("/game/launch", async (req, res) => {
     secretKey = null,
     returnUrl = null,
     locale = "en-EN",
-    hideNav = true
+    hideNav = true,
+    domain = null
   } = req.body;
+
+  // Enforce Master Whitelist if domain or callbackUrl is provided
+  const checkDomain = domain || (callbackUrl ? whitelistService.extractHostFromHeader(callbackUrl) : "");
+  if (checkDomain) {
+    const wlCheck = whitelistService.isAllowed(checkDomain, req.get("host") || "");
+    if (!wlCheck.allowed) {
+      return res.status(403).json({
+        status: "error",
+        code: "DOMAIN_NOT_WHITELISTED",
+        message: wlCheck.reason
+      });
+    }
+  }
 
   const providedKey = req.get("x-api-key") || req.get("X-Api-Key") || apiKey;
   const authCheck = operatorService.verifyApiKey(operatorId, providedKey);

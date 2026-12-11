@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Master Guard | Domain Whitelist Control</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --card: #111a2e;
+      --border: #1e293b;
+      --gold: #f59e0b;
+      --green: #10b981;
+      --red: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      min-height: 100vh;
+    }
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+    }
+    .login-card h1 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+    .login-card p { font-size: 13px; color: var(--muted); margin-bottom: 22px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      background: #090d16;
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 16px;
+      outline: none;
+    }
+    input:focus { border-color: var(--gold); }
+    .btn {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #000;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 8px; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-dark { background: #1e293b; color: #fff; }
+    .err { color: #f87171; font-size: 13px; margin-bottom: 12px; display: none; }
+
+    header {
+      background: rgba(15, 23, 42, 0.9);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+    .container { max-width: 1150px; margin: 0 auto; padding: 28px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .stat-label { font-size: 12px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .stat-val { font-size: 26px; font-weight: 800; margin-top: 4px; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+    .panel-title { font-size: 16px; font-weight: 800; margin-bottom: 14px; }
+    .add-row { display: grid; grid-template-columns: 1.5fr 1fr auto; gap: 12px; align-items: start; }
+    @media (max-width: 720px) { .add-row { grid-template-columns: 1fr; } }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 11.5px; text-transform: uppercase; }
+    .pill { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 800; text-transform: uppercase; }
+    .pill-live { background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+    .pill-blocked { background: rgba(239,68,68,0.16); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+    .mono { font-family: 'JetBrains Mono', monospace; color: var(--gold); }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div id="loginView" class="login-wrap">
+    <form class="login-card" onsubmit="doLogin(event)">
+      <h1>🛡️ Master Guard Login</h1>
+      <p>Whitelist &amp; iFrame Domain Access Control</p>
+      <div id="loginErr" class="err">Invalid Master ID or Password</div>
+      <label>Master ID</label>
+      <input type="text" id="loginId" required placeholder="Enter Master ID">
+      <label>Password</label>
+      <input type="password" id="loginPass" required placeholder="Enter Password">
+      <button type="submit" class="btn" style="width:100%;">Unlock Master Panel</button>
+    </form>
+  </div>
+
+  <div id="dashView" style="display:none;">
+    <header>
+      <div class="brand">🛡️ Master Whitelist Guard <span class="pill pill-live" style="font-size:10px;">whitelist.json</span></div>
+      <div class="actions">
+        <a href="/" class="btn btn-sm btn-dark" style="text-decoration:none;">Lobby</a>
+        <a href="/docs" class="btn btn-sm btn-dark" style="text-decoration:none;">API Docs</a>
+        <button class="btn btn-sm btn-red" onclick="doLogout()">Logout</button>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="grid-3">
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Whitelist Guard</div>
+            <div class="stat-val" id="guardStateText">ON</div>
+          </div>
+          <button id="toggleGuardBtn" class="btn btn-sm btn-green" onclick="toggleGuard()">Enabled</button>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Block Direct New-Tab</div>
+            <div class="stat-val" id="directTabText">OFF</div>
+          </div>
+          <button id="toggleDirectBtn" class="btn btn-sm btn-dark" onclick="toggleDirect()">Disabled</button>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Live / Blocked Domains</div>
+            <div class="stat-val" id="countsText">0 / 0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">➕ Whitelist New Client Domain</div>
+        <div class="add-row">
+          <input type="text" id="domainInput" placeholder="e.g. clientcasino.com (without https://)" style="margin:0;">
+          <input type="text" id="clientNameInput" placeholder="Client Name (optional)" style="margin:0;">
+          <button class="btn" onclick="addDomain()">+ Add &amp; Go Live</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">🌐 Whitelisted Domains Database (<code>backend/config/whitelist.json</code>)</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Domain</th>
+              <th>Client</th>
+              <th>Status</th>
+              <th>Updated</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="domainRows">
+            <tr><td colspan="5" style="color:var(--muted);">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentState = { whitelistEnabled: true, blockDirectNewTab: false, domains: [] };
+
+    async function checkSession() {
+      const res = await fetch("/api/master/whitelist");
+      if (res.ok) {
+        currentState = await res.json();
+        showDash();
+      } else {
+        document.getElementById("loginView").style.display = "flex";
+        document.getElementById("dashView").style.display = "none";
+      }
+    }
+
+    async function doLogin(e) {
+      e.preventDefault();
+      document.getElementById("loginErr").style.display = "none";
+      const id = document.getElementById("loginId").value.trim();
+      const password = document.getElementById("loginPass").value;
+      const res = await fetch("/api/master/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, password })
+      });
+      if (res.ok) {
+        await checkSession();
+      } else {
+        document.getElementById("loginErr").style.display = "block";
+      }
+    }
+
+    async function doLogout() {
+      await fetch("/api/master/logout", { method: "POST" });
+      location.reload();
+    }
+
+    function showDash() {
+      document.getElementById("loginView").style.display = "none";
+      document.getElementById("dashView").style.display = "block";
+      render();
+    }
+
+    function render() {
+      const gOn = Boolean(currentState.whitelistEnabled);
+      document.getElementById("guardStateText").textContent = gOn ? "ACTIVE" : "OFF";
+      const gBtn = document.getElementById("toggleGuardBtn");
+      gBtn.textContent = gOn ? "ON (Click to Disable)" : "OFF (Click to Enable)";
+      gBtn.className = "btn btn-sm " + (gOn ? "btn-green" : "btn-red");
+
+      const dOn = Boolean(currentState.blockDirectNewTab);
+      document.getElementById("directTabText").textContent = dOn ? "BLOCKED" : "ALLOWED";
+      const dBtn = document.getElementById("toggleDirectBtn");
+      dBtn.textContent = dOn ? "Blocking New-Tab" : "Allowing New-Tab";
+      dBtn.className = "btn btn-sm " + (dOn ? "btn-green" : "btn-dark");
+
+      const list = currentState.domains || [];
+      const liveCount = list.filter(x => x.status === "live").length;
+      const blkCount = list.filter(x => x.status === "blocked").length;
+      document.getElementById("countsText").textContent = `${liveCount} Live / ${blkCount} Blocked`;
+
+      const tbody = document.getElementById("domainRows");
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">No domains whitelisted yet. External iframes will show "Domain Not Whitelisted".</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = list.map(d => `
+        <tr>
+          <td class="mono">${escapeHtml(d.domain)}</td>
+          <td>${escapeHtml(d.clientName || "-")}</td>
+          <td><span class="pill ${d.status === "live" ? "pill-live" : "pill-blocked"}">${d.status}</span></td>
+          <td style="color:var(--muted);font-size:12px;">${new Date(d.updatedAt || d.createdAt).toLocaleString()}</td>
+          <td>
+            <div class="actions">
+              ${d.status === "live"
+                ? `<button class="btn btn-sm btn-red" onclick="setDomainStatus('${escapeHtml(d.domain)}', 'blocked')">Block</button>`
+                : `<button class="btn btn-sm btn-green" onclick="setDomainStatus('${escapeHtml(d.domain)}', 'live')">Unblock</button>`}
+              <button class="btn btn-sm btn-dark" onclick="removeDomain('${escapeHtml(d.domain)}')">Remove</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+    }
+
+    async function toggleGuard() {
+      const res = await fetch("/api/master/settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ whitelistEnabled: !currentState.whitelistEnabled })
+      });
+      if (res.ok) { currentState = await res.json(); render(); }
+    }
+
+    async function toggleDirect() {
+      const res = await fetch("/api/master/settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ blockDirectNewTab: !currentState.blockDirectNewTab })
+      });
+      if (res.ok) { currentState = await res.json(); render(); }
+    }
+
+    async function addDomain() {
+      const domain = document.getElementById("domainInput").value.trim();
+      const clientName = document.getElementById("clientNameInput").value.trim();
+      if (!domain) return alert("Enter a domain name!");
+      const res = await fetch("/api/master/whitelist/add", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ domain, clientName })
+      });
+      if (res.ok) {
+        document.getElementById("domainInput").value = "";
+        document.getElementById("clientNameInput").value = "";
+        await checkSession();
+      }
+    }
+
+    async function setDomainStatus(domain, status) {
+      const res = await fetch("/api/master/whitelist/status", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ domain, status })
+      });
+      if (res.ok) await checkSession();
+    }
+
+    async function removeDomain(domain) {
+      if (!confirm("Remove " + domain + " from whitelist?")) return;
+      const res = await fetch("/api/master/whitelist/remove", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ domain })
+      });
+      if (res.ok) await checkSession();
+    }
+
+    checkSession();
+  </script>
+</body>
+</html>
