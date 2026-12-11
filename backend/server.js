@@ -6,6 +6,7 @@ const rgsRoutes = require("./routes/rgs");
 const apiRoutes = require("./routes/api");
 const slotsCatalog = require("./config/slotsCatalog");
 const sessionStore = require("./services/sessionStore");
+const operatorService = require("./services/operatorService");
 
 const app = express();
 const PORT = process.env.PORT || 5055;
@@ -48,6 +49,10 @@ app.use("/api/v1", apiRoutes);
 // 1c. B2B Provider Portal & Documentation Dashboard
 app.get("/provider", (req, res) => res.sendFile(path.join(__dirname, "../public/provider.html")));
 app.get("/api-docs", (req, res) => res.sendFile(path.join(__dirname, "../public/provider.html")));
+app.get("/docs", (req, res) => {
+  res.setHeader("Content-Type", "text/plain; charset=utf-8");
+  res.sendFile(path.join(__dirname, "../B2B_INTEGRATION_DOCS.md"));
+});
 
 // 2. Serve static thumbnails / cards
 app.use("/cards", express.static(path.join(__dirname, "../public/cards")));
@@ -402,6 +407,12 @@ app.get("/embed/:id", (req, res) => {
   const game = slotsCatalog.find(g => g.eventId === param || g.slug === param || g.cleanSlug === param) || slotsCatalog[0];
 
   const sid = req.query.token || req.query.sid || "sess_" + Date.now().toString(36);
+  const existingSession = sessionStore.getSession(sid);
+
+  if (process.env.STRICT_B2B_AUTH === "true" && !existingSession) {
+    return res.status(401).send("<h3>401 Unauthorized: Valid server-generated launch token required.</h3>");
+  }
+
   const userId = req.query.userId || "player_" + Date.now().toString(36);
   const balance = req.query.balance !== undefined ? Number(req.query.balance) : 1000;
   const currency = req.query.currency || "INR";
@@ -412,7 +423,7 @@ app.get("/embed/:id", (req, res) => {
   const returnUrl = req.query.returnUrl || null;
   const locale = req.query.locale || "en-EN";
 
-  // Create or retrieve session in sessionStore
+  // Create or retrieve session in sessionStore (existing server-launched session ignores URL balance tampering)
   const session = sessionStore.getOrCreateSession(sid, game.eventId, {
     userId,
     balance,
@@ -423,6 +434,12 @@ app.get("/embed/:id", (req, res) => {
     secretKey,
     returnUrl
   });
+
+  // Restrict iframe embedding to operator's allowedDomains if configured
+  const op = operatorService.getOperator(session.operatorId);
+  if (op && Array.isArray(op.allowedDomains) && op.allowedDomains.length > 0 && !op.allowedDomains.includes("*")) {
+    res.setHeader("Content-Security-Policy", `frame-ancestors 'self' ${op.allowedDomains.join(" ")}`);
+  }
 
   const host = req.get("host") || `localhost:${PORT}`;
   const baseUrl = `//${host}/`;
@@ -559,15 +576,6 @@ app.get("/embed/:id", (req, res) => {
             emitToParent("BALANCE_RESULT", data);
             emitToParent("NEXO_BALANCE_UPDATE", data);
           }).catch(() => {});
-      } else if (e.data.type === "SET_BALANCE" && e.data.balance !== undefined) {
-        fetch("/api/v1/player/balance", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ token: __nexoToken, amount: Number(e.data.balance), action: "set" })
-        })
-          .then(r => r.json())
-          .then(data => emitToParent("NEXO_BALANCE_UPDATE", data))
-          .catch(() => {});
       }
     });
   </script>

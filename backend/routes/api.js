@@ -3,6 +3,9 @@ const router = express.Router();
 const slotsCatalog = require("../config/slotsCatalog");
 const sessionStore = require("../services/sessionStore");
 const webhookService = require("../services/webhookService");
+const operatorService = require("../services/operatorService");
+
+const ADMIN_KEY = process.env.ADMIN_MASTER_KEY || "nexo_admin_master_2026";
 
 /**
  * 1. GET /api/v1/games
@@ -40,6 +43,7 @@ router.get("/games", (req, res) => {
 router.post("/game/launch", async (req, res) => {
   const {
     operatorId = "default_operator",
+    apiKey = null,
     gameId = "4",
     userId,
     userName = "Player",
@@ -53,6 +57,16 @@ router.post("/game/launch", async (req, res) => {
     hideNav = true
   } = req.body;
 
+  const providedKey = req.get("x-api-key") || req.get("X-Api-Key") || apiKey;
+  const authCheck = operatorService.verifyApiKey(operatorId, providedKey);
+  if (!authCheck.ok) {
+    return res.status(401).json({
+      status: "error",
+      code: "UNAUTHORIZED_OPERATOR",
+      message: authCheck.reason
+    });
+  }
+
   if (!userId) {
     return res.status(400).json({
       status: "error",
@@ -64,6 +78,7 @@ router.post("/game/launch", async (req, res) => {
   const game = slotsCatalog.find(g => String(g.eventId) === String(gameId) || g.slug === gameId || g.cleanSlug === gameId) || slotsCatalog[0];
 
   const resolvedWalletMode = walletMode || (callbackUrl ? "seamless" : "transfer");
+  const resolvedSecret = authCheck.operator?.secretKey || secretKey;
 
   // Create session
   const session = sessionStore.createSession({
@@ -75,7 +90,7 @@ router.post("/game/launch", async (req, res) => {
     currency,
     walletMode: resolvedWalletMode,
     callbackUrl,
-    secretKey,
+    secretKey: resolvedSecret,
     returnUrl
   });
 
@@ -139,7 +154,7 @@ router.get("/player/balance", (req, res) => {
 
 /**
  * 4. POST /api/v1/player/balance
- * Deposit or withdraw / set balance for a player session
+ * Deposit or withdraw / set balance (Protected: requires valid Operator X-Api-Key or X-Admin-Key)
  */
 router.post("/player/balance", (req, res) => {
   const { token, amount, action = "set" } = req.body;
@@ -150,6 +165,18 @@ router.post("/player/balance", (req, res) => {
   const session = sessionStore.getSession(token);
   if (!session) {
     return res.status(404).json({ status: "error", message: "Session not found" });
+  }
+
+  const providedAdmin = req.get("x-admin-key") || req.get("X-Admin-Key");
+  const providedApi = req.get("x-api-key") || req.get("X-Api-Key");
+  const op = operatorService.getOperator(session.operatorId);
+  const isAuthorized = (providedAdmin && providedAdmin === ADMIN_KEY) || (op && providedApi === op.apiKey);
+  if (!isAuthorized) {
+    return res.status(401).json({
+      status: "error",
+      code: "UNAUTHORIZED",
+      message: "Valid X-Api-Key or X-Admin-Key required to modify balance"
+    });
   }
 
   const amt = Number(amount);
@@ -238,6 +265,31 @@ router.get("/webhooks/logs", (req, res) => {
  */
 router.post("/demo/client-callback", (req, res) => {
   return res.json(webhookService.handleDemoCallback(req.body));
+});
+
+/**
+ * 9. Admin Operator Management (Create client API keys, secretKeys & allowedDomains)
+ * Protected by X-Admin-Key header
+ */
+router.get("/admin/operators", (req, res) => {
+  const providedAdmin = req.get("x-admin-key") || req.get("X-Admin-Key");
+  if (providedAdmin !== ADMIN_KEY) {
+    return res.status(401).json({ status: "error", message: "Invalid X-Admin-Key" });
+  }
+  return res.json({ status: "success", operators: operatorService.listOperators() });
+});
+
+router.post("/admin/operators", (req, res) => {
+  const providedAdmin = req.get("x-admin-key") || req.get("X-Admin-Key");
+  if (providedAdmin !== ADMIN_KEY) {
+    return res.status(401).json({ status: "error", message: "Invalid X-Admin-Key" });
+  }
+  try {
+    const op = operatorService.createOrUpdateOperator(req.body || {});
+    return res.json({ status: "success", operator: op });
+  } catch (e) {
+    return res.status(400).json({ status: "error", message: e.message });
+  }
 });
 
 module.exports = router;
