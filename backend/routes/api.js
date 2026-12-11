@@ -17,7 +17,7 @@ router.get("/games", (req, res) => {
   const protocol = req.protocol || "http";
   const baseUrl = `${protocol}://${host}`;
 
-  const games = slotsCatalog.map(g => ({
+  const games = slotsCatalog.map((g) => ({
     gameId: g.eventId,
     name: g.name,
     slug: g.slug,
@@ -27,13 +27,13 @@ router.get("/games", (req, res) => {
     rtp: g.rtp,
     thumbnailUrl: `${baseUrl}/cards/${g.slug}.jpg`,
     launchUrlTemplate: `${baseUrl}/embed/${g.eventId}?token={TOKEN}&balance={BALANCE}&userId={USER_ID}`,
-    iframeTemplate: `<iframe src="${baseUrl}/embed/${g.eventId}?token={TOKEN}&balance={BALANCE}&userId={USER_ID}" width="100%" height="100%" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>`
+    iframeTemplate: `<iframe src="${baseUrl}/embed/${g.eventId}?token={TOKEN}&balance={BALANCE}&userId={USER_ID}" width="100%" height="100%" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>`,
   }));
 
   return res.json({
     status: "success",
     total: games.length,
-    games: games
+    games: games,
   });
 });
 
@@ -78,21 +78,28 @@ router.post("/game/launch", async (req, res) => {
     return res.status(401).json({
       status: "error",
       code: "UNAUTHORIZED_OPERATOR",
-      message: authCheck.reason
+      message: authCheck.reason,
     });
   }
 
   if (!userId) {
     return res.status(400).json({
       status: "error",
-      message: "userId is required to launch game session"
+      message: "userId is required to launch game session",
     });
   }
 
   // Find game
-  const game = slotsCatalog.find(g => String(g.eventId) === String(gameId) || g.slug === gameId || g.cleanSlug === gameId) || slotsCatalog[0];
+  const game =
+    slotsCatalog.find(
+      (g) =>
+        String(g.eventId) === String(gameId) ||
+        g.slug === gameId ||
+        g.cleanSlug === gameId,
+    ) || slotsCatalog[0];
 
-  const resolvedWalletMode = walletMode || (callbackUrl ? "seamless" : "transfer");
+  const resolvedWalletMode =
+    walletMode || (callbackUrl ? "seamless" : "transfer");
   const resolvedSecret = authCheck.operator?.secretKey || secretKey;
 
   // Create session
@@ -106,7 +113,7 @@ router.post("/game/launch", async (req, res) => {
     walletMode: resolvedWalletMode,
     callbackUrl,
     secretKey: resolvedSecret,
-    returnUrl
+    returnUrl,
   });
 
   // In seamless mode with callbackUrl, fetch authoritative initial balance from operator
@@ -132,14 +139,14 @@ router.post("/game/launch", async (req, res) => {
       name: game.name,
       slug: game.slug,
       reels: game.reels,
-      paylines: game.paylines
+      paylines: game.paylines,
     },
     player: {
       userId: userId,
       userName: userName,
       balance: session.balance / 100,
-      currency: currency
-    }
+      currency: currency,
+    },
   });
 });
 
@@ -150,12 +157,16 @@ router.post("/game/launch", async (req, res) => {
 router.get("/player/balance", (req, res) => {
   const token = req.query.token;
   if (!token) {
-    return res.status(400).json({ status: "error", message: "token is required" });
+    return res
+      .status(400)
+      .json({ status: "error", message: "token is required" });
   }
 
   const session = sessionStore.getSession(token);
   if (!session) {
-    return res.status(404).json({ status: "error", message: "Session not found or expired" });
+    return res
+      .status(404)
+      .json({ status: "error", message: "Session not found or expired" });
   }
 
   return res.json({
@@ -163,7 +174,7 @@ router.get("/player/balance", (req, res) => {
     token: session.token,
     userId: session.userId,
     balance: session.balance / 100,
-    currency: session.currency
+    currency: session.currency,
   });
 });
 
@@ -174,23 +185,29 @@ router.get("/player/balance", (req, res) => {
 router.post("/player/balance", (req, res) => {
   const { token, amount, action = "set" } = req.body;
   if (!token || amount === undefined) {
-    return res.status(400).json({ status: "error", message: "token and amount are required" });
+    return res
+      .status(400)
+      .json({ status: "error", message: "token and amount are required" });
   }
 
   const session = sessionStore.getSession(token);
   if (!session) {
-    return res.status(404).json({ status: "error", message: "Session not found" });
+    return res
+      .status(404)
+      .json({ status: "error", message: "Session not found" });
   }
 
   const providedAdmin = req.get("x-admin-key") || req.get("X-Admin-Key");
   const providedApi = req.get("x-api-key") || req.get("X-Api-Key");
   const op = operatorService.getOperator(session.operatorId);
-  const isAuthorized = (providedAdmin && providedAdmin === ADMIN_KEY) || (op && providedApi === op.apiKey);
+  const isAuthorized =
+    (providedAdmin && providedAdmin === ADMIN_KEY) ||
+    (op && providedApi === op.apiKey);
   if (!isAuthorized) {
     return res.status(401).json({
       status: "error",
       code: "UNAUTHORIZED",
-      message: "Valid X-Api-Key or X-Admin-Key required to modify balance"
+      message: "Valid X-Api-Key or X-Admin-Key required to modify balance",
     });
   }
 
@@ -208,7 +225,7 @@ router.post("/player/balance", (req, res) => {
     token: session.token,
     userId: session.userId,
     newBalance: session.balance / 100,
-    currency: session.currency
+    currency: session.currency,
   });
 });
 
@@ -219,11 +236,15 @@ router.post("/player/balance", (req, res) => {
 router.get("/player/status", (req, res) => {
   const token = req.query.token;
   if (!token) {
-    return res.status(400).json({ status: "error", message: "token is required" });
+    return res
+      .status(400)
+      .json({ status: "error", message: "token is required" });
   }
   const session = sessionStore.getSession(token);
   if (!session) {
-    return res.status(404).json({ status: "error", message: "Session not found" });
+    return res
+      .status(404)
+      .json({ status: "error", message: "Session not found" });
   }
   return res.json({
     status: "success",
@@ -236,7 +257,7 @@ router.get("/player/status", (req, res) => {
     roundId: session.roundId,
     lastBet: (session.lastBet || 0) / 100,
     lastWin: (session.lastWin || 0) / 100,
-    lastRoundType: session.lastRoundType
+    lastRoundType: session.lastRoundType,
   });
 });
 
@@ -250,7 +271,7 @@ router.get("/rounds", (req, res) => {
     operatorId,
     userId,
     token,
-    limit: limit ? Number(limit) : 50
+    limit: limit ? Number(limit) : 50,
   });
   return res.json({ status: "success", total: rounds.length, rounds });
 });
@@ -258,7 +279,9 @@ router.get("/rounds", (req, res) => {
 router.get("/round/:roundId", (req, res) => {
   const round = webhookService.getRound(req.params.roundId);
   if (!round) {
-    return res.status(404).json({ status: "error", message: "Round not found" });
+    return res
+      .status(404)
+      .json({ status: "error", message: "Round not found" });
   }
   return res.json({ status: "success", round });
 });
@@ -270,7 +293,7 @@ router.get("/round/:roundId", (req, res) => {
 router.get("/webhooks/logs", (req, res) => {
   return res.json({
     status: "success",
-    logs: webhookService.getCallbackLogs(30)
+    logs: webhookService.getCallbackLogs(30),
   });
 });
 
@@ -289,15 +312,22 @@ router.post("/demo/client-callback", (req, res) => {
 router.get("/admin/operators", (req, res) => {
   const providedAdmin = req.get("x-admin-key") || req.get("X-Admin-Key");
   if (providedAdmin !== ADMIN_KEY) {
-    return res.status(401).json({ status: "error", message: "Invalid X-Admin-Key" });
+    return res
+      .status(401)
+      .json({ status: "error", message: "Invalid X-Admin-Key" });
   }
-  return res.json({ status: "success", operators: operatorService.listOperators() });
+  return res.json({
+    status: "success",
+    operators: operatorService.listOperators(),
+  });
 });
 
 router.post("/admin/operators", (req, res) => {
   const providedAdmin = req.get("x-admin-key") || req.get("X-Admin-Key");
   if (providedAdmin !== ADMIN_KEY) {
-    return res.status(401).json({ status: "error", message: "Invalid X-Admin-Key" });
+    return res
+      .status(401)
+      .json({ status: "error", message: "Invalid X-Admin-Key" });
   }
   try {
     const op = operatorService.createOrUpdateOperator(req.body || {});

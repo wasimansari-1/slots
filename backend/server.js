@@ -49,9 +49,15 @@ app.use("/rgs", rgsRoutes);
 app.use("/api/v1", apiRoutes);
 
 // 1c. B2B Provider Portal & Documentation Dashboard
-app.get("/provider", (req, res) => res.sendFile(path.join(__dirname, "../public/provider.html")));
-app.get("/api-docs", (req, res) => res.sendFile(path.join(__dirname, "../public/docs.html")));
-app.get("/docs", (req, res) => res.sendFile(path.join(__dirname, "../public/docs.html")));
+app.get("/provider", (req, res) =>
+  res.sendFile(path.join(__dirname, "../public/provider.html")),
+);
+app.get("/api-docs", (req, res) =>
+  res.sendFile(path.join(__dirname, "../public/docs.html")),
+);
+app.get("/docs", (req, res) =>
+  res.sendFile(path.join(__dirname, "../public/docs.html")),
+);
 app.get("/docs.md", (req, res) => {
   res.setHeader("Content-Type", "text/plain; charset=utf-8");
   res.sendFile(path.join(__dirname, "../B2B_INTEGRATION_DOCS.md"));
@@ -135,19 +141,22 @@ app.use("/cards", express.static(path.join(__dirname, "../public/cards")));
 // Safe Asset Fallback Constants (Guarantees Pixi never crashes on missing assets)
 const TRANSPARENT_WEBP = Buffer.from(
   "UklGRkAAAABXRUJQVlA4WAoAAAAQAAAAAAAAAAAAQUxQSAIAAAAAAFZQOCAYAAAAMAEAnQEqAQABAAFAJiWkAANwAP79NvgA",
-  "base64"
+  "base64",
 );
 const TRANSPARENT_PNG = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=",
-  "base64"
+  "base64",
 );
 const SILENT_MP3 = Buffer.from(
   "//uQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWGluZwAAAA8AAAACAAACcQCA",
-  "base64"
+  "base64",
 );
 function createDummyTPJson(relPath) {
   const baseName = path.basename(relPath || "atlas").replace(/\.json$/, "");
-  const imgName = (relPath && relPath.includes(".webp")) ? `${baseName}.webp` : `${baseName}.png`;
+  const imgName =
+    relPath && relPath.includes(".webp")
+      ? `${baseName}.webp`
+      : `${baseName}.png`;
   return JSON.stringify({
     frames: {},
     meta: {
@@ -156,8 +165,8 @@ function createDummyTPJson(relPath) {
       image: imgName,
       format: "RGBA8888",
       size: { w: 1, h: 1 },
-      scale: 1
-    }
+      scale: 1,
+    },
   });
 }
 
@@ -174,13 +183,19 @@ function resolveLocalAsset(slug, relPath) {
   if (relPath.endsWith(".webp") && fs.existsSync(localPath + ".webp")) {
     return localPath + ".webp";
   }
-  if (relPath.endsWith(".webp.webp") && fs.existsSync(localPath.replace(/\.webp\.webp$/, ".webp"))) {
+  if (
+    relPath.endsWith(".webp.webp") &&
+    fs.existsSync(localPath.replace(/\.webp\.webp$/, ".webp"))
+  ) {
     return localPath.replace(/\.webp\.webp$/, ".webp");
   }
   if (relPath.endsWith(".png") && fs.existsSync(localPath + ".png")) {
     return localPath + ".png";
   }
-  if (relPath.endsWith(".png.png") && fs.existsSync(localPath.replace(/\.png\.png$/, ".png"))) {
+  if (
+    relPath.endsWith(".png.png") &&
+    fs.existsSync(localPath.replace(/\.png\.png$/, ".png"))
+  ) {
     return localPath.replace(/\.png\.png$/, ".png");
   }
 
@@ -188,17 +203,25 @@ function resolveLocalAsset(slug, relPath) {
   const resMatch = relPath.match(/@([0-9.]+)x/);
   if (resMatch) {
     const curRes = resMatch[0]; // e.g. "@0.25x"
-    const candidateResolutions = ["@0.5x", "@1x", "@2x", "@0.25x"].filter(r => r !== curRes);
+    const candidateResolutions = ["@0.5x", "@1x", "@2x", "@0.25x"].filter(
+      (r) => r !== curRes,
+    );
     for (const altRes of candidateResolutions) {
       const altRelPath = relPath.replace(curRes, altRes);
       const altLocalPath = path.join(basePath, altRelPath);
       if (fs.existsSync(altLocalPath) && fs.statSync(altLocalPath).isFile()) {
         return altLocalPath;
       }
-      if (altRelPath.endsWith(".webp") && fs.existsSync(altLocalPath + ".webp")) {
+      if (
+        altRelPath.endsWith(".webp") &&
+        fs.existsSync(altLocalPath + ".webp")
+      ) {
         return altLocalPath + ".webp";
       }
-      if (altRelPath.endsWith(".webp.webp") && fs.existsSync(altLocalPath.replace(/\.webp\.webp$/, ".webp"))) {
+      if (
+        altRelPath.endsWith(".webp.webp") &&
+        fs.existsSync(altLocalPath.replace(/\.webp\.webp$/, ".webp"))
+      ) {
         return altLocalPath.replace(/\.webp\.webp$/, ".webp");
       }
       if (altRelPath.endsWith(".png") && fs.existsSync(altLocalPath + ".png")) {
@@ -216,15 +239,18 @@ function resolveLocalAsset(slug, relPath) {
       for (const gf of gameFolders) {
         if (gf === slug) continue;
         const candidatePath = path.join(gamesDir, gf, "assets", fileName);
-        if (fs.existsSync(candidatePath) && fs.statSync(candidatePath).isFile()) {
+        if (
+          fs.existsSync(candidatePath) &&
+          fs.statSync(candidatePath).isFile()
+        ) {
           try {
             fs.mkdirSync(path.dirname(localPath), { recursive: true });
             fs.copyFileSync(candidatePath, localPath);
-          } catch(e) {}
+          } catch (e) {}
           return candidatePath;
         }
       }
-    } catch(e) {}
+    } catch (e) {}
   }
 
   return null;
@@ -245,14 +271,21 @@ app.use("/game/:slug/assets", async (req, res, next) => {
   const upstreamUrl = `https://games.globalplay9379.com/remastered/${slug}/assets${relPath}`;
   try {
     let upstreamRes = await fetch(upstreamUrl, {
-      headers: { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)" }
+      headers: {
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)",
+      },
     });
 
     // If 404 and it's a webp or png, try with double extension (.webp.webp or .png.png)
-    if (!upstreamRes.ok && (relPath.endsWith(".webp") || relPath.endsWith(".png"))) {
+    if (
+      !upstreamRes.ok &&
+      (relPath.endsWith(".webp") || relPath.endsWith(".png"))
+    ) {
       const ext = path.extname(relPath);
       const doubleRes = await fetch(upstreamUrl + ext, {
-        headers: { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)" }
+        headers: {
+          "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)",
+        },
       });
       if (doubleRes.ok) {
         upstreamRes = doubleRes;
@@ -261,7 +294,13 @@ app.use("/game/:slug/assets", async (req, res, next) => {
 
     if (upstreamRes.ok) {
       const buffer = Buffer.from(await upstreamRes.arrayBuffer());
-      const localPath = path.join(__dirname, "../games", slug, "assets", relPath);
+      const localPath = path.join(
+        __dirname,
+        "../games",
+        slug,
+        "assets",
+        relPath,
+      );
       fs.mkdirSync(path.dirname(localPath), { recursive: true });
       fs.writeFileSync(localPath, buffer);
       // Also save copy with/without double ext if image
@@ -270,9 +309,12 @@ app.use("/game/:slug/assets", async (req, res, next) => {
       } else if (relPath.endsWith(".webp.webp")) {
         fs.writeFileSync(localPath.replace(/\.webp\.webp$/, ".webp"), buffer);
       }
-      console.log(`📥 [Auto-Cached] ${slug}/assets${relPath} (${buffer.length} bytes)`);
+      console.log(
+        `📥 [Auto-Cached] ${slug}/assets${relPath} (${buffer.length} bytes)`,
+      );
 
-      const contentType = upstreamRes.headers.get("content-type") || "application/octet-stream";
+      const contentType =
+        upstreamRes.headers.get("content-type") || "application/octet-stream";
       res.setHeader("Content-Type", contentType);
       return res.send(buffer);
     }
@@ -296,14 +338,20 @@ app.use("/game/:slug/assets", async (req, res, next) => {
     return res.status(200).send(SILENT_MP3);
   }
   if (relPath.endsWith(".atlas")) {
-    const fallbackAtlas = path.join(__dirname, "../games/pg-gladiator/assets/spine/buildup.atlas");
+    const fallbackAtlas = path.join(
+      __dirname,
+      "../games/pg-gladiator/assets/spine/buildup.atlas",
+    );
     if (fs.existsSync(fallbackAtlas)) {
       res.setHeader("Content-Type", "text/plain");
       return res.status(200).sendFile(fallbackAtlas);
     }
   }
   if (relPath.endsWith(".skel")) {
-    const fallbackSkel = path.join(__dirname, "../games/pg-gladiator/assets/spine/buildup.skel");
+    const fallbackSkel = path.join(
+      __dirname,
+      "../games/pg-gladiator/assets/spine/buildup.skel",
+    );
     if (fs.existsSync(fallbackSkel)) {
       res.setHeader("Content-Type", "application/octet-stream");
       return res.status(200).sendFile(fallbackSkel);
@@ -316,7 +364,11 @@ app.use("/game/:slug/assets", async (req, res, next) => {
 // 4. Smart Root Assets Handler (/assets/fonts, /assets/locales, etc.)
 app.use("/assets", async (req, res, next) => {
   const relPath = req.path;
-  const localPath = path.join(__dirname, "../games/pg-arabian-legacy/assets", relPath);
+  const localPath = path.join(
+    __dirname,
+    "../games/pg-arabian-legacy/assets",
+    relPath,
+  );
   if (fs.existsSync(localPath) && fs.statSync(localPath).isFile()) {
     return res.sendFile(localPath);
   }
@@ -324,14 +376,17 @@ app.use("/assets", async (req, res, next) => {
   const upstreamUrl = `https://games.globalplay9379.com/assets${relPath}`;
   try {
     const upstreamRes = await fetch(upstreamUrl, {
-      headers: { "User-Agent": "Mozilla/5.0" }
+      headers: { "User-Agent": "Mozilla/5.0" },
     });
     if (upstreamRes.ok) {
       const buffer = Buffer.from(await upstreamRes.arrayBuffer());
       fs.mkdirSync(path.dirname(localPath), { recursive: true });
       fs.writeFileSync(localPath, buffer);
-      console.log(`📥 [Auto-Cached Root Asset] /assets${relPath} (${buffer.length} bytes)`);
-      const contentType = upstreamRes.headers.get("content-type") || "application/octet-stream";
+      console.log(
+        `📥 [Auto-Cached Root Asset] /assets${relPath} (${buffer.length} bytes)`,
+      );
+      const contentType =
+        upstreamRes.headers.get("content-type") || "application/octet-stream";
       res.setHeader("Content-Type", contentType);
       return res.send(buffer);
     }
@@ -345,22 +400,31 @@ app.use("/assets", async (req, res, next) => {
 });
 
 // 5. Serve all static game clients (index.html, etc.) with no-cache headers to ensure immediate updates
-app.use("/game", express.static(path.join(__dirname, "../games"), {
-  setHeaders: (res, path) => {
-    res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
-    res.setHeader("Pragma", "no-cache");
-    res.setHeader("Expires", "0");
-  }
-}));
+app.use(
+  "/game",
+  express.static(path.join(__dirname, "../games"), {
+    setHeaders: (res, path) => {
+      res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+      res.setHeader("Pragma", "no-cache");
+      res.setHeader("Expires", "0");
+    },
+  }),
+);
 
 // 6. Universal Game Launch Route (/play/:identifier) with Clean URL & Demo Header
 app.get("/play/:id", (req, res) => {
   const param = req.params.id;
-  const game = slotsCatalog.find(g => g.eventId === param || g.slug === param || g.cleanSlug === param) || slotsCatalog[0];
+  const game =
+    slotsCatalog.find(
+      (g) => g.eventId === param || g.slug === param || g.cleanSlug === param,
+    ) || slotsCatalog[0];
 
   const sid = req.query.sid || "local_player_" + Date.now().toString(36);
   const locale = req.query.locale || "en-EN";
-  sessionStore.getOrCreateSession(sid, game.eventId, { balance: 1000, currency: "INR" });
+  sessionStore.getOrCreateSession(sid, game.eventId, {
+    balance: 1000,
+    currency: "INR",
+  });
   const host = req.get("host") || `localhost:${PORT}`;
   const baseUrl = `//${host}/`;
 
@@ -372,7 +436,10 @@ app.get("/play/:id", (req, res) => {
     batch: "rgs/batchengine.js",
     baseUrl: baseUrl,
     updateBalanceInterval: 30000,
-    betMultipliers: [90, 180, 270, 450, 900, 1350, 2700, 4500, 9000, 18000, 27000, 45000, 67500, 90000],
+    betMultipliers: [
+      90, 180, 270, 450, 900, 1350, 2700, 4500, 9000, 18000, 27000, 45000,
+      67500, 90000,
+    ],
     defaultCoinIndex: 0,
     initialBetMultiplierIndex: 0,
     denom: 0.01,
@@ -389,7 +456,7 @@ app.get("/play/:id", (req, res) => {
     rtp: ["96.06"],
     rtpdc: "",
     rtpbb: "",
-    tt: { tt_wallet_token: "", tt_wallet_game_id: "" }
+    tt: { tt_wallet_token: "", tt_wallet_game_id: "" },
   };
 
   const queryParams = {
@@ -398,16 +465,24 @@ app.get("/play/:id", (req, res) => {
     allowFullscreen: "true",
     locale: locale,
     languageURL: `/game/${game.slug}/assets/locales/`,
-    jurisdictionID: "0"
+    jurisdictionID: "0",
   };
 
   const queryString = Object.keys(queryParams)
-    .map(key => encodeURIComponent(key) + "=" + encodeURIComponent(queryParams[key]))
+    .map(
+      (key) =>
+        encodeURIComponent(key) + "=" + encodeURIComponent(queryParams[key]),
+    )
     .join("&");
 
   const targetSlug = game.slug;
-  const specificPath = path.join(__dirname, `../games/${targetSlug}/index.html`);
-  const activeSlug = fs.existsSync(specificPath) ? targetSlug : "pg-the-legend-of-pirates";
+  const specificPath = path.join(
+    __dirname,
+    `../games/${targetSlug}/index.html`,
+  );
+  const activeSlug = fs.existsSync(specificPath)
+    ? targetSlug
+    : "pg-the-legend-of-pirates";
 
   const frameSrc = `/game/${activeSlug}/index.html?in_portal=1&v=${Date.now()}&${queryString}#${encodeURI(JSON.stringify(hashParams))}`;
 
@@ -479,7 +554,10 @@ app.get("/play/:id", (req, res) => {
 // 6b. Clean B2B Embed Route for External Operators (100% Full-bleed iFrame, Zero Headers, postMessage Bridge)
 app.get("/embed/:id", (req, res) => {
   const param = req.params.id;
-  const game = slotsCatalog.find(g => g.eventId === param || g.slug === param || g.cleanSlug === param) || slotsCatalog[0];
+  const game =
+    slotsCatalog.find(
+      (g) => g.eventId === param || g.slug === param || g.cleanSlug === param,
+    ) || slotsCatalog[0];
 
   // Master Domain Whitelist Enforcement
   const reqHost = whitelistService.extractHostFromHeader(req.headers.origin || req.headers.referer || req.query.domain || "");
@@ -489,19 +567,26 @@ app.get("/embed/:id", (req, res) => {
     return res.status(403).send(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Not Whitelisted</title><style>body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#070b14;color:#f8fafc;font-family:sans-serif;text-align:center;padding:24px}.box{background:#111a2e;border:1px solid #ef4444;border-radius:16px;padding:32px;max-width:440px}h2{color:#f87171;margin:0 0 10px}p{color:#94a3b8;font-size:14px;margin:0}</style></head><body><div class="box"><h2>⛔ Domain Not Whitelisted</h2><p>${wlCheck.reason}</p></div></body></html>`);
   }
 
-  const sid = req.query.token || req.query.sid || "sess_" + Date.now().toString(36);
+  const sid =
+    req.query.token || req.query.sid || "sess_" + Date.now().toString(36);
   const existingSession = sessionStore.getSession(sid);
 
   if (process.env.STRICT_B2B_AUTH === "true" && !existingSession) {
-    return res.status(401).send("<h3>401 Unauthorized: Valid server-generated launch token required.</h3>");
+    return res
+      .status(401)
+      .send(
+        "<h3>401 Unauthorized: Valid server-generated launch token required.</h3>",
+      );
   }
 
   const userId = req.query.userId || "player_" + Date.now().toString(36);
-  const balance = req.query.balance !== undefined ? Number(req.query.balance) : 1000;
+  const balance =
+    req.query.balance !== undefined ? Number(req.query.balance) : 1000;
   const currency = req.query.currency || "INR";
   const callbackUrl = req.query.callbackUrl || null;
   const operatorId = req.query.operatorId || "direct";
-  const walletMode = req.query.walletMode || (callbackUrl ? "seamless" : "transfer");
+  const walletMode =
+    req.query.walletMode || (callbackUrl ? "seamless" : "transfer");
   const secretKey = req.query.secretKey || null;
   const returnUrl = req.query.returnUrl || null;
   const locale = req.query.locale || "en-EN";
@@ -515,13 +600,21 @@ app.get("/embed/:id", (req, res) => {
     operatorId,
     walletMode,
     secretKey,
-    returnUrl
+    returnUrl,
   });
 
   // Restrict iframe embedding to operator's allowedDomains or live Master Whitelist domains
   const op = operatorService.getOperator(session.operatorId);
-  if (op && Array.isArray(op.allowedDomains) && op.allowedDomains.length > 0 && !op.allowedDomains.includes("*")) {
-    res.setHeader("Content-Security-Policy", `frame-ancestors 'self' ${op.allowedDomains.join(" ")}`);
+  if (
+    op &&
+    Array.isArray(op.allowedDomains) &&
+    op.allowedDomains.length > 0 &&
+    !op.allowedDomains.includes("*")
+  ) {
+    res.setHeader(
+      "Content-Security-Policy",
+      `frame-ancestors 'self' ${op.allowedDomains.join(" ")}`,
+    );
   } else if (whitelistService.getAll().whitelistEnabled) {
     const live = whitelistService.getLiveDomains();
     const frameSrcList = live.flatMap(d => [`https://${d}`, `https://*.${d}`, `http://${d}`, `http://*.${d}`]);
@@ -539,7 +632,10 @@ app.get("/embed/:id", (req, res) => {
     batch: "rgs/batchengine.js",
     baseUrl: baseUrl,
     updateBalanceInterval: 30000,
-    betMultipliers: [90, 180, 270, 450, 900, 1350, 2700, 4500, 9000, 18000, 27000, 45000, 67500, 90000],
+    betMultipliers: [
+      90, 180, 270, 450, 900, 1350, 2700, 4500, 9000, 18000, 27000, 45000,
+      67500, 90000,
+    ],
     defaultCoinIndex: 0,
     initialBetMultiplierIndex: 0,
     denom: 0.01,
@@ -556,7 +652,7 @@ app.get("/embed/:id", (req, res) => {
     rtp: ["96.06"],
     rtpdc: "",
     rtpbb: "",
-    tt: { tt_wallet_token: "", tt_wallet_game_id: "" }
+    tt: { tt_wallet_token: "", tt_wallet_game_id: "" },
   };
 
   const queryParams = {
@@ -565,16 +661,24 @@ app.get("/embed/:id", (req, res) => {
     allowFullscreen: "true",
     locale: locale,
     languageURL: `/game/${game.slug}/assets/locales/`,
-    jurisdictionID: "0"
+    jurisdictionID: "0",
   };
 
   const queryString = Object.keys(queryParams)
-    .map(key => encodeURIComponent(key) + "=" + encodeURIComponent(queryParams[key]))
+    .map(
+      (key) =>
+        encodeURIComponent(key) + "=" + encodeURIComponent(queryParams[key]),
+    )
     .join("&");
 
   const targetSlug = game.slug;
-  const specificPath = path.join(__dirname, `../games/${targetSlug}/index.html`);
-  const activeSlug = fs.existsSync(specificPath) ? targetSlug : "pg-the-legend-of-pirates";
+  const specificPath = path.join(
+    __dirname,
+    `../games/${targetSlug}/index.html`,
+  );
+  const activeSlug = fs.existsSync(specificPath)
+    ? targetSlug
+    : "pg-the-legend-of-pirates";
 
   const frameSrc = `/game/${activeSlug}/index.html?in_embed=1&${queryString}#${encodeURI(JSON.stringify(hashParams))}`;
 
@@ -674,7 +778,7 @@ app.get("/embed/:id", (req, res) => {
 app.get("/api/slots", (req, res) => {
   res.json({
     total: slotsCatalog.length,
-    games: slotsCatalog
+    games: slotsCatalog,
   });
 });
 
@@ -765,13 +869,14 @@ app.get("/", (req, res) => {
 
   <div class="container">
     <div class="grid" id="gamesGrid">
-      ${slotsCatalog.map(g => {
-        const ext = g.thumbnailUrl.endsWith(".gif") ? ".gif" : ".jpg";
-        const localImg = `/cards/${g.slug}${ext}`;
-        return `
+      ${slotsCatalog
+        .map((g) => {
+          const ext = g.thumbnailUrl.endsWith(".gif") ? ".gif" : ".jpg";
+          const localImg = `/cards/${g.slug}${ext}`;
+          return `
         <a href="/play/${g.eventId}" class="card" data-name="${g.name.toLowerCase()}" data-group="${g.group.toLowerCase()}">
           <div class="card-thumb">
-            <span class="badge-provider">${g.group ? g.group.toUpperCase() : 'SLOTS'}</span>
+            <span class="badge-provider">${g.group ? g.group.toUpperCase() : "SLOTS"}</span>
             <img src="${localImg}" alt="${g.name}" loading="lazy" onerror="this.src='${g.thumbnailUrl}'">
             <div class="play-overlay">
               <div class="play-circle">▶</div>
@@ -786,7 +891,8 @@ app.get("/", (req, res) => {
           </div>
         </a>
         `;
-      }).join("")}
+        })
+        .join("")}
     </div>
   </div>
 
@@ -829,7 +935,9 @@ app.get("/", (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`=======================================================`);
-  console.log(`🚀 NexoRNG 142+ Slots Engine running on http://localhost:${PORT}`);
+  console.log(
+    `🚀 NexoRNG 142+ Slots Engine running on http://localhost:${PORT}`,
+  );
   console.log(`🎰 Standalone Lobby: http://localhost:${PORT}/`);
   console.log(`🛡️ Universal RGS Engine: http://localhost:${PORT}/rgs/engine`);
   console.log(`=======================================================`);
