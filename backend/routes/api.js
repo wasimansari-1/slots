@@ -56,18 +56,23 @@ router.post("/game/launch", async (req, res) => {
     returnUrl = null,
     locale = "en-EN",
     hideNav = true,
-    domain = null
+    domain = null,
   } = req.body;
 
   // Enforce Master Whitelist if domain or callbackUrl is provided
-  const checkDomain = domain || (callbackUrl ? whitelistService.extractHostFromHeader(callbackUrl) : "");
+  const checkDomain =
+    domain ||
+    (callbackUrl ? whitelistService.extractHostFromHeader(callbackUrl) : "");
   if (checkDomain) {
-    const wlCheck = whitelistService.isAllowed(checkDomain, req.get("host") || "");
+    const wlCheck = whitelistService.isAllowed(
+      checkDomain,
+      req.get("host") || "",
+    );
     if (!wlCheck.allowed) {
       return res.status(403).json({
         status: "error",
         code: "DOMAIN_NOT_WHITELISTED",
-        message: wlCheck.reason
+        message: wlCheck.reason,
       });
     }
   }

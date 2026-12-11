@@ -66,39 +66,58 @@ app.get("/docs.md", (req, res) => {
 // 1d. Master Whitelist Guard Route & API (ID: Igwasim / Pass: Asdf1234)
 const MASTER_ID = process.env.MASTER_ID || "Igwasim";
 const MASTER_PASS = process.env.MASTER_PASS || "Asdf1234";
-const MASTER_COOKIE_SECRET = process.env.MASTER_COOKIE_SECRET || crypto.randomBytes(32).toString("hex");
+const MASTER_COOKIE_SECRET =
+  process.env.MASTER_COOKIE_SECRET || crypto.randomBytes(32).toString("hex");
 
 function getMasterToken() {
-  return crypto.createHmac("sha256", MASTER_COOKIE_SECRET).update(MASTER_ID).digest("hex");
+  return crypto
+    .createHmac("sha256", MASTER_COOKIE_SECRET)
+    .update(MASTER_ID)
+    .digest("hex");
 }
 
 function parseCookies(cookieHeader) {
   const out = {};
   if (!cookieHeader) return out;
-  cookieHeader.split(";").forEach(pair => {
+  cookieHeader.split(";").forEach((pair) => {
     const idx = pair.indexOf("=");
-    if (idx > -1) out[pair.slice(0, idx).trim()] = decodeURIComponent(pair.slice(idx + 1).trim());
+    if (idx > -1)
+      out[pair.slice(0, idx).trim()] = decodeURIComponent(
+        pair.slice(idx + 1).trim(),
+      );
   });
   return out;
 }
 
 function requireMasterAuth(req, res, next) {
   const cookies = parseCookies(req.headers.cookie);
-  if (cookies.nexo_master_auth && cookies.nexo_master_auth === getMasterToken()) {
+  if (
+    cookies.nexo_master_auth &&
+    cookies.nexo_master_auth === getMasterToken()
+  ) {
     return next();
   }
-  return res.status(401).json({ status: "error", message: "Master authentication required" });
+  return res
+    .status(401)
+    .json({ status: "error", message: "Master authentication required" });
 }
 
-app.get("/master", (req, res) => res.sendFile(path.join(__dirname, "../public/master.html")));
+app.get("/master", (req, res) =>
+  res.sendFile(path.join(__dirname, "../public/master.html")),
+);
 
 app.post("/api/master/login", (req, res) => {
   const { id, password } = req.body || {};
   if (id === MASTER_ID && password === MASTER_PASS) {
-    res.setHeader("Set-Cookie", `nexo_master_auth=${getMasterToken()}; Path=/; HttpOnly; SameSite=Lax`);
+    res.setHeader(
+      "Set-Cookie",
+      `nexo_master_auth=${getMasterToken()}; Path=/; HttpOnly; SameSite=Lax`,
+    );
     return res.json({ status: "success" });
   }
-  return res.status(401).json({ status: "error", message: "Invalid credentials" });
+  return res
+    .status(401)
+    .json({ status: "error", message: "Invalid credentials" });
 });
 
 app.post("/api/master/logout", (req, res) => {
@@ -126,7 +145,10 @@ app.post("/api/master/whitelist/add", requireMasterAuth, (req, res) => {
 app.post("/api/master/whitelist/status", requireMasterAuth, (req, res) => {
   const { domain, status } = req.body || {};
   const entry = whitelistService.setStatus(domain, status);
-  if (!entry) return res.status(404).json({ status: "error", message: "Domain not found" });
+  if (!entry)
+    return res
+      .status(404)
+      .json({ status: "error", message: "Domain not found" });
   return res.json({ status: "success", entry });
 });
 
@@ -560,11 +582,17 @@ app.get("/embed/:id", (req, res) => {
     ) || slotsCatalog[0];
 
   // Master Domain Whitelist Enforcement
-  const reqHost = whitelistService.extractHostFromHeader(req.headers.origin || req.headers.referer || req.query.domain || "");
+  const reqHost = whitelistService.extractHostFromHeader(
+    req.headers.origin || req.headers.referer || req.query.domain || "",
+  );
   const wlCheck = whitelistService.isAllowed(reqHost, req.get("host") || "");
   if (!wlCheck.allowed) {
     res.setHeader("Content-Security-Policy", "frame-ancestors 'self'");
-    return res.status(403).send(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Not Whitelisted</title><style>body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#070b14;color:#f8fafc;font-family:sans-serif;text-align:center;padding:24px}.box{background:#111a2e;border:1px solid #ef4444;border-radius:16px;padding:32px;max-width:440px}h2{color:#f87171;margin:0 0 10px}p{color:#94a3b8;font-size:14px;margin:0}</style></head><body><div class="box"><h2>⛔ Domain Not Whitelisted</h2><p>${wlCheck.reason}</p></div></body></html>`);
+    return res
+      .status(403)
+      .send(
+        `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Not Whitelisted</title><style>body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#070b14;color:#f8fafc;font-family:sans-serif;text-align:center;padding:24px}.box{background:#111a2e;border:1px solid #ef4444;border-radius:16px;padding:32px;max-width:440px}h2{color:#f87171;margin:0 0 10px}p{color:#94a3b8;font-size:14px;margin:0}</style></head><body><div class="box"><h2>⛔ Domain Not Whitelisted</h2><p>${wlCheck.reason}</p></div></body></html>`,
+      );
   }
 
   const sid =
@@ -617,8 +645,16 @@ app.get("/embed/:id", (req, res) => {
     );
   } else if (whitelistService.getAll().whitelistEnabled) {
     const live = whitelistService.getLiveDomains();
-    const frameSrcList = live.flatMap(d => [`https://${d}`, `https://*.${d}`, `http://${d}`, `http://*.${d}`]);
-    res.setHeader("Content-Security-Policy", `frame-ancestors 'self' ${frameSrcList.join(" ")}`.trim());
+    const frameSrcList = live.flatMap((d) => [
+      `https://${d}`,
+      `https://*.${d}`,
+      `http://${d}`,
+      `http://*.${d}`,
+    ]);
+    res.setHeader(
+      "Content-Security-Policy",
+      `frame-ancestors 'self' ${frameSrcList.join(" ")}`.trim(),
+    );
   }
 
   const host = req.get("host") || `localhost:${PORT}`;
