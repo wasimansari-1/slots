@@ -324,9 +324,9 @@
   -H "Content-Type: application/json" \
   -H "X-Admin-Key: YOUR_ADMIN_MASTER_KEY" \
   -d '\''{
-    "operatorId": "client_bet99",
-    "name": "Bet99 Casino",
-    "allowedDomains": ["https://bet99.com", "https://www.bet99.com"],
+    "operatorId": "YOUR_CLIENT_ID",
+    "name": "Your Client Casino",
+    "allowedDomains": ["https://YOUR_CLIENT_DOMAIN.com"],
     "strictMode": true
   }'\'''></pre>
         </div>
@@ -371,14 +371,14 @@
     "X-Api-Key": process.env.NEXO_API_KEY
   },
   body: JSON.stringify({
-    operatorId: "client_bet99",
+    operatorId: "YOUR_CLIENT_ID",
     gameId: "4",
     userId: "usr_9981",
     userName: "Rahul",
     currency: "INR",
     walletMode: "seamless",
-    callbackUrl: "https://bet99.com/api/slots/callback",
-    returnUrl: "https://bet99.com/casino"
+    callbackUrl: "https://YOUR_CLIENT_DOMAIN.com/api/slots/callback",
+    returnUrl: "https://YOUR_CLIENT_DOMAIN.com/casino"
   })
 });
 const data = await res.json();
@@ -396,12 +396,12 @@ curl_setopt_array($ch, [
     "X-Api-Key: " . getenv("NEXO_API_KEY")
   ],
   CURLOPT_POSTFIELDS => json_encode([
-    "operatorId" => "client_bet99",
+    "operatorId" => "YOUR_CLIENT_ID",
     "gameId" => "4",
     "userId" => "usr_9981",
     "currency" => "INR",
     "walletMode" => "seamless",
-    "callbackUrl" => "https://bet99.com/api/slots/callback"
+    "callbackUrl" => "https://YOUR_CLIENT_DOMAIN.com/api/slots/callback"
   ])
 ]);
 $response = json_decode(curl_exec($ch), true);
@@ -414,12 +414,12 @@ $launchUrl = $response["launchUrl"];'></pre>
   -H "Content-Type: application/json" \
   -H "X-Api-Key: YOUR_OPERATOR_API_KEY" \
   -d '\''{
-    "operatorId": "client_bet99",
+    "operatorId": "YOUR_CLIENT_ID",
     "gameId": "4",
     "userId": "usr_9981",
     "currency": "INR",
     "walletMode": "seamless",
-    "callbackUrl": "https://bet99.com/api/slots/callback"
+    "callbackUrl": "https://YOUR_CLIENT_DOMAIN.com/api/slots/callback"
   }'\'''></pre>
         </div>
       </section>
@@ -509,7 +509,7 @@ app.post("/api/slots/callback", express.json(), async (req, res) =&gt; {
   "status": "success",
   "round": {
     "roundId": "Gmxhuws8e",
-    "operatorId": "client_bet99",
+    "operatorId": "YOUR_CLIENT_ID",
     "userId": "usr_9981",
     "gameId": "4",
     "type": "SPIN",

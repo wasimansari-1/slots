@@ -9,10 +9,10 @@
 ## 1. Architecture Overview (Client Site ↔ Your API Server)
 
 1. **Client Onboarding (Aap Client Ko Kya Doge):**
-   - `operatorId` (e.g., `client_bet99`)
+   - `operatorId` (e.g., `YOUR_CLIENT_ID`)
    - `apiKey` (e.g., `nexo_live_...` — server-to-server API authentication ke liye)
    - `secretKey` (e.g., `nexo_sec_...` — webhook HMAC-SHA256 signature verify karne ke liye)
-   - `allowedDomains` (e.g., `["https://clientcasino.com"]` — taaki koi aur domain iframe chori karke embed na kar sake)
+   - `allowedDomains` (e.g., `["https://YOUR_CLIENT_DOMAIN.com"]` — taaki koi aur domain iframe chori karke embed na kar sake)
 2. **Game Launch Flow:**
    - Jab user client ki website par kisi game par click karta hai, client ka **Backend** aapki API `POST /api/v1/game/launch` call karta hai (`X-Api-Key` header ke saath).
    - Aapka server ek **secure one-time session `token`** aur `launchUrl` return karta hai.
@@ -38,9 +38,9 @@ curl -X POST "https://slots.igambliglobal.us/api/v1/admin/operators" \
   -H "Content-Type: application/json" \
   -H "X-Admin-Key: your_super_strong_admin_key" \
   -d '{
-    "operatorId": "client_bet99",
-    "name": "Bet99 Casino",
-    "allowedDomains": ["https://bet99.com", "https://www.bet99.com"],
+    "operatorId": "YOUR_CLIENT_ID",
+    "name": "Your Client Casino",
+    "allowedDomains": ["https://YOUR_CLIENT_DOMAIN.com"],
     "strictMode": true
   }'
 ```
@@ -68,14 +68,14 @@ const response = await fetch("https://slots.igambliglobal.us/api/v1/game/launch"
     "X-Api-Key": process.env.NEXO_API_KEY
   },
   body: JSON.stringify({
-    operatorId: "client_bet99",
+    operatorId: "YOUR_CLIENT_ID",
     gameId: "4",
     userId: "usr_9981",
     userName: "Rahul",
     currency: "INR",
     walletMode: "seamless",
-    callbackUrl: "https://bet99.com/api/slots/callback",
-    returnUrl: "https://bet99.com/casino"
+    callbackUrl: "https://YOUR_CLIENT_DOMAIN.com/api/slots/callback",
+    returnUrl: "https://YOUR_CLIENT_DOMAIN.com/casino"
   })
 });
 const data = await response.json();
@@ -172,7 +172,7 @@ app.post("/api/slots/callback", express.json(), async (req, res) => {
 
 Client kisi bhi round ka official result verify karne ke liye:
 - Single round: `GET https://slots.igambliglobal.us/api/v1/round/:roundId`
-- Operator history: `GET https://slots.igambliglobal.us/api/v1/rounds?operatorId=client_bet99&limit=50`
+- Operator history: `GET https://slots.igambliglobal.us/api/v1/rounds?operatorId=YOUR_CLIENT_ID&limit=50`
 
 ---
 
