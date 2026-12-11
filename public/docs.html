@@ -261,9 +261,8 @@
     </a>
     <div class="nav-links">
       <a href="/" class="nav-btn">Game Lobby</a>
-      <a href="/provider" class="nav-btn">Provider Portal &amp; Tester</a>
+      <a href="/provider" class="nav-btn">Provider Portal</a>
       <a href="/docs" class="nav-btn active">📘 API Docs</a>
-      <a href="/api/v1/games" target="_blank" class="nav-btn">JSON Catalog</a>
     </div>
   </header>
 
@@ -277,7 +276,6 @@
       <a href="#iframe" class="side-link">5. iFrame &amp; postMessage Bridge</a>
       <a href="#wallet" class="side-link">6. Seamless Wallet Callback</a>
       <a href="#declaration" class="side-link">7. Round Declaration &amp; Audit</a>
-      <a href="#security" class="side-link">8. Anti-Bypass Security</a>
     </aside>
 
     <main class="content">
@@ -523,21 +521,6 @@ app.post("/api/slots/callback", express.json(), async (req, res) =&gt; {
   }
 }</pre>
         </div>
-      </section>
-
-      <section id="security" class="section">
-        <span class="section-tag">Anti-Bypass Protection</span>
-        <h2>Production Security Checklist</h2>
-        <div class="alert alert-ok">
-          <strong>All 5 Anti-Bypass Protections Active:</strong>
-        </div>
-        <ul>
-          <li><strong>Token-Only Embed (<code>STRICT_B2B_AUTH=true</code>):</strong> Bina server-generated launch token ke <code>/embed/:id</code> open nahi hota; URL me <code>?balance=999999</code> pass karke koi fake balance nahi le sakta.</li>
-          <li><strong>Balance API Locked:</strong> <code>POST /api/v1/player/balance</code> bina valid <code>X-Api-Key</code> ya <code>X-Admin-Key</code> ke <code>401 Unauthorized</code> return karta hai.</li>
-          <li><strong>No Client-Side <code>SET_BALANCE</code>:</strong> Browser console se <code>window.postMessage</code> bhej kar balance modify karne ka option disabled hai.</li>
-          <li><strong>Domain Lock (<code>CSP frame-ancestors</code>):</strong> Operator ke <code>allowedDomains</code> ke bahar kisi bhi site par iframe load nahi hoga.</li>
-          <li><strong>HMAC-SHA256 Signed Callbacks:</strong> Har webhook <code>X-Nexo-Signature</code> se signed hota hai taaki fake callback attacks block hon.</li>
-        </ul>
       </section>
     </main>
   </div>
