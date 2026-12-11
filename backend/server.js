@@ -48,8 +48,9 @@ app.use("/api/v1", apiRoutes);
 
 // 1c. B2B Provider Portal & Documentation Dashboard
 app.get("/provider", (req, res) => res.sendFile(path.join(__dirname, "../public/provider.html")));
-app.get("/api-docs", (req, res) => res.sendFile(path.join(__dirname, "../public/provider.html")));
-app.get("/docs", (req, res) => {
+app.get("/api-docs", (req, res) => res.sendFile(path.join(__dirname, "../public/docs.html")));
+app.get("/docs", (req, res) => res.sendFile(path.join(__dirname, "../public/docs.html")));
+app.get("/docs.md", (req, res) => {
   res.setHeader("Content-Type", "text/plain; charset=utf-8");
   res.sendFile(path.join(__dirname, "../B2B_INTEGRATION_DOCS.md"));
 });
@@ -651,6 +652,7 @@ app.get("/", (req, res) => {
       </div>
     </div>
     <div class="header-right">
+      <a href="/docs" target="_blank" style="background: #1e293b; color: #f59e0b; border: 1px solid rgba(245,158,11,0.35); padding: 7px 14px; border-radius: 20px; text-decoration: none; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px;">📘 API Docs</a>
       <a href="/provider" target="_blank" style="background: linear-gradient(135deg, #10b981, #059669); color: #fff; padding: 7px 16px; border-radius: 20px; text-decoration: none; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; box-shadow: 0 2px 10px rgba(16,185,129,0.3); transition: transform 0.2s;">⚡ B2B iFrame & API Portal</a>
       <div class="balance-pill">Wallet: <span id="balanceDisplay">₹1,000.00</span></div>
       <div class="status-badge">● LOCAL RGS ACTIVE</div>

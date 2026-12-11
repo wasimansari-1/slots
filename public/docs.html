@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexoRNG B2B API Documentation | iFrame &amp; Seamless Wallet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --card: #111a2e;
+      --border: #1e293b;
+      --gold: #f59e0b;
+      --green: #10b981;
+      --blue: #3b82f6;
+      --red: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      line-height: 1.6;
+    }
+    header {
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 18px;
+      text-decoration: none;
+      color: #fff;
+    }
+    .logo-badge {
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: #000;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .nav-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nav-btn {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+    .nav-btn:hover { color: #fff; background: var(--surface); border-color: var(--border); }
+    .nav-btn.active { color: #000; background: var(--gold); font-weight: 700; }
+
+    .layout {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 32px;
+      padding: 32px 28px;
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static !important; }
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 84px;
+      height: fit-content;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .sidebar-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 12px;
+      padding-left: 10px;
+    }
+    .side-link {
+      display: block;
+      padding: 9px 12px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      border-radius: 8px;
+      margin-bottom: 4px;
+      transition: all 0.15s;
+    }
+    .side-link:hover { color: #fff; background: rgba(255,255,255,0.05); }
+
+    .content { min-width: 0; display: flex; flex-direction: column; gap: 32px; }
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      scroll-margin-top: 84px;
+    }
+    .section-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--gold);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 32px; font-weight: 800; margin-bottom: 10px; }
+    h2 { font-size: 22px; font-weight: 800; margin-bottom: 12px; color: #fff; }
+    h3 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; color: #e2e8f0; }
+    p { color: var(--muted); font-size: 14.5px; margin-bottom: 12px; }
+    ul { padding-left: 20px; color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      background: #090d16;
+      color: #fbbf24;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 12.5px;
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .flow-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .flow-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #000;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .flow-card h4 { font-size: 14px; margin-bottom: 4px; color: #fff; }
+    .flow-card p { font-size: 12.5px; margin: 0; }
+
+    .code-wrap {
+      position: relative;
+      background: #070a11;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin: 12px 0;
+      overflow: hidden;
+    }
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      background: #0c1220;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .copy-btn {
+      background: #1e293b;
+      color: #fff;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--gold); color: #000; }
+    pre {
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+
+    .tabs { display: flex; gap: 8px; margin-top: 12px; }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--gold); color: #000; border-color: var(--gold); }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { color: #fff; background: #0c1220; font-weight: 700; }
+    td { color: var(--muted); }
+    .badge-get { background: rgba(59,130,246,0.18); color: #60a5fa; padding: 2px 8px; border-radius: 5px; font-weight: 700; font-size: 11px; }
+    .badge-post { background: rgba(16,185,129,0.18); color: #34d399; padding: 2px 8px; border-radius: 5px; font-weight: 700; font-size: 11px; }
+    .alert {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 10px;
+      padding: 14px 16px;
+      color: #fca5a5;
+      font-size: 13.5px;
+      margin: 12px 0;
+    }
+    .alert-ok {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" class="logo">
+      <span>🎰 NexoRNG B2B</span>
+      <span class="logo-badge">API Docs v1</span>
+    </a>
+    <div class="nav-links">
+      <a href="/" class="nav-btn">Game Lobby</a>
+      <a href="/provider" class="nav-btn">Provider Portal &amp; Tester</a>
+      <a href="/docs" class="nav-btn active">📘 API Docs</a>
+      <a href="/api/v1/games" target="_blank" class="nav-btn">JSON Catalog</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Integration Guide</div>
+      <a href="#overview" class="side-link">1. Architecture &amp; Flow</a>
+      <a href="#onboarding" class="side-link">2. Client Onboarding (Keys)</a>
+      <a href="#endpoints" class="side-link">3. REST API Endpoints</a>
+      <a href="#launch" class="side-link">4. Game Launch (Node/PHP/cURL)</a>
+      <a href="#iframe" class="side-link">5. iFrame &amp; postMessage Bridge</a>
+      <a href="#wallet" class="side-link">6. Seamless Wallet Callback</a>
+      <a href="#declaration" class="side-link">7. Round Declaration &amp; Audit</a>
+      <a href="#security" class="side-link">8. Anti-Bypass Security</a>
+    </aside>
+
+    <main class="content">
+      <section id="overview" class="section">
+        <span class="section-tag">B2B iGaming Aggregator</span>
+        <h1>Slots &amp; Scratchcards API Documentation</h1>
+        <p>Embed all <strong>142+ HTML5 Slots &amp; Scratchcard games</strong> into any operator casino, betting app, or web platform with real-time Seamless Wallet sync, HMAC-SHA256 signed callbacks, and domain-locked iFrame embedding.</p>
+        <p><strong>Base API URL:</strong> <code id="baseUrlLabel"></code></p>
+
+        <div class="flow-grid">
+          <div class="flow-card">
+            <div class="flow-num">1</div>
+            <h4>Client Backend Calls Launch</h4>
+            <p>Client server calls <code>POST /api/v1/game/launch</code> with <code>X-Api-Key</code> to get a secure one-time <code>token</code> &amp; <code>launchUrl</code>.</p>
+          </div>
+          <div class="flow-card">
+            <div class="flow-num">2</div>
+            <h4>Embed iFrame in Frontend</h4>
+            <p>Client renders <code>launchUrl</code> inside an <code>&lt;iframe&gt;</code> and listens to <code>postMessage</code> for live UI updates.</p>
+          </div>
+          <div class="flow-card">
+            <div class="flow-num">3</div>
+            <h4>Real Balance Detection</h4>
+            <p>On game load, our server calls client's <code>callbackUrl</code> (<code>GET_BALANCE</code>) to fetch the player's real wallet balance.</p>
+          </div>
+          <div class="flow-card">
+            <div class="flow-num">4</div>
+            <h4>Bet, Win &amp; Declaration</h4>
+            <p>Every spin/scratch/gamble sends a signed webhook (<code>SPIN_RESULT</code>) to deduct bet, credit win, and sync balance.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="onboarding" class="section">
+        <span class="section-tag">Step 1 · Provider Admin</span>
+        <h2>Client Onboarding &amp; Credentials</h2>
+        <p>Har naye client ko dene ke liye aapke paas 4 cheezein hongi: <code>operatorId</code>, <code>apiKey</code>, <code>secretKey</code>, aur <code>allowedDomains</code>.</p>
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>POST /api/v1/admin/operators (Create Client Operator)</span>
+            <button class="copy-btn" onclick="copyPre(this)">Copy</button>
+          </div>
+          <pre data-tpl='curl -X POST "{{ORIGIN}}/api/v1/admin/operators" \
+  -H "Content-Type: application/json" \
+  -H "X-Admin-Key: YOUR_ADMIN_MASTER_KEY" \
+  -d '\''{
+    "operatorId": "client_bet99",
+    "name": "Bet99 Casino",
+    "allowedDomains": ["https://bet99.com", "https://www.bet99.com"],
+    "strictMode": true
+  }'\'''></pre>
+        </div>
+      </section>
+
+      <section id="endpoints" class="section">
+        <span class="section-tag">API Reference</span>
+        <h2>REST API Endpoints</h2>
+        <table>
+          <thead>
+            <tr><th>Method</th><th>Endpoint</th><th>Auth</th><th>Purpose</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="badge-get">GET</span></td><td><code>/api/v1/games</code></td><td>Public</td><td>List all 142+ games with IDs, RTP &amp; thumbnails</td></tr>
+            <tr><td><span class="badge-post">POST</span></td><td><code>/api/v1/game/launch</code></td><td><code>X-Api-Key</code></td><td>Generate secure session token &amp; iFrame launch URL</td></tr>
+            <tr><td><span class="badge-get">GET</span></td><td><code>/api/v1/player/status?token=...</code></td><td>Token</td><td>Get live balance, latest <code>roundId</code>, bet &amp; win</td></tr>
+            <tr><td><span class="badge-get">GET</span></td><td><code>/api/v1/round/:roundId</code></td><td>Public</td><td>Verify official round declaration &amp; winning lines</td></tr>
+            <tr><td><span class="badge-get">GET</span></td><td><code>/api/v1/rounds?operatorId=...</code></td><td>Public</td><td>Fetch recent round history for an operator</td></tr>
+            <tr><td><span class="badge-post">POST</span></td><td><code>/api/v1/admin/operators</code></td><td><code>X-Admin-Key</code></td><td>Create/update client operator keys &amp; allowedDomains</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="launch" class="section">
+        <span class="section-tag">Step 2 · Client Backend</span>
+        <h2>Generate Game Launch URL</h2>
+        <div class="alert">
+          <strong>Security Rule:</strong> <code>POST /api/v1/game/launch</code> hamesha client ke <strong>backend server</strong> se call hona chahiye, browser frontend se nahi, taaki <code>X-Api-Key</code> leak na ho.
+        </div>
+        <div class="tabs">
+          <button class="tab-btn active" onclick="showLang('node', this)">Node.js</button>
+          <button class="tab-btn" onclick="showLang('php', this)">PHP</button>
+          <button class="tab-btn" onclick="showLang('curl', this)">cURL</button>
+        </div>
+
+        <div id="lang-node" class="code-wrap">
+          <div class="code-head"><span>Node.js (fetch)</span><button class="copy-btn" onclick="copyPre(this)">Copy</button></div>
+          <pre data-tpl='const res = await fetch("{{ORIGIN}}/api/v1/game/launch", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "X-Api-Key": process.env.NEXO_API_KEY
+  },
+  body: JSON.stringify({
+    operatorId: "client_bet99",
+    gameId: "4",
+    userId: "usr_9981",
+    userName: "Rahul",
+    currency: "INR",
+    walletMode: "seamless",
+    callbackUrl: "https://bet99.com/api/slots/callback",
+    returnUrl: "https://bet99.com/casino"
+  })
+});
+const data = await res.json();
+// Send data.launchUrl to frontend iframe'></pre>
+        </div>
+
+        <div id="lang-php" class="code-wrap" style="display:none;">
+          <div class="code-head"><span>PHP (cURL)</span><button class="copy-btn" onclick="copyPre(this)">Copy</button></div>
+          <pre data-tpl='$ch = curl_init("{{ORIGIN}}/api/v1/game/launch");
+curl_setopt_array($ch, [
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_POST => true,
+  CURLOPT_HTTPHEADER => [
+    "Content-Type: application/json",
+    "X-Api-Key: " . getenv("NEXO_API_KEY")
+  ],
+  CURLOPT_POSTFIELDS => json_encode([
+    "operatorId" => "client_bet99",
+    "gameId" => "4",
+    "userId" => "usr_9981",
+    "currency" => "INR",
+    "walletMode" => "seamless",
+    "callbackUrl" => "https://bet99.com/api/slots/callback"
+  ])
+]);
+$response = json_decode(curl_exec($ch), true);
+$launchUrl = $response["launchUrl"];'></pre>
+        </div>
+
+        <div id="lang-curl" class="code-wrap" style="display:none;">
+          <div class="code-head"><span>cURL</span><button class="copy-btn" onclick="copyPre(this)">Copy</button></div>
+          <pre data-tpl='curl -X POST "{{ORIGIN}}/api/v1/game/launch" \
+  -H "Content-Type: application/json" \
+  -H "X-Api-Key: YOUR_OPERATOR_API_KEY" \
+  -d '\''{
+    "operatorId": "client_bet99",
+    "gameId": "4",
+    "userId": "usr_9981",
+    "currency": "INR",
+    "walletMode": "seamless",
+    "callbackUrl": "https://bet99.com/api/slots/callback"
+  }'\'''></pre>
+        </div>
+      </section>
+
+      <section id="iframe" class="section">
+        <span class="section-tag">Step 3 · Client Frontend</span>
+        <h2>iFrame Embed &amp; Real-Time postMessage Bridge</h2>
+        <p>Client apni website par <code>launchUrl</code> ko iframe me lagayega. Parent window ko har spin aur balance change par automatic <code>postMessage</code> events milte hain:</p>
+        <div class="code-wrap">
+          <div class="code-head"><span>HTML / JS (Client Website)</span><button class="copy-btn" onclick="copyPre(this)">Copy</button></div>
+          <pre>&lt;iframe
+  id="nexoSlotFrame"
+  src="LAUNCH_URL_FROM_BACKEND"
+  width="100%"
+  height="100%"
+  frameborder="0"
+  allow="autoplay; fullscreen"
+  allowfullscreen
+  style="border:none;width:100%;height:100vh;"&gt;
+&lt;/iframe&gt;
+
+&lt;script&gt;
+  window.addEventListener("message", function (e) {
+    if (!e.data || !e.data.type) return;
+    if (e.data.type === "NEXO_GAME_READY") {
+      console.log("Loaded:", e.data.payload);
+    } else if (e.data.type === "NEXO_BALANCE_UPDATE") {
+      document.getElementById("walletText").innerText = "₹" + e.data.payload.balance;
+    } else if (e.data.type === "NEXO_ROUND_RESULT") {
+      console.log("Round Result:", e.data.payload);
+    }
+  });
+&lt;/script&gt;</pre>
+        </div>
+      </section>
+
+      <section id="wallet" class="section">
+        <span class="section-tag">Step 4 · Seamless Wallet</span>
+        <h2>Callback Webhook &amp; HMAC Signature Verification</h2>
+        <p>Aapka server client ke <code>callbackUrl</code> par <code>GET_BALANCE</code>, <code>SPIN_RESULT</code>, <code>SCRATCH_RESULT</code>, <code>GAMBLE_RESULT</code>, aur <code>BATCH_SPIN_RESULT</code> POST karta hai with header <code>X-Nexo-Signature</code>.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span>Node.js Express Callback Receiver</span><button class="copy-btn" onclick="copyPre(this)">Copy</button></div>
+          <pre>const crypto = require("crypto");
+
+app.post("/api/slots/callback", express.json(), async (req, res) =&gt; {
+  const sig = req.headers["x-nexo-signature"];
+  const expected = crypto
+    .createHmac("sha256", process.env.NEXO_SECRET_KEY)
+    .update(JSON.stringify(req.body))
+    .digest("hex");
+
+  if (sig !== expected) {
+    return res.status(401).json({ status: "error", message: "Invalid signature" });
+  }
+
+  const { event, userId, roundId, bet = 0, win = 0 } = req.body;
+  const user = await db.users.findOne({ id: userId });
+
+  if (event === "GET_BALANCE") {
+    return res.json({ status: "success", balance: Number(user.balance) });
+  }
+
+  if (await db.slotRounds.findOne({ roundId })) {
+    return res.json({ status: "success", balance: Number(user.balance) });
+  }
+
+  if (user.balance &lt; Number(bet)) {
+    return res.json({ status: "error", insufficientFunds: true, balance: Number(user.balance) });
+  }
+
+  const newBalance = Number((user.balance - Number(bet) + Number(win)).toFixed(2));
+  await db.users.updateOne({ id: userId }, { $set: { balance: newBalance } });
+  await db.slotRounds.insertOne({ roundId, userId, event, bet, win, balanceAfter: newBalance });
+
+  return res.json({ status: "success", balance: newBalance });
+});</pre>
+        </div>
+      </section>
+
+      <section id="declaration" class="section">
+        <span class="section-tag">Audit &amp; Results</span>
+        <h2>Round Declaration Verification</h2>
+        <p>Har round ka result server par record hota hai jisme <code>bet</code>, <code>win</code>, <code>netAmount</code>, <code>balanceBefore</code>, <code>balanceAfter</code>, aur <code>winningLines</code> / <code>matrix</code> hota hai.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span>Sample Declaration Response (GET /api/v1/round/:roundId)</span><button class="copy-btn" onclick="copyPre(this)">Copy</button></div>
+          <pre>{
+  "status": "success",
+  "round": {
+    "roundId": "Gmxhuws8e",
+    "operatorId": "client_bet99",
+    "userId": "usr_9981",
+    "gameId": "4",
+    "type": "SPIN",
+    "bet": 9,
+    "win": 45,
+    "netAmount": 36,
+    "balanceBefore": 2500,
+    "balanceAfter": 2536,
+    "currency": "INR",
+    "timestamp": "2026-12-11T07:30:00.000Z"
+  }
+}</pre>
+        </div>
+      </section>
+
+      <section id="security" class="section">
+        <span class="section-tag">Anti-Bypass Protection</span>
+        <h2>Production Security Checklist</h2>
+        <div class="alert alert-ok">
+          <strong>All 5 Anti-Bypass Protections Active:</strong>
+        </div>
+        <ul>
+          <li><strong>Token-Only Embed (<code>STRICT_B2B_AUTH=true</code>):</strong> Bina server-generated launch token ke <code>/embed/:id</code> open nahi hota; URL me <code>?balance=999999</code> pass karke koi fake balance nahi le sakta.</li>
+          <li><strong>Balance API Locked:</strong> <code>POST /api/v1/player/balance</code> bina valid <code>X-Api-Key</code> ya <code>X-Admin-Key</code> ke <code>401 Unauthorized</code> return karta hai.</li>
+          <li><strong>No Client-Side <code>SET_BALANCE</code>:</strong> Browser console se <code>window.postMessage</code> bhej kar balance modify karne ka option disabled hai.</li>
+          <li><strong>Domain Lock (<code>CSP frame-ancestors</code>):</strong> Operator ke <code>allowedDomains</code> ke bahar kisi bhi site par iframe load nahi hoga.</li>
+          <li><strong>HMAC-SHA256 Signed Callbacks:</strong> Har webhook <code>X-Nexo-Signature</code> se signed hota hai taaki fake callback attacks block hon.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const origin = window.location.origin;
+    document.getElementById("baseUrlLabel").textContent = origin;
+    document.querySelectorAll("pre[data-tpl]").forEach(pre => {
+      pre.textContent = pre.getAttribute("data-tpl").replace(/\{\{ORIGIN\}\}/g, origin);
+    });
+
+    function showLang(lang, btn) {
+      ["node", "php", "curl"].forEach(l => {
+        document.getElementById("lang-" + l).style.display = l === lang ? "block" : "none";
+      });
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function copyPre(btn) {
+      const pre = btn.closest(".code-wrap").querySelector("pre");
+      navigator.clipboard.writeText(pre.textContent);
+      const old = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => btn.textContent = old, 1500);
+    }
+  </script>
+</body>
+</html>
