@@ -1,4 +1,5 @@
 const express = require("express");
+const compression = require("compression");
 const cors = require("cors");
 const path = require("path");
 const fs = require("fs");
@@ -14,6 +15,9 @@ const app = express();
 const PORT = process.env.PORT || 5055;
 app.set("trust proxy", true);
 
+// Enable Gzip/Deflate compression for fast JS/JSON/Spine asset loading
+app.use(compression({ threshold: 1024 }));
+
 // Enable CORS & Cross-Origin iFrame Embedding (B2B Provider)
 app.use(cors());
 app.use((req, res, next) => {
@@ -25,14 +29,19 @@ app.use(express.json({ type: ["application/json", "text/plain", "*/*"] }));
 app.use(express.text({ type: "*/*" }));
 app.use(express.urlencoded({ extended: true }));
 
-// Log requests
+// Log requests & smart Cache-Control (cache static game assets, never cache API/HTML)
 app.use((req, res, next) => {
-  if (!req.url.startsWith("/cards")) {
+  const isStaticAsset = req.url.startsWith("/cards/") || (req.url.startsWith("/game/") && req.url.includes("/assets/"));
+  if (!isStaticAsset && !req.url.startsWith("/cards")) {
     console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
   }
-  res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
-  res.setHeader("Pragma", "no-cache");
-  res.setHeader("Expires", "0");
+  if (isStaticAsset) {
+    res.setHeader("Cache-Control", "public, max-age=604800, immutable");
+  } else {
+    res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+    res.setHeader("Pragma", "no-cache");
+    res.setHeader("Expires", "0");
+  }
   next();
 });
 
@@ -211,8 +220,12 @@ app.post("/api/master/operators", requireMasterAuth, (req, res) => {
   }
 });
 
-// 2. Serve static thumbnails / cards
-app.use("/cards", express.static(path.join(__dirname, "../public/cards")));
+// 2. Serve static thumbnails / cards (7-day browser cache)
+app.use("/cards", express.static(path.join(__dirname, "../public/cards"), { maxAge: "7d", immutable: true }));
+
+// In-memory asset path & negative miss caches for instant game launches
+const assetPathCache = new Map();
+const missingAssetCache = new Set();
 
 // Safe Asset Fallback Constants (Guarantees Pixi never crashes on missing assets)
 const TRANSPARENT_WEBP = Buffer.from(
@@ -332,69 +345,90 @@ function resolveLocalAsset(slug, relPath) {
   return null;
 }
 
-// 3. Smart On-Demand Game Assets Handler (Disk Cache First -> Auto-Mirror -> Resolution Fallback -> Safe Dummy)
+// 3. Smart On-Demand Game Assets Handler (Memory Cache -> Disk -> Fast 1.5s CDN -> Safe Dummy)
 app.use("/game/:slug/assets", async (req, res, next) => {
   const slug = req.params.slug;
   const relPath = req.path;
+  const cacheKey = `${slug}:${relPath}`;
+
+  // A0. Instant in-memory path cache hit
+  const cachedPath = assetPathCache.get(cacheKey);
+  if (cachedPath) {
+    return res.sendFile(cachedPath);
+  }
 
   // A. Check local file (with double-ext & resolution fallback)
   const resolvedLocal = resolveLocalAsset(slug, relPath);
   if (resolvedLocal) {
+    if (assetPathCache.size < 30000) assetPathCache.set(cacheKey, resolvedLocal);
     return res.sendFile(resolvedLocal);
   }
 
-  // B. Not found on disk -> Auto-fetch from upstream CDN and permanently cache to disk
-  const upstreamUrl = `https://games.globalplay9379.com/remastered/${slug}/assets${relPath}`;
-  try {
-    let upstreamRes = await fetch(upstreamUrl, {
-      headers: {
-        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)",
-      },
-    });
-
-    // If 404 and it's a webp or png, try with double extension (.webp.webp or .png.png)
-    if (
-      !upstreamRes.ok &&
-      (relPath.endsWith(".webp") || relPath.endsWith(".png"))
-    ) {
-      const ext = path.extname(relPath);
-      const doubleRes = await fetch(upstreamUrl + ext, {
+  // B. Not found on disk -> Auto-fetch from upstream CDN (1.5s timeout, skip if already known missing)
+  if (!missingAssetCache.has(cacheKey)) {
+    const upstreamUrl = `https://games.globalplay9379.com/remastered/${slug}/assets${relPath}`;
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 1500);
+      let upstreamRes = await fetch(upstreamUrl, {
         headers: {
           "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)",
         },
+        signal: controller.signal,
       });
-      if (doubleRes.ok) {
-        upstreamRes = doubleRes;
-      }
-    }
+      clearTimeout(timer);
 
-    if (upstreamRes.ok) {
-      const buffer = Buffer.from(await upstreamRes.arrayBuffer());
-      const localPath = path.join(
-        __dirname,
-        "../games",
-        slug,
-        "assets",
-        relPath,
-      );
-      fs.mkdirSync(path.dirname(localPath), { recursive: true });
-      fs.writeFileSync(localPath, buffer);
-      // Also save copy with/without double ext if image
-      if (relPath.endsWith(".webp")) {
-        fs.writeFileSync(localPath + ".webp", buffer);
-      } else if (relPath.endsWith(".webp.webp")) {
-        fs.writeFileSync(localPath.replace(/\.webp\.webp$/, ".webp"), buffer);
+      // If 404 and it's a webp or png, try with double extension (.webp.webp or .png.png)
+      if (
+        !upstreamRes.ok &&
+        (relPath.endsWith(".webp") || relPath.endsWith(".png"))
+      ) {
+        const ext = path.extname(relPath);
+        const c2 = new AbortController();
+        const t2 = setTimeout(() => c2.abort(), 1500);
+        const doubleRes = await fetch(upstreamUrl + ext, {
+          headers: {
+            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)",
+          },
+          signal: c2.signal,
+        });
+        clearTimeout(t2);
+        if (doubleRes.ok) {
+          upstreamRes = doubleRes;
+        }
       }
-      console.log(
-        `📥 [Auto-Cached] ${slug}/assets${relPath} (${buffer.length} bytes)`,
-      );
 
-      const contentType =
-        upstreamRes.headers.get("content-type") || "application/octet-stream";
-      res.setHeader("Content-Type", contentType);
-      return res.send(buffer);
+      if (upstreamRes.ok) {
+        const buffer = Buffer.from(await upstreamRes.arrayBuffer());
+        const localPath = path.join(
+          __dirname,
+          "../games",
+          slug,
+          "assets",
+          relPath,
+        );
+        fs.mkdirSync(path.dirname(localPath), { recursive: true });
+        fs.writeFileSync(localPath, buffer);
+        if (relPath.endsWith(".webp")) {
+          fs.writeFileSync(localPath + ".webp", buffer);
+        } else if (relPath.endsWith(".webp.webp")) {
+          fs.writeFileSync(localPath.replace(/\.webp\.webp$/, ".webp"), buffer);
+        }
+        if (assetPathCache.size < 30000) assetPathCache.set(cacheKey, localPath);
+        console.log(
+          `📥 [Auto-Cached] ${slug}/assets${relPath} (${buffer.length} bytes)`,
+        );
+
+        const contentType =
+          upstreamRes.headers.get("content-type") || "application/octet-stream";
+        res.setHeader("Content-Type", contentType);
+        return res.send(buffer);
+      }
+      if (missingAssetCache.size < 10000) missingAssetCache.add(cacheKey);
+    } catch (err) {
+      if (missingAssetCache.size < 10000) missingAssetCache.add(cacheKey);
     }
-  } catch (err) {}
+  }
 
   // C. Guaranteed Safe Fallback - NEVER return HTML 404 to an asset request!
   if (relPath.endsWith(".json")) {

@@ -132,7 +132,7 @@ class WebhookService {
     }
 
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 2500);
+    const timer = setTimeout(() => controller.abort(), 1500);
 
     try {
       const res = await fetch(session.callbackUrl, {
