@@ -176,8 +176,8 @@ app.post("/api/master/operators", requireMasterAuth, (req, res) => {
       }
       const clean = whitelistService.normalizeDomain(item);
       if (!clean) continue;
-      if (/^\d{1,3}(\.\d{1,3}){3}$/.test(clean)) {
-        expanded.push(`https://${clean}:*`, `http://${clean}:*`);
+      if (/^\d{1,3}(\.\d{1,3}){3}$/.test(clean) || clean === "localhost") {
+        expanded.push(`https://${clean}`, `https://${clean}:*`, `http://${clean}`, `http://${clean}:*`);
       } else {
         expanded.push(`https://${clean}`, `https://*.${clean}`, `http://${clean}`, `http://*.${clean}`);
       }
@@ -684,8 +684,8 @@ app.get("/embed/:id", (req, res) => {
   } else if (whitelistService.getAll().whitelistEnabled) {
     const live = whitelistService.getLiveDomains();
     const frameSrcList = live.flatMap((d) => {
-      const isIp = /^\d{1,3}(\.\d{1,3}){3}$/.test(d);
-      if (isIp) {
+      const isIpOrLocal = /^\d{1,3}(\.\d{1,3}){3}$/.test(d) || d === "localhost";
+      if (isIpOrLocal) {
         return [`https://${d}`, `https://${d}:*`, `http://${d}`, `http://${d}:*`];
       }
       return [`https://${d}`, `https://*.${d}`, `http://${d}`, `http://*.${d}`];
