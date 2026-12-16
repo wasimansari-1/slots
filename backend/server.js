@@ -37,6 +37,8 @@ app.use((req, res, next) => {
   }
   if (isStaticAsset) {
     res.setHeader("Cache-Control", "public, max-age=604800, immutable");
+    res.setHeader("CDN-Cache-Control", "public, max-age=604800");
+    res.setHeader("Cloudflare-CDN-Cache-Control", "public, max-age=604800");
   } else {
     res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
     res.setHeader("Pragma", "no-cache");
@@ -324,33 +326,32 @@ function resolveLocalAsset(slug, relPath) {
     }
   }
 
-  // 4. Cross-game shared JS chunks search (e.g. SharedSystems, colorToUniform, WebGLRenderer, bonus games)
+  // 4. Cross-game shared JS chunks O(1) lookup
   if (relPath.endsWith(".js")) {
     const fileName = path.basename(relPath);
-    const gamesDir = path.join(__dirname, "../games");
-    try {
-      const gameFolders = fs.readdirSync(gamesDir);
-      for (const gf of gameFolders) {
-        if (gf === slug) continue;
-        const candidatePath = path.join(gamesDir, gf, "assets", fileName);
-        if (
-          fs.existsSync(candidatePath) &&
-          fs.statSync(candidatePath).isFile()
-        ) {
-          try {
-            fs.mkdirSync(path.dirname(localPath), { recursive: true });
-            fs.copyFileSync(candidatePath, localPath);
-          } catch (e) {}
-          return candidatePath;
-        }
-      }
-    } catch (e) {}
+    const hit = sharedJsIndex.get(fileName);
+    if (hit) return hit;
   }
 
   return null;
 }
 
 // 3. Smart On-Demand Game Assets Handler (Memory Cache -> Disk -> Fast 1.5s CDN -> Safe Dummy)
+
+// Pre-index shared JS chunks once at startup so we never scan 143 directories per request
+const sharedJsIndex = new Map();
+try {
+  const gamesRoot = path.join(__dirname, "../games");
+  for (const gf of fs.readdirSync(gamesRoot)) {
+    const assetsDir = path.join(gamesRoot, gf, "assets");
+    if (!fs.existsSync(assetsDir)) continue;
+    for (const f of fs.readdirSync(assetsDir)) {
+      if (f.endsWith(".js") && !sharedJsIndex.has(f)) {
+        sharedJsIndex.set(f, path.join(assetsDir, f));
+      }
+    }
+  }
+} catch (e) {}
 app.use("/game/:slug/assets", async (req, res, next) => {
   const slug = req.params.slug;
   const relPath = req.path;
@@ -514,14 +515,15 @@ app.use("/assets", async (req, res, next) => {
   next();
 });
 
-// 5. Serve all static game clients (index.html, etc.) with no-cache headers to ensure immediate updates
+// 5. Serve all static game clients (index.html, etc.) with edge caching
 app.use(
   "/game",
   express.static(path.join(__dirname, "../games"), {
-    setHeaders: (res, path) => {
-      res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
-      res.setHeader("Pragma", "no-cache");
-      res.setHeader("Expires", "0");
+    maxAge: "1d",
+    setHeaders: (res) => {
+      res.setHeader("Cache-Control", "public, max-age=86400");
+      res.setHeader("CDN-Cache-Control", "public, max-age=86400");
+      res.setHeader("Cloudflare-CDN-Cache-Control", "public, max-age=86400");
     },
   }),
 );
@@ -599,7 +601,7 @@ app.get("/play/:id", (req, res) => {
     ? targetSlug
     : "pg-the-legend-of-pirates";
 
-  const frameSrc = `/game/${activeSlug}/index.html?in_portal=1&v=${Date.now()}&${queryString}#${encodeURI(JSON.stringify(hashParams))}`;
+  const frameSrc = `/game/${activeSlug}/index.html?in_portal=1&${queryString}#${encodeURI(JSON.stringify(hashParams))}`;
 
   return res.send(`<!DOCTYPE html>
 <html lang="en">
