@@ -265,8 +265,7 @@ router.post(["/engine", "/engine.js"], async (req, res) => {
           break;
         }
 
-        const matrix = slotEngine.getRandomMatrix(gameConfig);
-        const spinResult = slotEngine.evaluateSpin(matrix, betAmount, gameConfig);
+        const spinResult = slotEngine.generateControlledSpin(gameConfig, betAmount);
         session.balance += spinResult.totalWin;
         session.lastWin = spinResult.totalWin;
         session.lastRoundType = "SPIN_RESULT";
@@ -375,8 +374,9 @@ router.post(["/engine", "/engine.js"], async (req, res) => {
       }
 
       case "gamble": {
-        const gambleWin = Math.random() < 0.48; // 48% chance to double
         const currentWin = session.lastWin || 0;
+        const isBigGamble = currentWin >= 9000;
+        const gambleWin = !isBigGamble && Math.random() < 0.05; // Big bet 0%, small bet 5%
         const rn = Math.floor(Math.random() * 52);
         const choice = context || "red";
         const balBeforeGamble = session.balance;
@@ -489,8 +489,7 @@ router.all("/batchengine.js", async (req, res) => {
     if (session.balance >= betAmount) {
       session.balance -= betAmount;
       gamesPlayed++;
-      const matrix = slotEngine.getRandomMatrix(gameConfig);
-      const spinResult = slotEngine.evaluateSpin(matrix, betAmount, gameConfig);
+      const spinResult = slotEngine.generateControlledSpin(gameConfig, betAmount);
       session.balance += spinResult.totalWin;
       totalWin += spinResult.totalWin;
     } else {

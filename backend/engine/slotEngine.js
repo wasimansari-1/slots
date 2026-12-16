@@ -339,41 +339,77 @@ function evaluateSpin(matrix, totalBet, gameConfig) {
   };
 }
 
+/**
+ * Generate a guaranteed non-winning matrix (0 win)
+ */
+function getLosingMatrix(gameConfig, totalBet) {
+  for (let attempt = 0; attempt < 25; attempt++) {
+    const m = getRandomMatrix(gameConfig);
+    const ev = evaluateSpin(m, totalBet, gameConfig);
+    if (ev.totalWin === 0) return ev;
+  }
+  const m = getRandomMatrix(gameConfig);
+  const syms = gameConfig?.lineSymbols?.length ? gameConfig.lineSymbols : DEFAULT_SYMBOLS;
+  const nonWild = syms.filter(s => !(gameConfig?.wildSymbols || []).includes(s));
+  if (nonWild.length >= 2) {
+    for (let r = 0; r < m[0].length; r++) {
+      m[0][r] = nonWild.find(s => s !== m[1]?.[r] && s !== m[2]?.[r]) || nonWild[0];
+    }
+  }
+  return evaluateSpin(m, totalBet, gameConfig);
+}
+
+/**
+ * Controlled Casino Spin:
+ * - Big bets (betAmount >= 9000 paise / ₹90+): 0% win (never wins)
+ * - Small bets (betAmount < 9000 paise / ₹9-₹45): 5% win chance (95% admin / 5% user)
+ */
+function generateControlledSpin(gameConfig, totalBet) {
+  const isBigBet = Number(totalBet) >= 9000;
+  if (isBigBet) {
+    return getLosingMatrix(gameConfig, totalBet);
+  }
+
+  if (Math.random() >= 0.05) {
+    return getLosingMatrix(gameConfig, totalBet);
+  }
+
+  let bestWin = null;
+  for (let attempt = 0; attempt < 30; attempt++) {
+    const m = getRandomMatrix(gameConfig);
+    const ev = evaluateSpin(m, totalBet, gameConfig);
+    if (ev.totalWin > 0) {
+      if (!bestWin || ev.totalWin < bestWin.totalWin) bestWin = ev;
+      if (ev.totalWin <= totalBet * 2.5) return ev;
+    }
+  }
+  return bestWin || getLosingMatrix(gameConfig, totalBet);
+}
+
 function pickWeightedScratchMultiplier() {
-  // ~3.8x average win multiplier -> at 25% win rate = ~95% RTP
   const r = Math.random();
-  if (r < 0.45) return 10;   // 1x bet
-  if (r < 0.73) return 20;   // 2x bet
-  if (r < 0.89) return 50;   // 5x bet
-  if (r < 0.96) return 100;  // 10x bet
-  if (r < 0.985) return 200; // 20x bet
-  if (r < 0.995) return 500; // 50x bet
-  return 1000;               // 100x bet
+  if (r < 0.75) return 10;   // 1x bet
+  return 20;                 // 2x bet
 }
 
 /**
  * Generate Scratchcard Result for matchingSymbols, revealSingleNumber, or revealArrayNumbers
+ * - Big bets (totalBet >= 900 paise / ₹9+): 0% win (never wins)
+ * - Small bets (totalBet < 900 paise): 5% win chance (95% admin / 5% user)
  */
 function generateScratchResult(gameConfig, totalBet) {
   const payMode = gameConfig?.scratchInfo?.payMode || gameConfig?.configContext?.payMode || "matchingSymbols";
   const betBase = Math.max(10, totalBet);
+  const isBigBet = Number(totalBet) >= 900;
+  const allowWin = !isBigBet && Math.random() < 0.05;
 
   if (payMode === "matchingSymbols") {
     const syms = (gameConfig.lineSymbols && gameConfig.lineSymbols.length > 0)
       ? gameConfig.lineSymbols.slice(0, 6)
       : ["PIC1", "PIC2", "PIC3", "ACE", "KING", "QUEEN"];
 
-    const isWin = Math.random() < 0.25;
-    // Prefer lower-tier symbols when winning to maintain ~95% RTP
-    const lowTier = syms.slice(-3);
-    const midTier = syms.slice(1, -2);
-    let winSym = syms[syms.length - 1];
-    if (isWin) {
-      const r = Math.random();
-      if (r < 0.72 && lowTier.length) winSym = lowTier[Math.floor(Math.random() * lowTier.length)];
-      else if (r < 0.96 && midTier.length) winSym = midTier[Math.floor(Math.random() * midTier.length)];
-      else winSym = syms[0];
-    }
+    const isWin = allowWin;
+    const winSym = syms[syms.length - 1];
 
     const grid = [];
     for (let r = 0; r < 3; r++) {
@@ -416,7 +452,7 @@ function generateScratchResult(gameConfig, totalBet) {
       if (!winningNumbers.includes(n)) winningNumbers.push(n);
     }
 
-    const isWin = Math.random() < 0.25;
+    const isWin = allowWin;
     const bottomSector = [];
     let cardResult = [];
     let winAmount = 0;
@@ -459,5 +495,6 @@ module.exports = {
   getGameConfig,
   getRandomMatrix,
   evaluateSpin,
+  generateControlledSpin,
   generateScratchResult
 };
