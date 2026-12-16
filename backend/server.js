@@ -549,7 +549,7 @@ function getPreloadedGameHtml(slug) {
     const assetsDir = path.join(__dirname, "../games", slug, "assets");
     const files = fs.readdirSync(assetsDir);
     for (const f of files) {
-      if (f.endsWith(".js") && CORE_PRELOAD_PREFIXES.some((p) => f.startsWith(p))) {
+      if (f.endsWith(".js")) {
         links.push(`<link rel="modulepreload" href="./assets/${f}">`);
       }
     }
@@ -561,6 +561,19 @@ function getPreloadedGameHtml(slug) {
     }
     if (fs.existsSync(path.join(assetsDir, "locales/en-EN.json"))) {
       links.push(`<link rel="preload" as="fetch" crossorigin href="./assets/locales/en-EN.json">`);
+    }
+    if (fs.existsSync(path.join(assetsDir, "sounds/sounds.json"))) {
+      links.push(`<link rel="preload" as="fetch" crossorigin href="./assets/sounds/sounds.json">`);
+    }
+    for (const sub of ["graphics/preload", "graphics/game"]) {
+      const subDir = path.join(assetsDir, sub);
+      if (fs.existsSync(subDir)) {
+        for (const f of fs.readdirSync(subDir)) {
+          if (f.endsWith("@1x.webp.json")) {
+            links.push(`<link rel="preload" as="fetch" crossorigin href="./assets/${sub}/${f}">`);
+          }
+        }
+      }
     }
   } catch (e) {}
 
@@ -718,17 +731,22 @@ app.get("/play/:id", (req, res) => {
       }
     }
     const __sid = ${JSON.stringify(sid)};
-    setInterval(async () => {
-      try {
-        const res = await fetch('/api/v1/player/balance?token=' + encodeURIComponent(__sid));
-        if (!res.ok) return;
-        const data = await res.json();
-        if (data && typeof data.balance === 'number') {
-          const el = document.getElementById('balanceVal');
-          if (el) el.textContent = '₹' + data.balance.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        }
-      } catch (e) {}
-    }, 1000);
+    // Start balance polling only after iframe finishes initial load so assets never starve
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        setInterval(async () => {
+          try {
+            const res = await fetch('/api/v1/player/balance?token=' + encodeURIComponent(__sid));
+            if (!res.ok) return;
+            const data = await res.json();
+            if (data && typeof data.balance === 'number') {
+              const el = document.getElementById('balanceVal');
+              if (el) el.textContent = '₹' + data.balance.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+          } catch (e) {}
+        }, 3000);
+      }, 2000);
+    });
   </script>
 </body>
 </html>`);
@@ -924,43 +942,45 @@ app.get("/embed/:id", (req, res) => {
         balance: __lastBalance,
         currency: ${JSON.stringify(session.currency)}
       });
+
+      // Start status polling after initial game load so assets never starve
+      setTimeout(function() {
+        setInterval(async function() {
+          try {
+            const res = await fetch("/api/v1/player/status?token=" + encodeURIComponent(__nexoToken));
+            if (!res.ok) return;
+            const data = await res.json();
+            if (data.status !== "success") return;
+
+            if (data.roundId !== __lastRoundId) {
+              __lastRoundId = data.roundId;
+              emitToParent("NEXO_ROUND_RESULT", {
+                gameId: __nexoGameId,
+                token: data.token,
+                userId: data.userId,
+                roundId: data.roundId,
+                type: data.lastRoundType,
+                bet: data.lastBet,
+                win: data.lastWin,
+                balance: data.balance,
+                currency: data.currency
+              });
+            }
+
+            if (data.balance !== __lastBalance) {
+              __lastBalance = data.balance;
+              emitToParent("NEXO_BALANCE_UPDATE", {
+                token: data.token,
+                userId: data.userId,
+                balance: data.balance,
+                currency: data.currency,
+                roundId: data.roundId
+              });
+            }
+          } catch (e) {}
+        }, 2500);
+      }, 2000);
     });
-
-    // Poll player status for real-time balance & round declaration updates
-    setInterval(async function() {
-      try {
-        const res = await fetch("/api/v1/player/status?token=" + encodeURIComponent(__nexoToken));
-        if (!res.ok) return;
-        const data = await res.json();
-        if (data.status !== "success") return;
-
-        if (data.roundId !== __lastRoundId) {
-          __lastRoundId = data.roundId;
-          emitToParent("NEXO_ROUND_RESULT", {
-            gameId: __nexoGameId,
-            token: data.token,
-            userId: data.userId,
-            roundId: data.roundId,
-            type: data.lastRoundType,
-            bet: data.lastBet,
-            win: data.lastWin,
-            balance: data.balance,
-            currency: data.currency
-          });
-        }
-
-        if (data.balance !== __lastBalance) {
-          __lastBalance = data.balance;
-          emitToParent("NEXO_BALANCE_UPDATE", {
-            token: data.token,
-            userId: data.userId,
-            balance: data.balance,
-            currency: data.currency,
-            roundId: data.roundId
-          });
-        }
-      } catch (e) {}
-    }, 800);
 
     window.addEventListener("message", function(e) {
       if (!e.data || !e.data.type) return;
