@@ -158,15 +158,26 @@ app.post("/api/master/whitelist/remove", requireMasterAuth, (req, res) => {
 });
 
 app.get("/api/master/operators", requireMasterAuth, (req, res) => {
-  return res.json({ status: "success", operators: operatorService.listOperators() });
+  return res.json({
+    status: "success",
+    operators: operatorService.listOperators(),
+  });
 });
 
 app.post("/api/master/operators", requireMasterAuth, (req, res) => {
   try {
-    const { operatorId, name, allowedTargets, strictMode = true } = req.body || {};
+    const {
+      operatorId,
+      name,
+      allowedTargets,
+      strictMode = true,
+    } = req.body || {};
     const rawList = Array.isArray(allowedTargets)
       ? allowedTargets
-      : String(allowedTargets || "").split(",").map(s => s.trim()).filter(Boolean);
+      : String(allowedTargets || "")
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean);
 
     const expanded = [];
     for (const item of rawList) {
@@ -179,7 +190,12 @@ app.post("/api/master/operators", requireMasterAuth, (req, res) => {
       if (/^\d{1,3}(\.\d{1,3}){3}$/.test(clean) || clean === "localhost") {
         expanded.push(`https://${clean}`, `https://${clean}:*`, `http://${clean}`, `http://${clean}:*`);
       } else {
-        expanded.push(`https://${clean}`, `https://*.${clean}`, `http://${clean}`, `http://*.${clean}`);
+        expanded.push(
+          `https://${clean}`,
+          `https://*.${clean}`,
+          `http://${clean}`,
+          `http://*.${clean}`,
+        );
       }
     }
 
@@ -187,7 +203,7 @@ app.post("/api/master/operators", requireMasterAuth, (req, res) => {
       operatorId,
       name,
       allowedDomains: expanded.length ? expanded : ["*"],
-      strictMode
+      strictMode,
     });
     return res.json({ status: "success", operator: op });
   } catch (e) {
@@ -686,7 +702,12 @@ app.get("/embed/:id", (req, res) => {
     const frameSrcList = live.flatMap((d) => {
       const isIpOrLocal = /^\d{1,3}(\.\d{1,3}){3}$/.test(d) || d === "localhost";
       if (isIpOrLocal) {
-        return [`https://${d}`, `https://${d}:*`, `http://${d}`, `http://${d}:*`];
+        return [
+          `https://${d}`,
+          `https://${d}:*`,
+          `http://${d}`,
+          `http://${d}:*`,
+        ];
       }
       return [`https://${d}`, `https://*.${d}`, `http://${d}`, `http://*.${d}`];
     });
