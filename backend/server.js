@@ -157,6 +157,44 @@ app.post("/api/master/whitelist/remove", requireMasterAuth, (req, res) => {
   return res.json({ status: ok ? "success" : "not_found" });
 });
 
+app.get("/api/master/operators", requireMasterAuth, (req, res) => {
+  return res.json({ status: "success", operators: operatorService.listOperators() });
+});
+
+app.post("/api/master/operators", requireMasterAuth, (req, res) => {
+  try {
+    const { operatorId, name, allowedTargets, strictMode = true } = req.body || {};
+    const rawList = Array.isArray(allowedTargets)
+      ? allowedTargets
+      : String(allowedTargets || "").split(",").map(s => s.trim()).filter(Boolean);
+
+    const expanded = [];
+    for (const item of rawList) {
+      if (item === "*") {
+        expanded.push("*");
+        continue;
+      }
+      const clean = whitelistService.normalizeDomain(item);
+      if (!clean) continue;
+      if (/^\d{1,3}(\.\d{1,3}){3}$/.test(clean)) {
+        expanded.push(`https://${clean}:*`, `http://${clean}:*`);
+      } else {
+        expanded.push(`https://${clean}`, `https://*.${clean}`, `http://${clean}`, `http://*.${clean}`);
+      }
+    }
+
+    const op = operatorService.createOrUpdateOperator({
+      operatorId,
+      name,
+      allowedDomains: expanded.length ? expanded : ["*"],
+      strictMode
+    });
+    return res.json({ status: "success", operator: op });
+  } catch (e) {
+    return res.status(400).json({ status: "error", message: e.message });
+  }
+});
+
 // 2. Serve static thumbnails / cards
 app.use("/cards", express.static(path.join(__dirname, "../public/cards")));
 

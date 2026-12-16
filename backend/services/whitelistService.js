@@ -89,6 +89,7 @@ class WhitelistService {
 
     const entry = {
       domain: clean,
+      type: /^\d{1,3}(\.\d{1,3}){3}$/.test(clean) ? "ip" : "domain",
       clientName: clientName || clean,
       status: "live",
       createdAt: new Date().toISOString(),
