@@ -645,12 +645,13 @@ app.get("/embed/:id", (req, res) => {
     );
   } else if (whitelistService.getAll().whitelistEnabled) {
     const live = whitelistService.getLiveDomains();
-    const frameSrcList = live.flatMap((d) => [
-      `https://${d}`,
-      `https://*.${d}`,
-      `http://${d}`,
-      `http://*.${d}`,
-    ]);
+    const frameSrcList = live.flatMap((d) => {
+      const isIp = /^\d{1,3}(\.\d{1,3}){3}$/.test(d);
+      if (isIp) {
+        return [`https://${d}`, `https://${d}:*`, `http://${d}`, `http://${d}:*`];
+      }
+      return [`https://${d}`, `https://*.${d}`, `http://${d}`, `http://*.${d}`];
+    });
     res.setHeader(
       "Content-Security-Policy",
       `frame-ancestors 'self' ${frameSrcList.join(" ")}`.trim(),
