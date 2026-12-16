@@ -310,12 +310,16 @@
       </section>
 
       <section id="onboarding" class="section">
-        <span class="section-tag">Step 1 · Provider Admin</span>
-        <h2>Client Onboarding &amp; Credentials</h2>
-        <p>Har naye client ko dene ke liye aapke paas 4 cheezein hongi: <code>operatorId</code>, <code>apiKey</code>, <code>secretKey</code>, aur <code>allowedDomains</code>.</p>
+        <span class="section-tag">Step 1 · Client Onboarding</span>
+        <h2>Client Credentials &amp; Domain Whitelist</h2>
+        <p>Har client ko integrate karne ke liye 4 details chahiye hoti hain: <code>operatorId</code>, <code>apiKey</code>, <code>secretKey</code>, aur whitelisted <code>domain</code>.</p>
+        <ul>
+          <li><strong>Domain Whitelist:</strong> Client ka domain provider ke Master Whitelist me <strong>Live</strong> hona zaroori hai — warna client site par iframe <code>403 Domain Not Whitelisted</code> dikhayega.</li>
+          <li><strong>Sandbox / Testing Credentials:</strong> Quick testing ke liye <code>operatorId: "demo_operator"</code>, <code>X-Api-Key: "nexo_demo_key_public"</code>, aur <code>secretKey: "nexo_demo_secret_key"</code> use kar sakte hain.</li>
+        </ul>
         <div class="code-wrap">
           <div class="code-head">
-            <span>POST /api/v1/admin/operators (Create Client Operator)</span>
+            <span>POST /api/v1/admin/operators (Provider Admin: Create Live Client Keys)</span>
             <button class="copy-btn" onclick="copyPre(this)">Copy</button>
           </div>
           <pre data-tpl='curl -X POST "{{ORIGIN}}/api/v1/admin/operators" \
@@ -457,7 +461,37 @@ $launchUrl = $response["launchUrl"];'></pre>
       <section id="wallet" class="section">
         <span class="section-tag">Step 4 · Seamless Wallet</span>
         <h2>Callback Webhook &amp; HMAC Signature Verification</h2>
-        <p>Aapka server client ke <code>callbackUrl</code> par <code>GET_BALANCE</code>, <code>SPIN_RESULT</code>, <code>SCRATCH_RESULT</code>, <code>GAMBLE_RESULT</code>, aur <code>BATCH_SPIN_RESULT</code> POST karta hai with header <code>X-Nexo-Signature</code>.</p>
+        <p>Hamara server client ke <code>callbackUrl</code> par har wallet event ke liye JSON POST bhejta hai with header <code>X-Nexo-Signature</code> (HMAC-SHA256 using <code>secretKey</code>).</p>
+        <table>
+          <thead>
+            <tr><th>Event</th><th>When Sent</th><th>Client Action</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>GET_BALANCE</code></td><td>Game launch / load par</td><td>Return <code>{"balance": 2500}</code></td></tr>
+            <tr><td><code>SPIN_RESULT</code></td><td>Har slot spin par</td><td>Deduct <code>bet</code>, credit <code>win</code>, return updated <code>balance</code></td></tr>
+            <tr><td><code>SCRATCH_RESULT</code></td><td>Har scratchcard play par</td><td>Deduct <code>bet</code>, credit <code>win</code>, return updated <code>balance</code></td></tr>
+            <tr><td><code>GAMBLE_RESULT</code></td><td>Gamble double/lose par</td><td>Update balance by <code>netAmount</code></td></tr>
+            <tr><td><code>BATCH_SPIN_RESULT</code></td><td>Fast Play batch finish par</td><td>Deduct total <code>bet</code>, credit total <code>win</code></td></tr>
+          </tbody>
+        </table>
+        <div class="code-wrap">
+          <div class="code-head"><span>Sample SPIN_RESULT Webhook Payload</span><button class="copy-btn" onclick="copyPre(this)">Copy</button></div>
+          <pre>{
+  "event": "SPIN_RESULT",
+  "operatorId": "YOUR_CLIENT_ID",
+  "userId": "usr_9981",
+  "token": "sess_8f29...",
+  "gameId": "4",
+  "roundId": "Gmxhuws8e",
+  "bet": 9,
+  "win": 45,
+  "netAmount": 36,
+  "balanceBefore": 2500,
+  "balanceAfter": 2536,
+  "currency": "INR",
+  "timestamp": "2026-12-16T15:30:00.000Z"
+}</pre>
+        </div>
         <div class="code-wrap">
           <div class="code-head"><span>Node.js Express Callback Receiver</span><button class="copy-btn" onclick="copyPre(this)">Copy</button></div>
           <pre>const crypto = require("crypto");
