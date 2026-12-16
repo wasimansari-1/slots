@@ -31,7 +31,9 @@ app.use(express.urlencoded({ extended: true }));
 
 // Log requests & smart Cache-Control (cache static game assets, never cache API/HTML)
 app.use((req, res, next) => {
-  const isStaticAsset = req.url.startsWith("/cards/") || (req.url.startsWith("/game/") && req.url.includes("/assets/"));
+  const isStaticAsset =
+    req.url.startsWith("/cards/") ||
+    (req.url.startsWith("/game/") && req.url.includes("/assets/"));
   if (!isStaticAsset && !req.url.startsWith("/cards")) {
     console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
   }
@@ -228,7 +230,13 @@ app.post("/api/master/operators", requireMasterAuth, (req, res) => {
 });
 
 // 2. Serve static thumbnails / cards (7-day browser cache)
-app.use("/cards", express.static(path.join(__dirname, "../public/cards"), { maxAge: "7d", immutable: true }));
+app.use(
+  "/cards",
+  express.static(path.join(__dirname, "../public/cards"), {
+    maxAge: "7d",
+    immutable: true,
+  }),
+);
 
 // In-memory asset path & negative miss caches for instant game launches
 const assetPathCache = new Map();
@@ -366,7 +374,8 @@ app.use("/game/:slug/assets", async (req, res, next) => {
   // A. Check local file (with double-ext & resolution fallback)
   const resolvedLocal = resolveLocalAsset(slug, relPath);
   if (resolvedLocal) {
-    if (assetPathCache.size < 30000) assetPathCache.set(cacheKey, resolvedLocal);
+    if (assetPathCache.size < 30000)
+      assetPathCache.set(cacheKey, resolvedLocal);
     return res.sendFile(resolvedLocal);
   }
 
@@ -420,7 +429,8 @@ app.use("/game/:slug/assets", async (req, res, next) => {
         } else if (relPath.endsWith(".webp.webp")) {
           fs.writeFileSync(localPath.replace(/\.webp\.webp$/, ".webp"), buffer);
         }
-        if (assetPathCache.size < 30000) assetPathCache.set(cacheKey, localPath);
+        if (assetPathCache.size < 30000)
+          assetPathCache.set(cacheKey, localPath);
         console.log(
           `📥 [Auto-Cached] ${slug}/assets${relPath} (${buffer.length} bytes)`,
         );
