@@ -525,7 +525,63 @@ app.use("/assets", async (req, res, next) => {
   next();
 });
 
-// 5. Serve all static game clients (index.html, etc.) with edge caching
+// 5. Serve /game/:slug/index.html with parallel modulepreload + config/locale preloads (cached in memory)
+const gameIndexCache = new Map();
+const CORE_PRELOAD_PREFIXES = [
+  "main-",
+  "BaseSlotScene-",
+  "Machine-",
+  "PreloadingScene-",
+  "howler-",
+  "ErrorScene-",
+  "GameModal-",
+  "ClassicReels-",
+];
+
+function getPreloadedGameHtml(slug) {
+  if (gameIndexCache.has(slug)) return gameIndexCache.get(slug);
+  const indexPath = path.join(__dirname, "../games", slug, "index.html");
+  if (!fs.existsSync(indexPath)) return null;
+
+  let html = fs.readFileSync(indexPath, "utf-8");
+  const links = [];
+  try {
+    const assetsDir = path.join(__dirname, "../games", slug, "assets");
+    const files = fs.readdirSync(assetsDir);
+    for (const f of files) {
+      if (f.endsWith(".js") && CORE_PRELOAD_PREFIXES.some((p) => f.startsWith(p))) {
+        links.push(`<link rel="modulepreload" href="./assets/${f}">`);
+      }
+    }
+    if (fs.existsSync(path.join(assetsDir, "config/jurisdiction.json"))) {
+      links.push(`<link rel="preload" as="fetch" crossorigin href="./assets/config/jurisdiction.json">`);
+    }
+    if (fs.existsSync(path.join(assetsDir, "config/deviceDetection.json"))) {
+      links.push(`<link rel="preload" as="fetch" crossorigin href="./assets/config/deviceDetection.json">`);
+    }
+    if (fs.existsSync(path.join(assetsDir, "locales/en-EN.json"))) {
+      links.push(`<link rel="preload" as="fetch" crossorigin href="./assets/locales/en-EN.json">`);
+    }
+  } catch (e) {}
+
+  if (links.length > 0) {
+    html = html.replace("<head>", "<head>\n    " + links.join("\n    "));
+  }
+  gameIndexCache.set(slug, html);
+  return html;
+}
+
+app.get("/game/:slug/index.html", (req, res, next) => {
+  const html = getPreloadedGameHtml(req.params.slug);
+  if (!html) return next();
+  res.setHeader("Content-Type", "text/html; charset=utf-8");
+  res.setHeader("Cache-Control", "public, max-age=86400");
+  res.setHeader("CDN-Cache-Control", "public, max-age=86400");
+  res.setHeader("Cloudflare-CDN-Cache-Control", "public, max-age=86400");
+  return res.send(html);
+});
+
+// 5b. Serve remaining static game files with edge caching
 app.use(
   "/game",
   express.static(path.join(__dirname, "../games"), {
@@ -1022,7 +1078,7 @@ app.get("/", (req, res) => {
           const ext = g.thumbnailUrl.endsWith(".gif") ? ".gif" : ".jpg";
           const localImg = `/cards/${g.slug}${ext}`;
           return `
-        <a href="/play/${g.eventId}" class="card" data-name="${g.name.toLowerCase()}" data-group="${g.group.toLowerCase()}">
+        <a href="/play/${g.eventId}" class="card" data-slug="${g.slug}" data-name="${g.name.toLowerCase()}" data-group="${g.group.toLowerCase()}">
           <div class="card-thumb">
             <span class="badge-provider">${g.group ? g.group.toUpperCase() : "SLOTS"}</span>
             <img src="${localImg}" alt="${g.name}" loading="lazy" onerror="this.src='${g.thumbnailUrl}'">
@@ -1075,6 +1131,19 @@ app.get("/", (req, res) => {
       btn.classList.add('active');
       filterGames();
     }
+
+    // Hover/Touch smart prefetch so clicking any table opens it immediately
+    const prefetched = new Set();
+    function prefetchGame(slug) {
+      if (!slug || prefetched.has(slug)) return;
+      prefetched.add(slug);
+      fetch('/game/' + slug + '/index.html', { priority: 'low' }).catch(() => {});
+    }
+    document.querySelectorAll('.card').forEach(card => {
+      const slug = card.getAttribute('data-slug');
+      card.addEventListener('mouseenter', () => prefetchGame(slug), { passive: true });
+      card.addEventListener('touchstart', () => prefetchGame(slug), { passive: true });
+    });
   </script>
 </body>
 </html>
